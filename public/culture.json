@@ -1,5 +1,5 @@
 {
- "upd": "2026-11-27T23:00:00+09:00",
+ "upd": "2026-11-28T23:00:00+09:00",
  "ev": [
   {
    "id": "c1",
@@ -638,6 +638,45 @@
    "te": "2027 Son Tae-jin Nationwide Tour Concert 'Bon Voyage' (Seoul)",
    "ve": "Olympic Hall, Olympic Park",
    "i": "https://images.khan.co.kr/article/2026/11/11/news-p.v1.20261111.7e1e2fce9de64195ad1a331ed302786c_P1.png"
+  },
+  {
+   "id": "c33",
+   "k": "fanmeet",
+   "t": "2026 에스파 팬미팅 \"MY 보고 싶다 ae가\"",
+   "s": "20261128",
+   "e": "20261129",
+   "r": "seoul",
+   "la": 37.5906,
+   "lo": 127.0322,
+   "v": "고려대 화정체육관 (성북구)",
+   "tags": [
+    "aespa",
+    "MY보고싶다ae가"
+   ],
+   "who": "aespa",
+   "src": "https://www.specialtimes.co.kr/news/articleView.html?idxno=477245",
+   "st": "스페셜타임즈",
+   "te": "2026 aespa FAN MEETING \"I Miss MY ae\"",
+   "ve": "Korea University Hwajeong Gymnasium (Seongbuk-gu)",
+   "i": "https://images.khan.co.kr/article/2026/10/22/news-p.v1.20261022.f1268aa3822a4298babdcac30dd5ff7a_P1.jpg"
+  },
+  {
+   "id": "c34",
+   "k": "award",
+   "t": "제1회 MBN K-POP 뮤직 어워즈",
+   "s": "20270226",
+   "e": "20270227",
+   "r": "seoul",
+   "la": 37.5195,
+   "lo": 127.1272,
+   "v": "KSPO DOME (올림픽공원)",
+   "tags": [
+    "MBNKPOPMusicAwards"
+   ],
+   "src": "https://v.daum.net/v/UtoI2EQ9OK?f=p",
+   "st": "MBN(다음뉴스)",
+   "te": "1st MBN K-POP Music Awards",
+   "ve": "KSPO DOME (Olympic Park)"
   }
  ]
 }
