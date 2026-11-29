@@ -1,5 +1,5 @@
 {
- "upd": "2026-11-28T23:00:00+09:00",
+ "upd": "2026-11-29T23:00:00+09:00",
  "ev": [
   {
    "id": "c1",
@@ -677,6 +677,48 @@
    "st": "MBN(다음뉴스)",
    "te": "1st MBN K-POP Music Awards",
    "ve": "KSPO DOME (Olympic Park)"
+  },
+  {
+   "id": "c35",
+   "k": "fanmeet",
+   "t": "윤도현 첫 팬미팅 Lobby 55",
+   "s": "20261205",
+   "e": "20261205",
+   "r": "seoul",
+   "la": 37.547,
+   "lo": 126.95,
+   "v": "마포아트센터 아트홀 맥 · 오후 6시",
+   "tags": [
+    "윤도현",
+    "Lobby55"
+   ],
+   "who": "윤도현(YB)",
+   "src": "https://sports.khan.co.kr/en/article/202610121915017",
+   "st": "Sports Kyunghyang",
+   "te": "Yoon Do-hyun Fan Meeting Lobby 55",
+   "ve": "Mapo Art Center Art Hall Mac · 6pm",
+   "i": "https://images.khan.co.kr/article/2026/10/12/news-p.v1.20261012.5a90dff36e174db79e57f1e49b50aca9_P1.jpg"
+  },
+  {
+   "id": "c36",
+   "k": "kpop",
+   "t": "이찬원 콘서트 찬스 감사제",
+   "s": "20261218",
+   "e": "20261220",
+   "r": "gyeonggi",
+   "la": 37.6693,
+   "lo": 126.7459,
+   "v": "킨텍스 제1전시장 5홀 · 일산",
+   "tags": [
+    "이찬원",
+    "찬스감사제"
+   ],
+   "who": "이찬원",
+   "src": "https://sports.khan.co.kr/en/article/202610121027017",
+   "st": "Sports Kyunghyang",
+   "te": "Lee Chan-won Concert Chance Appreciation Festival",
+   "ve": "KINTEX Exhibition Center 1, Hall 5, Ilsan",
+   "i": "https://images.khan.co.kr/article/2026/10/12/news-p.v1.20260202.286dea044b2140ec97cc0453c0633d63_P1.png"
   }
  ]
 }
