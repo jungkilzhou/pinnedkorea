@@ -1,5 +1,5 @@
 {
- "upd": "2026-11-29T23:00:00+09:00",
+ "upd": "2026-11-30T23:30:00+09:00",
  "ev": [
   {
    "id": "c1",
@@ -719,6 +719,48 @@
    "te": "Lee Chan-won Concert Chance Appreciation Festival",
    "ve": "KINTEX Exhibition Center 1, Hall 5, Ilsan",
    "i": "https://images.khan.co.kr/article/2026/10/12/news-p.v1.20260202.286dea044b2140ec97cc0453c0633d63_P1.png"
+  },
+  {
+   "id": "c37",
+   "k": "kpop",
+   "t": "김종국 콘서트 EDITION 국룰 (서울)",
+   "s": "20270109",
+   "e": "20270110",
+   "r": "seoul",
+   "la": 37.5407,
+   "lo": 127.0013,
+   "v": "블루스퀘어 우리WON뱅킹홀 (용산)",
+   "tags": [
+    "김종국",
+    "국룰"
+   ],
+   "who": "김종국",
+   "src": "https://sports.khan.co.kr/en/article/202610272053007",
+   "st": "Sports Khan",
+   "te": "Kim Jong-kook EDITION Guk-Rule Concert (Seoul)",
+   "ve": "Blue Square Woori WON Banking Hall (Yongsan)",
+   "i": "https://images.khan.co.kr/article/2026/10/27/news-p.v1.20261027.c965a6bd5a3c4758a7b68e431138e870_P1.jpg"
+  },
+  {
+   "id": "c38",
+   "k": "kpop",
+   "t": "NCT WISH 2nd 콘서트 투어 INTO THE WISH : Face Our WISH (서울)",
+   "s": "20270115",
+   "e": "20270116",
+   "r": "seoul",
+   "la": 37.4982,
+   "lo": 126.8671,
+   "v": "고척스카이돔",
+   "tags": [
+    "NCTWISH",
+    "INTOTHEWISH"
+   ],
+   "who": "NCT WISH",
+   "src": "https://www.soompi.com/article/1876986wpp/nct-wish-announces-stops-for-2nd-concert-tour-into-the-wish-face-our-wish",
+   "st": "Soompi",
+   "te": "NCT WISH 2nd Concert Tour INTO THE WISH : Face Our WISH (Seoul)",
+   "ve": "Gocheok Sky Dome",
+   "i": "https://0.soompi.io/wp-content/uploads/2026/10/11041508/nct-wish-2.-.jpeg"
   }
  ]
 }
