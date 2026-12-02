@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-02T23:00:00+09:00",
+ "upd": "2026-12-02T23:30:00+09:00",
  "ev": [
   {
    "id": "c1",
@@ -840,6 +840,41 @@
    "st": "NOL 티켓",
    "te": "Sung Si-kyung Year-End Concert 2026",
    "ve": "KSPO DOME, Olympic Park"
+  },
+  {
+   "id": "c43",
+   "k": "kpop",
+   "t": "2027 손태진 전국투어 콘서트 Bon Voyage (부산)",
+   "te": "Son Tae-jin 2027 Nationwide Tour 'Bon Voyage' (Busan)",
+   "s": "20270123",
+   "e": "20270124",
+   "r": "busan",
+   "v": "소향씨어터 우리은행홀(해운대) · 1/23 17시, 1/24 15시",
+   "ve": "Sohyang Theater Woori Bank Hall, Haeundae · 1/23 5pm, 1/24 3pm",
+   "tags": [
+    "손태진",
+    "BonVoyage"
+   ],
+   "who": "손태진",
+   "src": "https://nol.yanolja.com/ticket/products/26016685",
+   "st": "NOL티켓"
+  },
+  {
+   "id": "c44",
+   "k": "kpop",
+   "t": "2027 XLOV TOUR <L:(O)v or (X)> 서울",
+   "te": "2027 XLOV TOUR <L:(O)v or (X)> in Seoul",
+   "s": "20270109",
+   "e": "20270110",
+   "r": "seoul",
+   "v": "성신여대 운정그린캠퍼스 대강당(강북) · 1/9 18시, 1/10 16시경",
+   "ve": "Sungshin Women's Univ. Daegang Auditorium, Gangbuk · from 6pm Jan 9",
+   "tags": [
+    "XLOV",
+    "XLOVTOUR"
+   ],
+   "src": "https://nol.yanolja.com/ticket/products/26016164",
+   "st": "NOL티켓"
   }
  ]
 }
