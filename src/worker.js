@@ -296,22 +296,25 @@ function oliveYoungDays(env) {
 async function refreshSeoul(env) {
   if (!env.SEOUL_KEY) return { ok: false, why: 'no SEOUL_KEY', ev: [] };
   const d = new Date(Date.now() + 9 * 3600e3), today = d.toISOString().slice(0, 10).replace(/-/g, ''), out = [];
-  for (let from = 1; from <= 1001; from += 1000) {
-    const r = await fetch('http://openapi.seoul.go.kr:8088/' + encodeURIComponent(env.SEOUL_KEY) + '/json/culturalEventInfo/' + from + '/' + (from + 999) + '/');
+  // Service "aiViewCulture" (서울시 문화행사 정보, ~20k rows incl. 자치구). 1000 rows per request, so page through everything.
+  for (let from = 1, total = 1e9; from <= total && from <= 30000; from += 1000) {
+    const r = await fetch('http://openapi.seoul.go.kr:8088/' + encodeURIComponent(env.SEOUL_KEY) + '/json/aiViewCulture/' + from + '/' + (from + 999) + '/');
     if (!r.ok) return { ok: false, why: 'http ' + r.status, ev: [] };
-    const j = await r.json(), b = j.culturalEventInfo;
-    if (!b || !b.row) return { ok: false, why: (j.RESULT && j.RESULT.MESSAGE) || 'empty', ev: [] };
-    for (const x of b.row) {
+    const j = await r.json(), b = j.aiViewCulture;
+    if (!b) return { ok: false, why: (j.RESULT && j.RESULT.MESSAGE) || 'bad response', ev: [] };
+    total = b.list_total_count || 0;
+    for (const x of b.row || []) {
       const s = String(x.STRTDATE || '').slice(0, 10).replace(/-/g, ''), e = String(x.END_DATE || '').slice(0, 10).replace(/-/g, '');
-      const la = parseFloat(x.LAT), lo = parseFloat(x.LOT);
-      if (!s || !e || e < today || !(la > 33) || !(lo > 124)) continue;
-      if (!/축제|전시|공연|콘서트|행사|기타/.test(String(x.CODENAME || '')) && !x.TITLE) continue;
-      out.push({ id: 'sl' + String(x.ORG_LINK || x.TITLE).length + s + String(x.TITLE).slice(0, 12), k: 'fest', t: String(x.TITLE || '').trim(), s, e, r: 'seoul', la: +la.toFixed(4), lo: +lo.toFixed(4), a: String(x.PLACE || '').trim(), v: String(x.PLACE || '').trim(), src: String(x.ORG_LINK || 'https://culture.seoul.go.kr'), st: '서울시 문화행사', i: String(x.MAIN_IMG || '').replace('http://', 'https://') });
+      let la = parseFloat(x.LAT), lo = parseFloat(x.LOT);
+      if (la > 100 && lo < 100) [la, lo] = [lo, la];
+      if (!s || !e || e < today || !(la > 33 && la < 39) || !(lo > 124 && lo < 132)) continue;
+      out.push({ id: 'sl' + s + String(x.TITLE).replace(/\s/g, '').slice(0, 14), k: 'fest', t: String(x.TITLE || '').trim(), s, e, r: 'seoul', la: +la.toFixed(4), lo: +lo.toFixed(4), a: String(x.PLACE || '').trim(), v: [x.GUNAME, x.PLACE].filter(Boolean).join(' · '), src: String(x.HMPG_ADDR || x.ORG_LINK || 'https://culture.seoul.go.kr'), st: '서울시 문화행사', i: String(x.MAIN_IMG || '').replace('http://', 'https://') });
     }
-    if (b.list_total_count <= from + 999) break;
+    if (!(total > 0)) break;
   }
   out.sort((a, b) => (a.s + a.t).localeCompare(b.s + b.t));
-  return { ok: out.length > 0, why: out.length ? '' : 'empty', ev: out.slice(0, 80) };
+  const seen = new Set(), uniq = out.filter((x) => !seen.has(x.id) && seen.add(x.id));
+  return { ok: uniq.length > 0, why: uniq.length ? '' : 'empty', ev: uniq.slice(0, 120) };
 }
 // Nightly job (cron 14:00 UTC = 23:00 KST): refresh all sources, then e-mail a result report.
 async function nightly(env) {
