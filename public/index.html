@@ -1778,6 +1778,7 @@ function nowFilterList(){
 function nowHTML(){
  var today=ymd(new Date()),h='<h2 class="h2">'+esc(pk2s(P.nT))+'</h2><p class="lead">'+esc(pk2s(P.nL))+'</p><p class="updb"><i></i>'+esc(updLabel(NOW.upd))+' <span>\u00b7 '+esc(pk2s(P.nite))+'</span></p>';
  var rc=NOW.cul.filter(function(e){var d=(ymdD(today)-ymdD(e.e))/864e5;return d>0&&d<=21;});
+ rc.sort(function(a,b){return nowRk(a)-nowRk(b);});
  if(rc.length){h+='<h3 class="nwh">'+esc(pk2s(P.rcT))+'</h3><div class="nwg">';rc.forEach(function(e){h+=nowCard(e,true);});h+='</div><p class="nwnote">'+esc(pk2s(P.rcN))+'</p>';}
  h+='<div class="nwf" id="nwCat">';['all','kpop','fanmeet','award','film','popup','beauty','fest'].forEach(function(c){h+='<button type="button" data-c="'+c+'" aria-pressed="'+(NOW.cat===c)+'">'+esc(pk2s(P[c]))+'</button>';});h+='</div>';
  var L0=nowAll().filter(function(e){return e.e>=today&&(NOW.cat==='all'||e.k===NOW.cat);}),ms={};L0.forEach(function(e){var m=e.s<today?today.slice(0,6):e.s.slice(0,6);ms[m]=1;});
@@ -1785,11 +1786,27 @@ function nowHTML(){
  h+='<div class="nwf mo" id="nwMon"><button type="button" data-m="" aria-pressed="'+(!NOW.mon)+'">'+esc(pk2s(P.all))+'</button>';mk.forEach(function(m){h+='<button type="button" data-m="'+m+'" aria-pressed="'+(NOW.mon===m)+'">'+(+m.slice(4))+'/'+m.slice(2,4)+'</button>';});h+='</div>';
  h+='<label class="nwreg"><select id="nwReg"><option value="all">'+esc(pk2s(P.rAll))+'</option>';REG.forEach(function(r){h+='<option value="'+r.k+'"'+(NOW.reg===r.k?' selected':'')+'>'+esc(regName(r.k))+'</option>';});h+='</select></label>';
  var L=nowFilterList();if(NOW.mon)L=L.filter(function(e){return (e.s<today?today.slice(0,6):e.s.slice(0,6))===NOW.mon;});
- L.sort(function(a,b){return (a.s<today?today:a.s).localeCompare(b.s<today?today:b.s)||a.t.localeCompare(b.t);});
+ L.sort(function(a,b){return nowRk(a)-nowRk(b);});
  h+='<div class="nwg">'+(L.length?L.slice(0,40).map(function(e){return nowCard(e,false);}).join(''):'<p class="nwp">'+esc(pk2s(NOW.cat==='popup'||NOW.cat==='film'?P.popL:P.none))+'</p>')+'</div>'+((NOW.cat==='popup'||NOW.cat==='film')?'<div class="nwlk">'+(NOW.cat==='popup'?'<a href="https://popga.co.kr" target="_blank" rel="noopener">POPGA \u2192</a><a href="https://www.seongsudonggorilla.com" target="_blank" rel="noopener">\uc131\uc218\ub3d9\uace0\ub9b4\ub77c \u2192</a>':'<a href="https://www.cgv.co.kr" target="_blank" rel="noopener">CGV \u2192</a><a href="https://www.megabox.co.kr" target="_blank" rel="noopener">MEGABOX \u2192</a>')+'</div>':'')+'<p class="nwnote">'+esc(pk2s(P.warn))+' </p>';
  h+='<div class="nwcols"><div id="wxBox">'+wxHTML()+'</div><button type="button" class="gvcard" id="guideBtn"><span class="gvc-i">'+ico('plane',34)+'</span><b>'+esc(pk2s(GL[0]))+'</b><span>'+esc(pk2s(GL[1]))+'</span><em>'+esc(pk2s(GL[2]))+' \u2192</em></button></div>';
  return h;
 }
+/* random order: a new shuffle on every page load, stable while filtering */
+var NOWRK={};function nowRk(e){var k=e.id||e.t;return NOWRK[k]!==undefined?NOWRK[k]:(NOWRK[k]=Math.random());}
+/* auto-slide right to left, loop; pauses on hover/focus/touch; off for reduced-motion */
+var NOWTOUCH=0;['pointerdown','touchstart','wheel','keydown'].forEach(function(t){document.addEventListener(t,function(){NOWTOUCH=Date.now();},{passive:true,capture:true});});
+setInterval(function(){
+ if(reduce||document.hidden||Date.now()-NOWTOUCH<7000)return;
+ var gs=document.querySelectorAll('#sec-now .nwg');
+ for(var i=0;i<gs.length;i++){var g=gs[i];
+  if(g.scrollWidth<=g.clientWidth+8||g.matches(':hover')||g.contains(document.activeElement))continue;
+  var r=g.getBoundingClientRect();if(r.bottom<0||r.top>(window.innerHeight||800))continue;
+  var c=g.children[0];if(!c||!c.offsetWidth)continue;
+  var step=c.offsetWidth+12;
+  if(g.scrollLeft+g.clientWidth>=g.scrollWidth-6)g.scrollTo({left:0,behavior:'smooth'});
+  else g.scrollBy({left:step,behavior:'smooth'});
+ }
+},4200);
 function renderNow(){var el=$('#sec-now');if(!el)return;el.innerHTML=nowHTML();applyTr2();applyTr();}
 function nowFly(la,lo){goSec('sec-map');setTimeout(function(){try{if(NOW.mk)NOW.mk.remove();var d=document.createElement('div');d.className='nwmk';NOW.mk=new maplibregl.Marker({element:d}).setLngLat([lo,la]).addTo(map);map.flyTo({center:[lo,la],zoom:14.5,pitch:PITCH0,duration:reduce?0:1600});}catch(e){}},reduce?0:380);}
 document.addEventListener('click',function(e){

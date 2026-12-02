@@ -239,7 +239,7 @@ async function refreshEvents(env) {
   const out = [];
   for (let p = 1; p <= 10; p++) {
     const r = await fetch('https://apis.data.go.kr/B551011/EngService2/searchFestival2?serviceKey=' + encodeURIComponent(env.TOUR_KEY) + '&MobileOS=ETC&MobileApp=PinnedKorea&_type=json&numOfRows=100&pageNo=' + p + '&arrange=A&eventStartDate=' + start);
-    if (!r.ok) return { ok: false, why: 'http ' + r.status };
+    if (!r.ok) { const b = (await r.text()).replace(/\s+/g, ' ').slice(0, 160); return { ok: false, why: 'http ' + r.status + ' ' + b }; }
     const rj = await readJson(r); if (rj.err) return { ok: false, why: rj.err };
     const j = rj.j, bd = j.response && j.response.body, it = bd && bd.items && bd.items.item;
     if (!it) break;
@@ -267,7 +267,7 @@ async function refreshRank(env) {
   const fmt = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
   const cnt = async (s, e, rows, page) => {
     const r = await fetch(base + '&numOfRows=' + rows + '&pageNo=' + page + '&startYmd=' + s + '&endYmd=' + e);
-    if (!r.ok) throw new Error('http ' + r.status);
+    if (!r.ok) { const b = (await r.text()).replace(/\s+/g, ' ').slice(0, 160); throw new Error('http ' + r.status + ' ' + b); }
     const rj = await readJson(r); if (rj.err) throw new Error(rj.err);
     return rj.j.response.body;
   };
