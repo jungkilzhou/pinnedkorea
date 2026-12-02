@@ -503,6 +503,7 @@ html.pg-lock,html.pg-lock body{overflow:hidden}
 .hks{font-size:13px;margin:8px 0 4px}.hkk{font-size:13px;color:var(--muted);margin:0 0 8px}
 .hke,.hka{display:inline-block;font-size:13px;font-weight:700;color:var(--accenttext);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 button.hka{background:none;font-family:inherit;cursor:pointer}.hksoc{display:flex;align-items:center;gap:8px;margin-top:10px}.hksoc a{display:block;line-height:0;border:0;padding:0}.hksoc span{font-size:12.5px;color:var(--muted);font-weight:700}
+.lmk{display:flex;align-items:center;gap:4px;background:#2B2118;color:#FFE9A8;border:1px solid #D9A93B;border-radius:999px;padding:3px 9px 3px 7px;font:700 11.5px/1 Pretendard,system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:3}.lmk:hover{background:#3b2d20}
 .hkr,.hksf{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.55}.hksf li{margin-bottom:4px}
 .nwnote{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 .nwf{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 8px}
@@ -1194,7 +1195,7 @@ function initMap(){
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
   map.on('load',function(){var at=document.querySelector('.maplibregl-ctrl-attrib');if(at)at.classList.remove('maplibregl-compact-show');Z0=map.getZoom();map.setMinZoom(Z0-0.6);map.setMaxBounds([[119,28],[137,43]]);addOverlays(geo);mapOK=true;applyMapLang();applyMe();render();});
-  map.on('move',render);map.on('moveend',storeTick);
+  map.on('move',render);map.on('zoom',lmUpdate);map.on('load',lmInit);if(map.loaded())lmInit();map.on('moveend',storeTick);
   map.on('click',function(){if(sel!==null)closeSheet();});
  }).catch(fail);
 }
@@ -1237,7 +1238,20 @@ function getPin(n){if(!pool[n]){var b=document.createElement('button');b.type='b
 function buildPins(){
  REG.forEach(function(r){var b=document.createElement('button');b.type='button';b.className='rpin';pins.appendChild(b);regEls[r.k]=b;b.addEventListener('click',function(e){e.stopPropagation();zoomRegion(r.k);});});
 }
-function labelPins(){pool.forEach(function(b){b._i=-1;});}
+var LMK=[[126.9770,37.5796,'gate',['경복궁','Gyeongbokgung','景福宮','景福宫','景福宮','Gyeongbokgung','Gyeongbokgung']],
+[127.0097,37.5711,'gate',['동대문 흥인지문','Dongdaemun (Heunginjimun)','東大門 興仁之門','东大门 兴仁之门','東大門 興仁之門','Dongdaemun','Dongdaemun']],
+[126.9753,37.5599,'gate',['남대문 숭례문','Namdaemun (Sungnyemun)','南大門 崇礼門','南大门 崇礼门','南大門 崇禮門','Namdaemun','Namdaemun']],
+[126.9677,37.5687,'gate',['서대문 돈의문 터','Seodaemun (Donuimun site)','西大門 敦義門跡','西大门 敦义门遗址','西大門 敦義門遺址','Seodaemun','Seodaemun']],
+[126.9810,37.5957,'gate',['북대문 숙정문','Bukdaemun (Sukjeongmun)','北大門 粛靖門','北大门 肃靖门','北大門 肅靖門','Bukdaemun','Bukdaemun']],
+[126.9769,37.5759,'gate',['광화문','Gwanghwamun','光化門','光化门','光化門','Gwanghwamun','Gwanghwamun']],
+[126.9910,37.5794,'gate',['창덕궁','Changdeokgung','昌徳宮','昌德宫','昌德宮','Changdeokgung','Changdeokgung']],
+[126.9751,37.5658,'gate',['덕수궁','Deoksugung','徳寿宮','德寿宫','德壽宮','Deoksugung','Deoksugung']],
+[126.9950,37.5788,'gate',['창경궁','Changgyeonggung','昌慶宮','昌庆宫','昌慶宮','Changgyeonggung','Changgyeonggung']],
+[126.9700,37.5714,'gate',['경희궁','Gyeonghuigung','慶熙宮','庆熙宫','慶熙宮','Gyeonghuigung','Gyeonghuigung']]];
+var LMM=[];
+function lmInit(){if(LMM.length||!map||!window.maplibregl)return;LMK.forEach(function(k,i){var d=document.createElement('button');d.type='button';d.className='lmk';d.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20V11M19 20V11M2 11l10-7 10 7M9 20v-5a3 3 0 0 1 6 0v5"/></svg><span></span>';d.addEventListener('click',function(e){e.stopPropagation();map.flyTo({center:[k[0],k[1]],zoom:Math.max(map.getZoom(),15),duration:reduce?0:900});});LMM.push({m:new maplibregl.Marker({element:d,anchor:'bottom'}).setLngLat([k[0],k[1]]).addTo(map),d:d,k:k});});lmUpdate();}
+function lmUpdate(){if(!LMM.length)return;var z=map.getZoom(),on=z>=10.6;LMM.forEach(function(x){x.d.style.display=on?'':'none';var sp=x.d.querySelector('span');var t=pick(x.k[3]);if(sp.textContent!==t)sp.textContent=t;});}
+function labelPins(){pool.forEach(function(b){b._i=-1;});lmUpdate();}
 function textW(s){var w=0;for(var i=0;i<s.length;i++)w+=s.charCodeAt(i)>255?13:7;return w;}
 function updateRegLabels(){REG.forEach(function(r){var s=regStats(r.k),b=regEls[r.k];
  b.innerHTML=PINSVG14+'<b>'+esc(pick(r.n))+'</b>'+(s[0]>0?'<i>'+s[0]+'</i>':'');
