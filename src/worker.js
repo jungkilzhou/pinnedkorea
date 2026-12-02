@@ -341,41 +341,48 @@ async function refreshSeoul(env) {
 const kTag = (x, t) => { const m = x.match(new RegExp('<' + t + '>([\\s\\S]*?)</' + t + '>')); return m ? m[1].trim() : ''; };
 async function kGet(url) {
   let r;
-  try { r = await fetch(url); } catch (e) { r = await fetch(url.replace('http://', 'https://')); }
+  try { r = await fetch(url); } catch (e) { if (/Too many subrequests/.test(String(e && e.message))) throw e; r = await fetch(url.replace('https://', 'http://')); }
   const t = await r.text();
   if (!r.ok) throw new Error('http ' + r.status + ' ' + t.replace(/\s+/g, ' ').slice(0, 140));
   return t;
 }
-async function refreshKopis(env) {
+async function refreshKopis(env, step) {
   if (!env.KOPIS_KEY) return { ok: false, why: 'no KOPIS_KEY' };
-  const key = encodeURIComponent(String(env.KOPIS_KEY).trim()), B = 'http://www.kopis.or.kr/openApi/restful/';
+  const key = encodeURIComponent(String(env.KOPIS_KEY).trim()), B = 'https://www.kopis.or.kr/openApi/restful/';
   const stub = env.BOARD.get(env.BOARD.idFromName('main'));
   const cr = await stub.fetch('https://board/kpc'); const cache = cr.ok ? (await cr.json().catch(() => null)) || {} : {};
   cache.fac = cache.fac || {}; cache.shw = cache.shw || {};
   const d = new Date(Date.now() + 9 * 3600e3), ymd = (x) => x.toISOString().slice(0, 10).replace(/-/g, '');
-  const list = new Map(); let calls = 0, err = '';
-  for (let w = 0; w < 3; w++) {
-    const a = new Date(d.getTime() + w * 31 * 864e5), b = new Date(a.getTime() + 30 * 864e5);
-    for (let pg = 1; pg <= 3; pg++) {
-      let t; try { t = await kGet(B + 'pblprfr?service=' + key + '&stdate=' + ymd(a) + '&eddate=' + ymd(b) + '&cpage=' + pg + '&rows=100&shcate=CCCD'); calls++; } catch (e) { err = String(e.message || e); break; }
-      const rows = t.match(/<db>[\s\S]*?<\/db>/g) || [];
-      if (!rows.length && w === 0 && pg === 1 && !/NODATA|<returncode>04/.test(t)) return { ok: false, why: 'bad body: ' + t.replace(/\s+/g, ' ').slice(0, 160) };
-      for (const x of rows) { const id = kTag(x, 'mt20id'); if (id && !list.has(id)) list.set(id, { id, t: kTag(x, 'prfnm'), s: kTag(x, 'prfpdfrom').replace(/\./g, ''), e: kTag(x, 'prfpdto').replace(/\./g, ''), v: kTag(x, 'fcltynm'), i: kTag(x, 'poster').replace('http://', 'https://') }); }
-      if (rows.length < 100) break;
+  const CAP = +env.KOPIS_CAP || 5; let ext = 0, err = '', stop = false;
+  const get = async (u) => { if (ext >= CAP) { stop = true; throw new Error('cap'); } ext++; try { return await kGet(u); } catch (e) { if (/Too many subrequests/.test(String(e.message || e))) stop = true; throw e; } };
+  let shows;
+  if (cache.list && cache.list.d === ymd(d)) shows = cache.list.v;
+  else {
+    const list = new Map();
+    for (let w = 0; w < 3 && !stop; w++) {
+      const a = new Date(d.getTime() + w * 31 * 864e5), b = new Date(a.getTime() + 30 * 864e5);
+      for (let pg = 1; pg <= 3; pg++) {
+        let t; try { t = await get(B + 'pblprfr?service=' + key + '&stdate=' + ymd(a) + '&eddate=' + ymd(b) + '&cpage=' + pg + '&rows=100&shcate=CCCD'); } catch (e) { err = String(e.message || e); break; }
+        const rows = t.match(/<db>[\s\S]*?<\/db>/g) || [];
+        if (!rows.length && w === 0 && pg === 1 && !/NODATA|<returncode>04/.test(t)) return { ok: false, why: 'bad body: ' + t.replace(/\s+/g, ' ').slice(0, 160) };
+        for (const x of rows) { const id = kTag(x, 'mt20id'); if (id && !list.has(id)) list.set(id, { id, t: kTag(x, 'prfnm'), s: kTag(x, 'prfpdfrom').replace(/\./g, ''), e: kTag(x, 'prfpdto').replace(/\./g, ''), v: kTag(x, 'fcltynm'), i: kTag(x, 'poster').replace('http://', 'https://') }); }
+        if (rows.length < 100) break;
+      }
     }
+    if (!list.size) return { ok: false, why: err || 'empty', ext };
+    // only complete lists are cached for the day (all three windows read)
+    shows = [...list.values()].sort((a, b) => a.s.localeCompare(b.s));
+    if (!stop) cache.list = { d: ymd(d), v: shows };
   }
-  if (!list.size) return { ok: false, why: err || 'empty' };
-  const BUDGET = 45; let used = 0, pend = 0;
-  const shows = [...list.values()].sort((a, b) => a.s.localeCompare(b.s));
+  let pend = 0;
   for (const x of shows) {
+    if (stop) { if (!cache.shw[x.id] || !cache.fac[(cache.shw[x.id] || {}).f]) pend++; continue; }
     if (!cache.shw[x.id]) {
-      if (used >= BUDGET) { pend++; continue; }
-      try { const t = await kGet(B + 'pblprfr/' + x.id + '?service=' + key); used++; cache.shw[x.id] = { f: kTag(t, 'mt10id'), u: (t.match(/<relateurl>([^<]+)<\/relateurl>/) || [])[1] || '' }; } catch (e) { err = String(e.message || e); pend++; continue; }
+      try { const t = await get(B + 'pblprfr/' + x.id + '?service=' + key); cache.shw[x.id] = { f: kTag(t, 'mt10id'), u: (t.match(/<relateurl>([^<]+)<\/relateurl>/) || [])[1] || '' }; } catch (e) { if (!stop) err = String(e.message || e); pend++; continue; }
     }
     const f = cache.shw[x.id].f;
     if (f && !cache.fac[f]) {
-      if (used >= BUDGET) { pend++; continue; }
-      try { const t = await kGet(B + 'prfplc/' + f + '?service=' + key); used++; cache.fac[f] = { la: parseFloat(kTag(t, 'la')), lo: parseFloat(kTag(t, 'lo')), a: kTag(t, 'adres') }; } catch (e) { err = String(e.message || e); pend++; continue; }
+      try { const t = await get(B + 'prfplc/' + f + '?service=' + key); cache.fac[f] = { la: parseFloat(kTag(t, 'la')), lo: parseFloat(kTag(t, 'lo')), a: kTag(t, 'adres') }; } catch (e) { if (!stop) err = String(e.message || e); pend++; continue; }
     }
   }
   const ev = [];
@@ -385,23 +392,29 @@ async function refreshKopis(env) {
     const reg = Object.keys(RXY).sort((a, b) => ((RXY[a][0] - fc.la) ** 2 + (RXY[a][1] - fc.lo) ** 2) - ((RXY[b][0] - fc.la) ** 2 + (RXY[b][1] - fc.lo) ** 2))[0];
     ev.push({ id: 'kp' + x.id, k: 'kpop', t: x.t, s: x.s, e: x.e, r: reg, la: +fc.la.toFixed(5), lo: +fc.lo.toFixed(5), a: fc.a, v: x.v, src: (sh.u || ('https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20id=' + x.id)).replace('http://', 'https://'), st: 'KOPIS', i: x.i });
   }
-  // keep cache from growing forever: drop facilities/shows no longer referenced
-  const keepF = new Set(shows.map((x) => cache.shw[x.id] && cache.shw[x.id].f)), keepS = new Set(shows.map((x) => x.id));
-  for (const k of Object.keys(cache.shw)) if (!keepS.has(k)) delete cache.shw[k];
-  for (const k of Object.keys(cache.fac)) if (!keepF.has(k)) delete cache.fac[k];
+  if (!pend) { // everything resolved: drop cache entries no longer needed
+    const keepF = new Set(shows.map((x) => cache.shw[x.id] && cache.shw[x.id].f)), keepS = new Set(shows.map((x) => x.id));
+    for (const k of Object.keys(cache.shw)) if (!keepS.has(k)) delete cache.shw[k];
+    for (const k of Object.keys(cache.fac)) if (!keepF.has(k)) delete cache.fac[k];
+  }
   await stub.fetch('https://board/kpc-set', { method: 'POST', body: JSON.stringify(cache) });
   const upd = d.toISOString().slice(0, 19) + '+09:00';
   if (ev.length) await stub.fetch('https://board/kp-set', { method: 'POST', body: JSON.stringify({ upd, ev: ev.slice(0, 150) }) });
-  return { ok: ev.length > 0, why: ev.length ? '' : (err || 'no coordinates'), n: ev.length, list: list.size, pending: pend, calls: calls + used, err };
+  return { ok: ev.length > 0, why: ev.length ? '' : (err || 'no coordinates'), n: ev.length, list: shows.length, pending: pend, step: step || 0, ext, err };
 }
-async function kopisJob(env) {
-  let r; try { r = await refreshKopis(env); } catch (e) { r = { ok: false, why: String(e && e.message || e) }; }
+async function kopisJob(env, step) {
+  step = step || 0;
+  let r; try { r = await refreshKopis(env, step); } catch (e) { r = { ok: false, why: String(e && e.message || e) }; }
   try {
     const stub = env.BOARD.get(env.BOARD.idFromName('main'));
     const lr = await stub.fetch('https://board/lastrun'); const cur = (await lr.json().catch(() => ({}))) || {};
     cur.res = cur.res || {}; cur.res['KOPIS 공연'] = r; cur.kopisAt = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 19) + '+09:00';
     await stub.fetch('https://board/lastrun-set', { method: 'POST', body: JSON.stringify(cur) });
   } catch (e) { /* ignore */ }
+  // not finished (per-invocation subrequest limit): ask a fresh invocation to continue, up to 80 times
+  if (r && r.pending > 0 && step < 80 && env.KOPIS_KEY) {
+    try { await fetch('https://www.pinnedkorea.com/api/kopis-step?n=' + (step + 1), { headers: { 'x-kopis': String(env.KOPIS_KEY).trim() } }); } catch (e) { /* next cron will continue */ }
+  }
   return r;
 }
 // Nightly job (cron 14:00 UTC = 23:00 KST): refresh all sources, then e-mail a result report.
@@ -562,6 +575,11 @@ export default {
       const r = await stub.fetch('https://board/rank');
       if (r.ok) return r;
       return env.ASSETS.fetch(new Request(url.origin + '/rank.json'));
+    }
+    if (url.pathname === '/api/kopis-step') {
+      if (!env.KOPIS_KEY || req.headers.get('x-kopis') !== String(env.KOPIS_KEY).trim()) return new Response('no', { status: 403 });
+      ctx.waitUntil(kopisJob(env, Math.min(80, +url.searchParams.get('n') || 1)));
+      return new Response('ok');
     }
     if (url.pathname === '/api/last-run') return env.BOARD.get(env.BOARD.idFromName('main')).fetch('https://board/lastrun');
     if (url.pathname === '/api/events') {
