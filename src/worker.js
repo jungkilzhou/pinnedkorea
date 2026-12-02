@@ -227,6 +227,12 @@ export class Board extends DurableObject {
 const RC = { 11: 'seoul', 26: 'busan', 27: 'daegu', 28: 'incheon', 29: 'gwangju', 30: 'daejeon', 31: 'ulsan', 36: 'chungnam', 41: 'gyeonggi', 43: 'chungbuk', 44: 'chungnam', 46: 'jeonnam', 47: 'gyeongbuk', 48: 'gyeongnam', 50: 'jeju', 51: 'gangwon', 42: 'gangwon', 52: 'jeonbuk', 45: 'jeonbuk' };
 const RXY = { seoul: [37.56, 126.99], gyeonggi: [37.45, 127.45], incheon: [37.45, 126.55], gangwon: [37.75, 128.3], chungbuk: [36.75, 127.8], chungnam: [36.5, 126.85], daejeon: [36.35, 127.4], gyeongbuk: [36.55, 128.8], daegu: [35.87, 128.6], gyeongnam: [35.4, 128.2], busan: [35.14, 129.05], ulsan: [35.55, 129.3], jeonbuk: [35.75, 127.15], jeonnam: [34.95, 126.95], gwangju: [35.16, 126.85], jeju: [33.38, 126.55] };
 // Read a JSON body; on failure return a short diagnostic (data.go.kr answers key problems with 200 + XML).
+// data.go.kr gives an Encoding key (has %xx) and a Decoding key; accept either so it is never double-encoded.
+function tourKey(env) {
+  const k = String(env.TOUR_KEY || '').trim();
+  if (/%[0-9A-Fa-f]{2}/.test(k)) { try { return decodeURIComponent(k); } catch (e) {} }
+  return k;
+}
 async function readJson(r) {
   const t = await r.text();
   try { return { j: JSON.parse(t) }; } catch (e) { return { err: 'bad body: ' + t.replace(/\s+/g, ' ').slice(0, 140) }; }
@@ -238,7 +244,7 @@ async function refreshEvents(env) {
   const start = ymd(d), cut = ymd(new Date(d.getTime() + 400 * 864e5));
   const out = [];
   for (let p = 1; p <= 10; p++) {
-    const r = await fetch('https://apis.data.go.kr/B551011/EngService2/searchFestival2?serviceKey=' + encodeURIComponent(env.TOUR_KEY) + '&MobileOS=ETC&MobileApp=PinnedKorea&_type=json&numOfRows=100&pageNo=' + p + '&arrange=A&eventStartDate=' + start);
+    const r = await fetch('https://apis.data.go.kr/B551011/EngService2/searchFestival2?serviceKey=' + encodeURIComponent(tourKey(env)) + '&MobileOS=ETC&MobileApp=PinnedKorea&_type=json&numOfRows=100&pageNo=' + p + '&arrange=A&eventStartDate=' + start);
     if (!r.ok) { const b = (await r.text()).replace(/\s+/g, ' ').slice(0, 160); return { ok: false, why: 'http ' + r.status + ' ' + b }; }
     const rj = await readJson(r); if (rj.err) return { ok: false, why: rj.err };
     const j = rj.j, bd = j.response && j.response.body, it = bd && bd.items && bd.items.item;
@@ -263,7 +269,7 @@ const SIDO = { 11: '서울', 26: '부산', 27: '대구', 28: '인천', 29: '광�
 // Foreign visitors by district (KTO DataLab, mobile-network based). Data lags ~1 month, so find the latest available day first.
 async function refreshRank(env) {
   if (!env.TOUR_KEY) return { ok: false, why: 'no TOUR_KEY' };
-  const base = 'https://apis.data.go.kr/B551011/DataLabService/locgoRegnVisitrDDList?serviceKey=' + encodeURIComponent(env.TOUR_KEY) + '&MobileOS=ETC&MobileApp=PinnedKorea&_type=json';
+  const base = 'https://apis.data.go.kr/B551011/DataLabService/locgoRegnVisitrDDList?serviceKey=' + encodeURIComponent(tourKey(env)) + '&MobileOS=ETC&MobileApp=PinnedKorea&_type=json';
   const fmt = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
   const cnt = async (s, e, rows, page) => {
     const r = await fetch(base + '&numOfRows=' + rows + '&pageNo=' + page + '&startYmd=' + s + '&endYmd=' + e);
