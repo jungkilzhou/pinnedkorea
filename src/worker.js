@@ -172,6 +172,11 @@ export class Board extends DurableObject {
       return v ? new Response(v, { headers: { 'content-type': 'application/json; charset=utf-8' } }) : Response.json({ error: 'none' }, { status: 404 });
     }
     if (u.pathname === '/auto-set') { await this.ctx.storage.put('auto', await req.text()); return Response.json({ ok: true }); }
+    if (u.pathname === '/kp' || u.pathname === '/kpc') {
+      const v = await this.ctx.storage.get(u.pathname.slice(1));
+      return v ? new Response(v, { headers: { 'content-type': 'application/json; charset=utf-8' } }) : Response.json({ error: 'none' }, { status: 404 });
+    }
+    if (u.pathname === '/kp-set' || u.pathname === '/kpc-set') { await this.ctx.storage.put(u.pathname.slice(1, -4), await req.text()); return Response.json({ ok: true }); }
     if (u.pathname === '/events-set') { await this.ctx.storage.put('events', await req.text()); return Response.json({ ok: true }); }
     if (u.pathname === '/together-list') return Response.json({ rows: this.rows('SELECT * FROM together ORDER BY id DESC LIMIT 200') });
     const b = await req.json().catch(() => ({}));
@@ -331,6 +336,73 @@ async function refreshSeoul(env) {
   out.sort((a, b) => (a.s + a.t).localeCompare(b.s + b.t));
   const seen = new Set(), uniq = out.filter((x) => !seen.has(x.id) && seen.add(x.id));
   return { ok: uniq.length > 0, why: uniq.length ? '' : 'empty', ev: uniq.slice(0, 120) };
+}
+// KOPIS (performing arts) - concerts. Own cron (23:10 KST) so it gets its own subrequest budget; facility/show lookups are cached in the DO.
+const kTag = (x, t) => { const m = x.match(new RegExp('<' + t + '>([\\s\\S]*?)</' + t + '>')); return m ? m[1].trim() : ''; };
+async function kGet(url) {
+  let r;
+  try { r = await fetch(url); } catch (e) { r = await fetch(url.replace('http://', 'https://')); }
+  const t = await r.text();
+  if (!r.ok) throw new Error('http ' + r.status + ' ' + t.replace(/\s+/g, ' ').slice(0, 140));
+  return t;
+}
+async function refreshKopis(env) {
+  if (!env.KOPIS_KEY) return { ok: false, why: 'no KOPIS_KEY' };
+  const key = encodeURIComponent(String(env.KOPIS_KEY).trim()), B = 'http://www.kopis.or.kr/openApi/restful/';
+  const stub = env.BOARD.get(env.BOARD.idFromName('main'));
+  const cr = await stub.fetch('https://board/kpc'); const cache = cr.ok ? (await cr.json().catch(() => null)) || {} : {};
+  cache.fac = cache.fac || {}; cache.shw = cache.shw || {};
+  const d = new Date(Date.now() + 9 * 3600e3), ymd = (x) => x.toISOString().slice(0, 10).replace(/-/g, '');
+  const list = new Map(); let calls = 0, err = '';
+  for (let w = 0; w < 3; w++) {
+    const a = new Date(d.getTime() + w * 31 * 864e5), b = new Date(a.getTime() + 30 * 864e5);
+    for (let pg = 1; pg <= 3; pg++) {
+      let t; try { t = await kGet(B + 'pblprfr?service=' + key + '&stdate=' + ymd(a) + '&eddate=' + ymd(b) + '&cpage=' + pg + '&rows=100&shcate=CCCD'); calls++; } catch (e) { err = String(e.message || e); break; }
+      const rows = t.match(/<db>[\s\S]*?<\/db>/g) || [];
+      if (!rows.length && w === 0 && pg === 1 && !/NODATA|<returncode>04/.test(t)) return { ok: false, why: 'bad body: ' + t.replace(/\s+/g, ' ').slice(0, 160) };
+      for (const x of rows) { const id = kTag(x, 'mt20id'); if (id && !list.has(id)) list.set(id, { id, t: kTag(x, 'prfnm'), s: kTag(x, 'prfpdfrom').replace(/\./g, ''), e: kTag(x, 'prfpdto').replace(/\./g, ''), v: kTag(x, 'fcltynm'), i: kTag(x, 'poster').replace('http://', 'https://') }); }
+      if (rows.length < 100) break;
+    }
+  }
+  if (!list.size) return { ok: false, why: err || 'empty' };
+  const BUDGET = 45; let used = 0, pend = 0;
+  const shows = [...list.values()].sort((a, b) => a.s.localeCompare(b.s));
+  for (const x of shows) {
+    if (!cache.shw[x.id]) {
+      if (used >= BUDGET) { pend++; continue; }
+      try { const t = await kGet(B + 'pblprfr/' + x.id + '?service=' + key); used++; cache.shw[x.id] = { f: kTag(t, 'mt10id'), u: (t.match(/<relateurl>([^<]+)<\/relateurl>/) || [])[1] || '' }; } catch (e) { err = String(e.message || e); pend++; continue; }
+    }
+    const f = cache.shw[x.id].f;
+    if (f && !cache.fac[f]) {
+      if (used >= BUDGET) { pend++; continue; }
+      try { const t = await kGet(B + 'prfplc/' + f + '?service=' + key); used++; cache.fac[f] = { la: parseFloat(kTag(t, 'la')), lo: parseFloat(kTag(t, 'lo')), a: kTag(t, 'adres') }; } catch (e) { err = String(e.message || e); pend++; continue; }
+    }
+  }
+  const ev = [];
+  for (const x of shows) {
+    const sh = cache.shw[x.id], fc = sh && cache.fac[sh.f];
+    if (!fc || !(fc.la > 30) || !(fc.lo > 120)) continue;
+    const reg = Object.keys(RXY).sort((a, b) => ((RXY[a][0] - fc.la) ** 2 + (RXY[a][1] - fc.lo) ** 2) - ((RXY[b][0] - fc.la) ** 2 + (RXY[b][1] - fc.lo) ** 2))[0];
+    ev.push({ id: 'kp' + x.id, k: 'kpop', t: x.t, s: x.s, e: x.e, r: reg, la: +fc.la.toFixed(5), lo: +fc.lo.toFixed(5), a: fc.a, v: x.v, src: (sh.u || ('https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20id=' + x.id)).replace('http://', 'https://'), st: 'KOPIS', i: x.i });
+  }
+  // keep cache from growing forever: drop facilities/shows no longer referenced
+  const keepF = new Set(shows.map((x) => cache.shw[x.id] && cache.shw[x.id].f)), keepS = new Set(shows.map((x) => x.id));
+  for (const k of Object.keys(cache.shw)) if (!keepS.has(k)) delete cache.shw[k];
+  for (const k of Object.keys(cache.fac)) if (!keepF.has(k)) delete cache.fac[k];
+  await stub.fetch('https://board/kpc-set', { method: 'POST', body: JSON.stringify(cache) });
+  const upd = d.toISOString().slice(0, 19) + '+09:00';
+  if (ev.length) await stub.fetch('https://board/kp-set', { method: 'POST', body: JSON.stringify({ upd, ev: ev.slice(0, 150) }) });
+  return { ok: ev.length > 0, why: ev.length ? '' : (err || 'no coordinates'), n: ev.length, list: list.size, pending: pend, calls: calls + used, err };
+}
+async function kopisJob(env) {
+  let r; try { r = await refreshKopis(env); } catch (e) { r = { ok: false, why: String(e && e.message || e) }; }
+  try {
+    const stub = env.BOARD.get(env.BOARD.idFromName('main'));
+    const lr = await stub.fetch('https://board/lastrun'); const cur = (await lr.json().catch(() => ({}))) || {};
+    cur.res = cur.res || {}; cur.res['KOPIS 공연'] = r; cur.kopisAt = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 19) + '+09:00';
+    await stub.fetch('https://board/lastrun-set', { method: 'POST', body: JSON.stringify(cur) });
+  } catch (e) { /* ignore */ }
+  return r;
 }
 // Nightly job (cron 14:00 UTC = 23:00 KST): refresh all sources, then e-mail a result report.
 async function nightly(env) {
@@ -503,6 +575,11 @@ export default {
         const a = await ra.json().catch(() => null);
         if (a && a.ev) base = { upd: String(a.upd) > String(base.upd || '') ? a.upd : base.upd, ev: (base.ev || []).concat(a.ev) };
       }
+      const rk = await stub.fetch('https://board/kp');
+      if (rk.ok) {
+        const k = await rk.json().catch(() => null);
+        if (k && k.ev) base = { upd: String(k.upd) > String(base.upd || '') ? k.upd : base.upd, ev: (base.ev || []).concat(k.ev) };
+      }
       return new Response(JSON.stringify(base), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     }
     if (url.pathname === '/api/events-refresh' && req.method === 'POST' && env.REFRESH_TOKEN && req.headers.get('x-token') === env.REFRESH_TOKEN) {
@@ -555,5 +632,5 @@ export default {
     }
     return env.ASSETS.fetch(req);
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(nightly(env)); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(event.cron === '0 14 * * *' ? nightly(env) : kopisJob(env)); },
 };
