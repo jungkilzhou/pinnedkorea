@@ -2025,7 +2025,7 @@ function hikeHTML(){
  var U=HK.u,lc=['#2E9E7B','#E0A526','#E94F3D'];
  var h='<h2 class="h2">'+esc(pick(HK.h))+'</h2><p class="lead">'+esc(pick(HK.l))+'</p><div class="hkg">';
  HK.c.forEach(function(c){var lv=HK.lv[c.lv];h+='<article class="hkc"><div class="hkph"><img src="img/hike/'+c.f+'.jpg" alt="'+esc(pick(c.n))+'" loading="lazy"></div><div class="hkb"><div class="hkt"><b>'+esc(pick(c.n))+'</b><span class="hkl" style="background:'+lc[c.lv]+'">'+esc(pick(lv))+'</span></div><div class="hkm"><span>'+esc(pick(U.alt))+' <b>'+c.a+' m</b></span><span>'+esc(pick(U.dist))+' <b>'+esc(c.d)+'</b></span><span>'+esc(pick(U.time))+' <b>'+esc(c.t)+'</b></span></div>'+hkProf(c)+'<p class="hks">'+esc(pick(U.st))+': '+esc(pick(c.st))+'</p><p class="hkk">'+esc(pick(c.k[0]))+'</p><a class="hke" href="https://earth.google.com/web/search/'+c.la+','+c.lo+'" target="_blank" rel="noopener">'+esc(pick(U.earth))+' ↗</a>'+hkSoc(c)+'</div></article>';});
- h+='</div><p class="nwnote">'+esc(pick(U.apx))+'</p><p class="nwnote" style="font-size:11px">Photos: Wikimedia Commons (CC0 / CC BY-SA), temporary.</p>';
+ h+='</div><p class="nwnote">'+esc(pick(U.apx))+'</p><p class="nwnote" style="font-size:11px">Photos: Wikimedia Commons (CC0 / CC BY-SA), temporary placeholders.</p>';
  var R=HK.r;h+='<h3 class="nwh">'+esc(pick(R.h))+'</h3><ul class="hkr">';
  [R.i,R.j,R.g].forEach(function(x){h+='<li><b>'+esc(pick(x[0]))+'</b> · '+esc(pick(x[1]))+'</li>';});
  h+='</ul><p class="lead" style="font-size:14px">'+esc(pick(R.x))+'</p><div class="cta" style="margin:6px 0 0"><a class="hka" href="https://www.visitseoul.net" target="_blank" rel="noopener">'+esc(pick(R.a))+' ↗</a></div>';
