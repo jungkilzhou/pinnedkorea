@@ -1697,7 +1697,7 @@ function ymd(d){return d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate());}
 function ymdD(s){return new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));}
 function fmtD(s){try{return ymdD(s).toLocaleDateString(lang==='tw'?'zh-TW':lang==='zh'?'zh-CN':lang,{month:'short',day:'numeric'});}catch(e){return s;}}
 function rangeD(e){return e.s===e.e?fmtD(e.s):fmtD(e.s)+' – '+fmtD(e.e);}
-function nowAll(){return NOW.cul.concat(NOW.kto);}
+function nowAll(){var cs={};NOW.cul.forEach(function(c){if(c.k==='beauty')cs[c.s]=1;});return NOW.cul.concat(NOW.kto.filter(function(x){return !(x.k==='beauty'&&cs[x.s]);}));}
 function hasKo(x){return /[가-힣]/.test(x||'');}
 function evT(e){if(lang==='ko'){var m=!e.te&&String(e.t).match(/\(([^()]*[가-힣][^()]*)\)/);return m?m[1]:e.t;}return e.te||String(e.t).replace(/\s*\([^()]*[가-힣][^()]*\)\s*/,' ').trim();}
 function evV(e){if(e.te||e.ve){return lang==='ko'?e.v:(e.ve||e.v);}return regName(e.r);}
@@ -1805,7 +1805,7 @@ NOW.wx.date=defWx();
 function loadRank(){fetch('/api/rank').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch('/rank.json').then(function(r){return r.json();});}).then(function(j){if(j&&j.top){RK.top=j.top;RK.from=j.from;RK.to=j.to;RK.ok=true;var el=document.getElementById('sec-ctry');if(el)el.innerHTML=ctryHTML();}}).catch(function(){});}
 function loadNow(){loadRank();
  fetch('/culture.json').then(function(r){return r.json();}).then(function(j){NOW.cul=(j.ev||[]).map(function(x){return x;});if(j.upd&&String(j.upd)>String(NOW.upd||''))NOW.upd=j.upd;renderNow();}).catch(function(){});
- fetch('/api/events').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch('/events.json').then(function(r){return r.json();});}).then(function(j){if(j.upd&&String(j.upd)>String(NOW.upd||''))NOW.upd=j.upd;NOW.kto=(j.ev||[]).map(function(x){x.k='fest';x.v=x.a;x.src='https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_6.jsp?cid='+x.id;x.st='VisitKorea';return x;});renderNow();}).catch(function(){});
+ fetch('/api/events').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch('/events.json').then(function(r){return r.json();});}).then(function(j){if(j.upd&&String(j.upd)>String(NOW.upd||''))NOW.upd=j.upd;NOW.kto=(j.ev||[]).map(function(x){x.k=x.k||'fest';x.v=x.v||x.a;x.src=x.src||'https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_6.jsp?cid='+x.id;x.st=x.st||'VisitKorea';return x;});renderNow();}).catch(function(){});
 }
 /* condition filters */
 var COND={tax:false,hal:false,pet:false,acc:false};

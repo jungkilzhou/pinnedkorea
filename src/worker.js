@@ -165,6 +165,11 @@ export class Board extends DurableObject {
       return v ? new Response(v, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=1800' } }) : Response.json({ error: 'none' }, { status: 404 });
     }
     if (u.pathname === '/rank-set') { await this.ctx.storage.put('rank', await req.text()); return Response.json({ ok: true }); }
+    if (u.pathname === '/auto') {
+      const v = await this.ctx.storage.get('auto');
+      return v ? new Response(v, { headers: { 'content-type': 'application/json; charset=utf-8' } }) : Response.json({ error: 'none' }, { status: 404 });
+    }
+    if (u.pathname === '/auto-set') { await this.ctx.storage.put('auto', await req.text()); return Response.json({ ok: true }); }
     if (u.pathname === '/events-set') { await this.ctx.storage.put('events', await req.text()); return Response.json({ ok: true }); }
     if (u.pathname === '/together-list') return Response.json({ rows: this.rows('SELECT * FROM together ORDER BY id DESC LIMIT 200') });
     const b = await req.json().catch(() => ({}));
@@ -275,6 +280,67 @@ async function refreshRank(env) {
   const stub = env.BOARD.get(env.BOARD.idFromName('main'));
   await stub.fetch('https://board/rank-set', { method: 'POST', body: JSON.stringify({ from: fmt(first), to: fmt(last), days: 14, top }) });
   return { ok: true, to: fmt(last) };
+}
+
+// Olive Young Day is held on the 25th-27th of every month (estimate; the quarterly 올영세일 is curated by hand).
+function oliveYoungDays(env) {
+  const d = new Date(Date.now() + 9 * 3600e3), today = d.toISOString().slice(0, 10).replace(/-/g, ''), out = [];
+  for (let k = 0; k < 4; k++) {
+    const m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + k, 1)), y = m.getUTCFullYear(), mo = String(m.getUTCMonth() + 1).padStart(2, '0');
+    if (y + mo + '27' < today) continue;
+    out.push({ id: 'oy' + y + mo, k: 'beauty', t: '올영데이 (' + (m.getUTCMonth() + 1) + '월)', s: y + mo + '25', e: y + mo + '27', r: 'seoul', la: 37.5636, lo: 126.9853, a: '전국 올리브영 · 매월 25~27일 기준(추정)', src: 'https://www.oliveyoung.co.kr', st: 'Olive Young (매월 25~27일 기준)', te: 'Olive Young Day (' + mo + ')', ve: 'Olive Young stores nationwide' });
+  }
+  return out;
+}
+// Seoul Open Data (열린데이터광장) culturalEventInfo. Needs the SEOUL_KEY secret.
+async function refreshSeoul(env) {
+  if (!env.SEOUL_KEY) return { ok: false, why: 'no SEOUL_KEY', ev: [] };
+  const d = new Date(Date.now() + 9 * 3600e3), today = d.toISOString().slice(0, 10).replace(/-/g, ''), out = [];
+  for (let from = 1; from <= 1001; from += 1000) {
+    const r = await fetch('http://openapi.seoul.go.kr:8088/' + encodeURIComponent(env.SEOUL_KEY) + '/json/culturalEventInfo/' + from + '/' + (from + 999) + '/');
+    if (!r.ok) return { ok: false, why: 'http ' + r.status, ev: [] };
+    const j = await r.json(), b = j.culturalEventInfo;
+    if (!b || !b.row) return { ok: false, why: (j.RESULT && j.RESULT.MESSAGE) || 'empty', ev: [] };
+    for (const x of b.row) {
+      const s = String(x.STRTDATE || '').slice(0, 10).replace(/-/g, ''), e = String(x.END_DATE || '').slice(0, 10).replace(/-/g, '');
+      const la = parseFloat(x.LAT), lo = parseFloat(x.LOT);
+      if (!s || !e || e < today || !(la > 33) || !(lo > 124)) continue;
+      if (!/축제|전시|공연|콘서트|행사|기타/.test(String(x.CODENAME || '')) && !x.TITLE) continue;
+      out.push({ id: 'sl' + String(x.ORG_LINK || x.TITLE).length + s + String(x.TITLE).slice(0, 12), k: 'fest', t: String(x.TITLE || '').trim(), s, e, r: 'seoul', la: +la.toFixed(4), lo: +lo.toFixed(4), a: String(x.PLACE || '').trim(), v: String(x.PLACE || '').trim(), src: String(x.ORG_LINK || 'https://culture.seoul.go.kr'), st: '서울시 문화행사', i: String(x.MAIN_IMG || '').replace('http://', 'https://') });
+    }
+    if (b.list_total_count <= from + 999) break;
+  }
+  out.sort((a, b) => (a.s + a.t).localeCompare(b.s + b.t));
+  return { ok: out.length > 0, why: out.length ? '' : 'empty', ev: out.slice(0, 80) };
+}
+// Nightly job (cron 14:00 UTC = 23:00 KST): refresh all sources, then e-mail a result report.
+async function nightly(env) {
+  const d = new Date(Date.now() + 9 * 3600e3), res = {};
+  const run = async (k, f) => { try { res[k] = await f(); } catch (e) { res[k] = { ok: false, why: String(e && e.message || e) }; } };
+  await run('관광공사 행사(TourAPI)', () => refreshEvents(env));
+  await run('관광공사 외국인 방문 순위', () => refreshRank(env));
+  const sl = await refreshSeoul(env).catch((e) => ({ ok: false, why: String(e && e.message || e), ev: [] }));
+  res['서울시 문화행사'] = { ok: sl.ok, why: sl.why, n: sl.ev.length };
+  const oy = oliveYoungDays(env);
+  res['올리브영 올영데이'] = { ok: true, n: oy.length };
+  const upd = d.toISOString().slice(0, 19) + '+09:00';
+  try {
+    const stub = env.BOARD.get(env.BOARD.idFromName('main'));
+    await stub.fetch('https://board/auto-set', { method: 'POST', body: JSON.stringify({ upd, ev: sl.ev.concat(oy) }) });
+  } catch (e) { res['저장'] = { ok: false, why: String(e && e.message || e) }; }
+  const bad = Object.keys(res).filter((k) => !res[k].ok);
+  const line = (k) => k + ': ' + (res[k].ok ? '성공' + (res[k].n != null ? ' (' + res[k].n + '건)' : '') : '실패 - ' + res[k].why);
+  if (env.NOTIFY_EMAIL) {
+    const origin = 'https://www.pinnedkorea.com';
+    try {
+      await fetch('https://formsubmit.co/ajax/' + env.NOTIFY_EMAIL, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json', origin, referer: origin + '/' },
+        body: JSON.stringify({ _subject: '[PINNED KOREA] 야간 업데이트 ' + (bad.length ? '일부 실패 (' + bad.length + ')' : '전체 성공') + ' · ' + upd.slice(0, 10), _template: 'box', _captcha: 'false', 실행시각: upd.replace('T', ' ').slice(0, 16) + ' KST', ...Object.fromEntries(Object.keys(res).map((k) => [k, line(k).slice(k.length + 2)])) }),
+      });
+    } catch (e) { /* best-effort */ }
+  }
+  return res;
 }
 
 export default {
@@ -407,12 +473,19 @@ export default {
     }
     if (url.pathname === '/api/events') {
       const stub = env.BOARD.get(env.BOARD.idFromName('main'));
+      let base = null;
       const r = await stub.fetch('https://board/events');
-      if (r.ok) return r;
-      return env.ASSETS.fetch(new Request(url.origin + '/events.json'));
+      if (r.ok) base = await r.json().catch(() => null);
+      if (!base) base = await (await env.ASSETS.fetch(new Request(url.origin + '/events.json'))).json();
+      const ra = await stub.fetch('https://board/auto');
+      if (ra.ok) {
+        const a = await ra.json().catch(() => null);
+        if (a && a.ev) base = { upd: String(a.upd) > String(base.upd || '') ? a.upd : base.upd, ev: (base.ev || []).concat(a.ev) };
+      }
+      return new Response(JSON.stringify(base), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     }
     if (url.pathname === '/api/events-refresh' && req.method === 'POST' && env.REFRESH_TOKEN && req.headers.get('x-token') === env.REFRESH_TOKEN) {
-      return json({ events: await refreshEvents(env), rank: await refreshRank(env).catch((e) => ({ ok: false, why: String(e) })) });
+      return json({ nightly: await nightly(env) });
     }
     if (url.pathname === '/api/together') {
       const stub = env.BOARD.get(env.BOARD.idFromName('main'));
@@ -461,5 +534,5 @@ export default {
     }
     return env.ASSETS.fetch(req);
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(Promise.all([refreshEvents(env), refreshRank(env)])); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(nightly(env)); },
 };

@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-01T14:23:25+09:00",
+ "upd": "2026-12-02T23:00:00+09:00",
  "ev": [
   {
    "id": "c1",
@@ -820,6 +820,26 @@
    ],
    "src": "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
    "st": "Soompi"
+  },
+  {
+   "id": "c42",
+   "k": "kpop",
+   "t": "2026 성시경 연말 콘서트",
+   "s": "20261231",
+   "e": "20270103",
+   "r": "seoul",
+   "la": 37.5189,
+   "lo": 127.1269,
+   "v": "KSPO 돔 · 올림픽공원",
+   "tags": [
+    "성시경",
+    "성시경콘서트"
+   ],
+   "who": "Sung Si-kyung",
+   "src": "https://nol.yanolja.com/ticket/products/26015783",
+   "st": "NOL 티켓",
+   "te": "Sung Si-kyung Year-End Concert 2026",
+   "ve": "KSPO DOME, Olympic Park"
   }
  ]
 }
