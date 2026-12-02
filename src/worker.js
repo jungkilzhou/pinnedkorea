@@ -340,7 +340,8 @@ async function refreshSeoul(env) {
 // KOPIS (performing arts) - concerts. Own cron (23:10 KST) so it gets its own subrequest budget; facility/show lookups are cached in the DO.
 const kTag = (x, t) => { const m = x.match(new RegExp('<' + t + '>([\\s\\S]*?)</' + t + '>')); return m ? m[1].trim() : ''; };
 async function kGet(url) {
-  const r = await fetch(url);
+  await new Promise((ok) => setTimeout(ok, 800)); // be gentle with KOPIS (it blocks bursts)
+  const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; PinnedKorea/1.0; +https://www.pinnedkorea.com)', accept: 'application/xml,text/xml,*/*' } });
   const t = await r.text();
   if (!r.ok) throw new Error('http ' + r.status + ' ' + t.replace(/\s+/g, ' ').slice(0, 140));
   return t;
