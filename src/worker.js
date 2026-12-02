@@ -340,15 +340,14 @@ async function refreshSeoul(env) {
 // KOPIS (performing arts) - concerts. Own cron (23:10 KST) so it gets its own subrequest budget; facility/show lookups are cached in the DO.
 const kTag = (x, t) => { const m = x.match(new RegExp('<' + t + '>([\\s\\S]*?)</' + t + '>')); return m ? m[1].trim() : ''; };
 async function kGet(url) {
-  let r;
-  try { r = await fetch(url); } catch (e) { if (/Too many subrequests/.test(String(e && e.message))) throw e; r = await fetch(url.replace('https://', 'http://')); }
+  const r = await fetch(url);
   const t = await r.text();
   if (!r.ok) throw new Error('http ' + r.status + ' ' + t.replace(/\s+/g, ' ').slice(0, 140));
   return t;
 }
 async function refreshKopis(env, step) {
   if (!env.KOPIS_KEY) return { ok: false, why: 'no KOPIS_KEY' };
-  const key = encodeURIComponent(String(env.KOPIS_KEY).trim()), B = 'https://www.kopis.or.kr/openApi/restful/';
+  const key = encodeURIComponent(String(env.KOPIS_KEY).trim()), B = 'http://www.kopis.or.kr/openApi/restful/';
   const stub = env.BOARD.get(env.BOARD.idFromName('main'));
   const cr = await stub.fetch('https://board/kpc'); const cache = cr.ok ? (await cr.json().catch(() => null)) || {} : {};
   cache.fac = cache.fac || {}; cache.shw = cache.shw || {};
