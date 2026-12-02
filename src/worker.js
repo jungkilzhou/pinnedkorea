@@ -165,6 +165,8 @@ export class Board extends DurableObject {
       return v ? new Response(v, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=1800' } }) : Response.json({ error: 'none' }, { status: 404 });
     }
     if (u.pathname === '/rank-set') { await this.ctx.storage.put('rank', await req.text()); return Response.json({ ok: true }); }
+    if (u.pathname === '/lastrun') { const v = await this.ctx.storage.get('lastrun'); return new Response(v || '{}', { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } }); }
+    if (u.pathname === '/lastrun-set') { await this.ctx.storage.put('lastrun', await req.text()); return Response.json({ ok: true }); }
     if (u.pathname === '/auto') {
       const v = await this.ctx.storage.get('auto');
       return v ? new Response(v, { headers: { 'content-type': 'application/json; charset=utf-8' } }) : Response.json({ error: 'none' }, { status: 404 });
@@ -224,6 +226,11 @@ export class Board extends DurableObject {
 
 const RC = { 11: 'seoul', 26: 'busan', 27: 'daegu', 28: 'incheon', 29: 'gwangju', 30: 'daejeon', 31: 'ulsan', 36: 'chungnam', 41: 'gyeonggi', 43: 'chungbuk', 44: 'chungnam', 46: 'jeonnam', 47: 'gyeongbuk', 48: 'gyeongnam', 50: 'jeju', 51: 'gangwon', 42: 'gangwon', 52: 'jeonbuk', 45: 'jeonbuk' };
 const RXY = { seoul: [37.56, 126.99], gyeonggi: [37.45, 127.45], incheon: [37.45, 126.55], gangwon: [37.75, 128.3], chungbuk: [36.75, 127.8], chungnam: [36.5, 126.85], daejeon: [36.35, 127.4], gyeongbuk: [36.55, 128.8], daegu: [35.87, 128.6], gyeongnam: [35.4, 128.2], busan: [35.14, 129.05], ulsan: [35.55, 129.3], jeonbuk: [35.75, 127.15], jeonnam: [34.95, 126.95], gwangju: [35.16, 126.85], jeju: [33.38, 126.55] };
+// Read a JSON body; on failure return a short diagnostic (data.go.kr answers key problems with 200 + XML).
+async function readJson(r) {
+  const t = await r.text();
+  try { return { j: JSON.parse(t) }; } catch (e) { return { err: 'bad body: ' + t.replace(/\s+/g, ' ').slice(0, 140) }; }
+}
 // Pull festivals from KTO TourAPI (EngService2) and keep them in the Board DO. Needs the TOUR_KEY secret.
 async function refreshEvents(env) {
   if (!env.TOUR_KEY) return { ok: false, why: 'no TOUR_KEY' };
@@ -233,7 +240,8 @@ async function refreshEvents(env) {
   for (let p = 1; p <= 10; p++) {
     const r = await fetch('https://apis.data.go.kr/B551011/EngService2/searchFestival2?serviceKey=' + encodeURIComponent(env.TOUR_KEY) + '&MobileOS=ETC&MobileApp=PinnedKorea&_type=json&numOfRows=100&pageNo=' + p + '&arrange=A&eventStartDate=' + start);
     if (!r.ok) return { ok: false, why: 'http ' + r.status };
-    const j = await r.json(), bd = j.response && j.response.body, it = bd && bd.items && bd.items.item;
+    const rj = await readJson(r); if (rj.err) return { ok: false, why: rj.err };
+    const j = rj.j, bd = j.response && j.response.body, it = bd && bd.items && bd.items.item;
     if (!it) break;
     for (const x of it) {
       const la = parseFloat(x.mapy), lo = parseFloat(x.mapx);
@@ -260,7 +268,8 @@ async function refreshRank(env) {
   const cnt = async (s, e, rows, page) => {
     const r = await fetch(base + '&numOfRows=' + rows + '&pageNo=' + page + '&startYmd=' + s + '&endYmd=' + e);
     if (!r.ok) throw new Error('http ' + r.status);
-    return (await r.json()).response.body;
+    const rj = await readJson(r); if (rj.err) throw new Error(rj.err);
+    return rj.j.response.body;
   };
   const now = new Date(Date.now() + 9 * 3600e3);
   let probe = null;
@@ -300,7 +309,8 @@ async function refreshSeoul(env) {
   for (let from = 1, total = 1e9; from <= total && from <= 30000; from += 1000) {
     const r = await fetch('http://openapi.seoul.go.kr:8088/' + encodeURIComponent(env.SEOUL_KEY) + '/json/aiViewCulture/' + from + '/' + (from + 999) + '/');
     if (!r.ok) return { ok: false, why: 'http ' + r.status, ev: [] };
-    const j = await r.json(), b = j.aiViewCulture;
+    const rj = await readJson(r); if (rj.err) return { ok: false, why: rj.err, ev: [] };
+    const j = rj.j, b = j.aiViewCulture;
     if (!b) return { ok: false, why: (j.RESULT && j.RESULT.MESSAGE) || 'bad response', ev: [] };
     total = b.list_total_count || 0;
     for (const x of b.row || []) {
@@ -331,6 +341,7 @@ async function nightly(env) {
     const stub = env.BOARD.get(env.BOARD.idFromName('main'));
     await stub.fetch('https://board/auto-set', { method: 'POST', body: JSON.stringify({ upd, ev: sl.ev.concat(oy) }) });
   } catch (e) { res['저장'] = { ok: false, why: String(e && e.message || e) }; }
+  try { await env.BOARD.get(env.BOARD.idFromName('main')).fetch('https://board/lastrun-set', { method: 'POST', body: JSON.stringify({ at: upd, res }) }); } catch (e) { /* ignore */ }
   const bad = Object.keys(res).filter((k) => !res[k].ok);
   const line = (k) => k + ': ' + (res[k].ok ? '성공' + (res[k].n != null ? ' (' + res[k].n + '건)' : '') : '실패 - ' + res[k].why);
   if (env.NOTIFY_EMAIL) {
@@ -474,6 +485,7 @@ export default {
       if (r.ok) return r;
       return env.ASSETS.fetch(new Request(url.origin + '/rank.json'));
     }
+    if (url.pathname === '/api/last-run') return env.BOARD.get(env.BOARD.idFromName('main')).fetch('https://board/lastrun');
     if (url.pathname === '/api/events') {
       const stub = env.BOARD.get(env.BOARD.idFromName('main'));
       let base = null;
