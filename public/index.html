@@ -29,7 +29,7 @@
 :root{
   --bg:#F5F3ED;--surface:#FFFEFA;--surface2:#EDEFE9;--fg:#183235;--muted:#647979;--line:#E1E5DF;
   --accent:#E94F3D;--accenttext:#B74A3D;--sos:#E94F3D;--sage:#91B5A8;--mint:#DCECE5;
-  --c-sight:#D83A2E;--c-food:#C77D00;--c-stay:#2C5BD4;--c-store:#168A5C;--c-gov:#3B4350;--c-transit:#0C8CA6;--c-event:#A83A86;--c-shop:#7A4FD6;--c-school:#8A5A2B;
+  --c-sight:#D83A2E;--c-food:#C77D00;--c-stay:#2C5BD4;--c-store:#168A5C;--c-gov:#3B4350;--c-transit:#0C8CA6;--c-event:#A83A86;--c-shop:#7A4FD6;--c-school:#8A5A2B;--c-park:#2F8F46;
   --glyph:#FFFFFF;--pinedge:#FFFFFF;--shadow:0 18px 55px rgba(24,50,53,.09);
   --night:#08141D;
   --fontb:"Pretendard","Pretendard Variable",system-ui,-apple-system,"Apple SD Gothic Neo","Hiragino Sans","PingFang SC","PingFang TC","Microsoft YaHei","Malgun Gothic","Noto Sans KR",sans-serif;
@@ -48,7 +48,7 @@ button{cursor:pointer}
 /* night scope: header + hero + map keep one dark look in every theme */
 .night{--surface:#122230;--surface2:#1B3144;--fg:#EAF3F8;--muted:#A3BBC9;--line:#2C4558;
   --accent:#FF4A3D;--accenttext:#FF7A6F;--glyph:#0B1416;--pinedge:#08141D;
-  --c-sight:#FF6A5C;--c-food:#FFB627;--c-stay:#6E93FF;--c-store:#3ECF94;--c-gov:#A9B5C8;--c-transit:#36C8E0;--c-event:#E070BC;--c-shop:#B58CFF;--c-school:#D9A066;
+  --c-sight:#FF6A5C;--c-food:#FFB627;--c-stay:#6E93FF;--c-store:#3ECF94;--c-gov:#A9B5C8;--c-transit:#36C8E0;--c-event:#E070BC;--c-shop:#B58CFF;--c-school:#D9A066;--c-park:#5BD27C;
   background:var(--night);color:var(--fg);color-scheme:dark}
 
 /* header */
@@ -502,7 +502,7 @@ html.pg-lock,html.pg-lock body{overflow:hidden}
 .hkp{width:100%;height:auto;color:var(--fg);display:block}
 .hks{font-size:13px;margin:8px 0 4px}.hkk{font-size:13px;color:var(--muted);margin:0 0 8px}
 .hke,.hka{display:inline-block;font-size:13px;font-weight:700;color:var(--accenttext);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-.hksoc{display:flex;align-items:center;gap:8px;margin-top:10px}.hksoc a{display:block;line-height:0;border:0;padding:0}.hksoc span{font-size:12.5px;color:var(--muted);font-weight:700}
+button.hka{background:none;font-family:inherit;cursor:pointer}.hksoc{display:flex;align-items:center;gap:8px;margin-top:10px}.hksoc a{display:block;line-height:0;border:0;padding:0}.hksoc span{font-size:12.5px;color:var(--muted);font-weight:700}
 .hkr,.hksf{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.55}.hksf li{margin-bottom:4px}
 .nwnote{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 .nwf{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 8px}
@@ -1005,7 +1005,7 @@ var regByK={};REG.forEach(function(r){regByK[r.k]=r;});
 function regName(k){return regByK[k]?pick(regByK[k].n):'';}
 
 /* ---------- spots ---------- */
-var CATS=['sight','food','stay','store','gov','transit','event','shop','school'];
+var CATS=['sight','food','stay','store','gov','transit','event','shop','school','park'];
 var CATN=[
  ['관광지','Sights','観光地','景点','景點','Lugares','Địa điểm du lịch'],
  ['맛집','Local food','グルメ','美食','美食','Comida local','Đặc sản địa phương'],
@@ -1015,7 +1015,8 @@ var CATN=[
  ['교통','Transport','交通','交通','交通','Transporte','Di chuyển'],
  ['행사','Events','イベント','活动','活動','Eventos','Sự kiện'],
  ['쇼핑·택스리펀드','Shopping · Tax refund','ショッピング・免税','购物·退税','購物·退稅','Compras · Tax refund','Mua sắm · Hoàn thuế'],
- ['대학교·캠퍼스','Universities','大学・キャンパス','大学·校园','大學·校園','Universidades','Các trường đại học']
+ ['대학교·캠퍼스','Universities','大学・キャンパス','大学·校园','大學·校園','Universidades','Các trường đại học'],
+ ['공원','Parks','公園','公园','公園','Parques','Công viên']
 ];
 function catName(c){return pick(CATN[CATS.indexOf(c)]);}
 var GLYPH={
@@ -1026,6 +1027,7 @@ var GLYPH={
  gov:'<path d="M14 6.8 21 10.6H7Z" fill="var(--glyph)"/><rect x="8.6" y="11.6" width="2" height="6" fill="var(--glyph)"/><rect x="13" y="11.6" width="2" height="6" fill="var(--glyph)"/><rect x="17.4" y="11.6" width="2" height="6" fill="var(--glyph)"/><rect x="7" y="18.4" width="14" height="1.8" fill="var(--glyph)"/>',
  transit:'<rect x="8.2" y="7.4" width="11.6" height="11" rx="2.4" fill="var(--glyph)"/><rect x="10" y="9.2" width="8" height="3.8" rx="1" fill="var(--c)"/><circle cx="11.4" cy="15.9" r="1.2" fill="var(--c)"/><circle cx="16.6" cy="15.9" r="1.2" fill="var(--c)"/>',
  shop:'<path d="M8.5 10.5h11l-1 8h-9Z" fill="var(--glyph)"/><path d="M11 10.5a3 3 0 0 1 6 0" fill="none" stroke="var(--glyph)" stroke-width="1.4"/>',
+ park:'<path d="M14 5.500 19.500 13h-3.200L20 18.500h-4.800V22h-2.400v-3.500H8L11.700 13H8.500Z" fill="var(--glyph)"/>',
  school:'<path d="M14 7 22 11 14 15 6 11Z" fill="var(--glyph)"/><path d="M9.4 13.2v3.2c0 1 2.1 2.2 4.6 2.2s4.6-1.200 4.6-2.200v-3.200L14 15.600Z" fill="var(--glyph)"/>',
  event:'<rect x="9.2" y="6.5" width="1.8" height="13" rx=".9" fill="var(--glyph)"/><path d="M11 7h9l-2.6 3.2L20 13.4h-9Z" fill="var(--glyph)"/>'
 };
@@ -1111,7 +1113,7 @@ var SOSL=[
 /* ---------- state ---------- */
 var visited={};try{var vs=localStorage.getItem('pk-visited');if(vs)visited=JSON.parse(vs)||{};}catch(e){visited={};}
 function saveV(){try{localStorage.setItem('pk-visited',JSON.stringify(visited));}catch(e){}}
-var active={};CATS.forEach(function(c){active[c]=(c==='sight'||c==='stay'||c==='school');});
+var active={};CATS.forEach(function(c){active[c]=(c==='sight'||c==='stay'||c==='school'||c==='park');});
 var sel=null,ctryIdx=0,actReg=null;
 
 /* ---------- map engine (MapLibre GL + OpenFreeMap vector tiles; DOM pins on top) ---------- */
@@ -1206,7 +1208,7 @@ function itImg(it){var q=it.p?it.p.img:it.img;return q?IMGB+q:null;}
 function vkey(it){return it.p?it.p.id:'t'+it.cid;}
 function itName(it){if(it.p)return pick(it.p.n);return lang==='ko'?(it.ko||it.en):(it.en||it.ko);}
 function itAlt(it){if(it.p)return '';return lang==='ko'?(it.ko?it.en:''):(it.en?it.ko:'');}
-function canVisit(it){return it.cat==='sight'||it.cat==='food'||it.cat==='school'||(!it.p&&it.cat==='stay');}
+function canVisit(it){return it.cat==='sight'||it.cat==='food'||it.cat==='school'||it.cat==='park'||(!it.p&&it.cat==='stay');}
 function computeCache(){regC={};regV={};catCount={};
  for(var i=0;i<ITEMS.length;i++){var it=ITEMS[i];catCount[it.cat]=(catCount[it.cat]||0)+1;
   if(it.cat==='sight'||it.cat==='food'){regC[it.reg]=(regC[it.reg]||0)+1;}
@@ -1437,7 +1439,7 @@ try{WK=JSON.parse(localStorage.getItem('pk-wk')||'{}')||{};}catch(e){WK={};}
 function wkSave(){try{var k=Object.keys(WK);if(k.length>160)k.slice(0,k.length-160).forEach(function(x){delete WK[x];});localStorage.setItem('pk-wk',JSON.stringify(WK));}catch(e){}}
 function wkNorm(s){return String(s||'').replace(/\(.*?\)|\[.*?\]|\{.*?\}/g,'').replace(/[\s·\-_.,'’]/g,'').toLowerCase();}
 function koNm(it){return it.p?it.p.n[0]:(it.ko||'');}
-function wkOK(it){return !!koNm(it)&&(it.cat==='sight'||it.cat==='school'||!!it.p);}
+function wkOK(it){return !!koNm(it)&&(it.cat==='sight'||it.cat==='school'||it.cat==='park'||!!it.p);}
 function wkKey(it){return vkey(it)+'|'+lang;}
 function wkApi(h,o){var u='https://'+h+'.wikipedia.org/w/api.php?format=json&origin=*&action=query&redirects=1';for(var k in o)u+='&'+k+'='+encodeURIComponent(o[k]);return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();});}
 function wkTrim(s){s=String(s||'').replace(/\s*\([^)]*[\[:\/;][^)]*\)/g,'').replace(/\s*\（[^）]*）/g,'').replace(/\n{2,}/g,'\n').trim();if(s.length<=620)return s;var c=s.slice(0,620),k=Math.max(c.lastIndexOf('. '),c.lastIndexOf('다. '),c.lastIndexOf('。'));return (k>200?c.slice(0,k+1):c)+(k>200?'':'…');}
@@ -1491,7 +1493,7 @@ function renderSheet(keepScroll){
  else h+='<p class="dim">'+esc(pk2(S.noNear))+'</p>';
  h+='</div>';
  h+='<div class="box"><h4>'+esc(t('snsWatch'))+(p&&p.film?' <span class="tagx">'+esc(t('planned'))+'</span>':'')+'</h4>'+snsRow(tagOf(it),true)+'<p class="dim" style="margin-top:8px">'+esc(t('snsNote2'))+'</p></div>';
- if(!p&&it.cat!=='school')h+='<p class="dim">'+esc(pk2(S.srcNote))+'</p>';
+ if(!p&&it.cat!=='school'&&it.cat!=='park')h+='<p class="dim">'+esc(pk2(S.srcNote))+'</p>';
  h+=links+'<button class="more" type="button" data-act="collapse">'+esc(t('lessD'))+' ▴</button>';
  sheet.innerHTML=h;sheet.hidden=false;if(keepScroll)sheet.scrollTop=st;wkLoad(it);
 }
@@ -2028,12 +2030,14 @@ function hikeHTML(){
  h+='</div><p class="nwnote">'+esc(pick(U.apx))+'</p>';
  var R=HK.r;h+='<h3 class="nwh">'+esc(pick(R.h))+'</h3><ul class="hkr">';
  [R.i,R.j,R.g].forEach(function(x){h+='<li><b>'+esc(pick(x[0]))+'</b> · '+esc(pick(x[1]))+'</li>';});
- h+='</ul><p class="lead" style="font-size:14px">'+esc(pick(R.x))+'</p><div class="cta" style="margin:6px 0 0"><a class="hka" href="https://www.visitseoul.net" target="_blank" rel="noopener">'+esc(pick(R.a))+' ↗</a></div>';
+ h+='</ul><div class="cta" style="margin:0 0 10px"><button type="button" class="hka hkpk">'+esc(pick(HK.pk))+'</button></div><p class="lead" style="font-size:14px">'+esc(pick(R.x))+'</p><div class="cta" style="margin:6px 0 0"><a class="hka" href="https://www.visitseoul.net" target="_blank" rel="noopener">'+esc(pick(R.a))+' ↗</a></div>';
  var S2=HK.s;h+='<h3 class="nwh">'+esc(pick(S2.h))+'</h3><ul class="hksf">';
  S2.i.forEach(function(x){h+='<li>'+esc(pick(x))+'</li>';});
  h+='</ul><div class="cta" style="margin:8px 0 0"><a class="hka" href="https://www.knps.or.kr" target="_blank" rel="noopener">'+esc(pick(S2.b))+' ↗</a></div>';
  return h;}
+HK.pk=['국립·도립·시립공원 지도에서 보기','See national & city parks on the map','国立・道立・市立公園を地図で見る','在地图上查看国家/道立/市立公园','在地圖上查看國家/道立/市立公園','Ver parques nacionales y urbanos en el mapa','Xem công viên quốc gia & thành phố trên bản đồ'];
 var HKT=0;
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.hkpk');if(!b)return;active.park=true;renderLegend();render();goSec('sec-map');});
 function renderHike(){var el=$('#sec-hike');if(el)el.innerHTML=hikeHTML();}
 ['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){if(e.target.closest&&e.target.closest('#sec-hike'))HKT=Date.now();},{passive:true});});
 setInterval(function(){var g=document.querySelector('#sec-hike .hkg');if(!g||reduce||document.hidden||Date.now()-HKT<9000)return;var r=g.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var c=g.querySelector('.hkc');if(!c)return;var w=c.offsetWidth+12;if(g.scrollLeft+g.clientWidth>=g.scrollWidth-4)g.scrollTo({left:0,behavior:'smooth'});else g.scrollBy({left:w,behavior:'smooth'});},4500);
@@ -2076,6 +2080,8 @@ function searchRun(){
  var out=[];
  var sk=/학교|대학|university|college|campus|school|大学|大學|universidad/i.test(q);
  {for(var s=0;s<ITEMS.length&&out.length<(sk?8:4);s++){var si=ITEMS[s];if(si.cat!=='school')continue;var sa=((si.ko||'')+' '+(si.en||'')).toLowerCase();if(sa.indexOf(q)>=0||(q.length>=2&&/학교|대학|university|college|campus|school/.test(q)))out.push(s);}}
+ var pk=/공원|park|국립|도립|national|provincial|公園|公园/i.test(q);
+ if(pk){for(var s2=0;s2<ITEMS.length&&out.length<8;s2++){var pi=ITEMS[s2];if(pi.cat!=='park'||out.indexOf(s2)>=0)continue;var pa=((pi.ko||'')+' '+(pi.en||'')).toLowerCase();if(pa.indexOf(q)>=0||q.length<=3||/^(공원|park|국립공원|도립공원|national park|national|provincial)/.test(q))out.push(s2);}}
  for(var i=0;i<ITEMS.length&&out.length<8;i++){if(out.indexOf(i)>=0)continue;var it=ITEMS[i],a=((it.p?pick(it.p.n):'')+' '+(it.ko||'')+' '+(it.en||'')+' '+regName(it.reg)).toLowerCase();if(it.p){a+=' '+it.p.n.join(' ').toLowerCase();}if(a.indexOf(q)>=0)out.push(i);}
  var h='';out.forEach(function(i){var it=ITEMS[i];h+='<button type="button" data-i="'+i+'"><i style="--c:var(--c-'+it.cat+')"></i><span>'+esc(itName(it))+'</span><em>'+esc(regName(it.reg))+'</em></button>';});
  box2.innerHTML=h||'<button type="button" disabled><span>'+esc(t('srchNone'))+'</span></button>';box2.hidden=false;
@@ -2330,6 +2336,7 @@ fetch('tour.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(fun
  fetch('details.json').then(function(r){return r.ok?r.json():null;}).then(function(d){DET=d;if(sel!==null)renderSheet(true);}).catch(function(){});
  loadState='ok';computeCache();renderChip();renderLegend();updateRegLabels();render();
  fetch('schools.json').then(function(r){return r.ok?r.json():[];}).then(function(a){a.forEach(function(r,i){addItem({lon:r[0],lat:r[1],cat:'school',ko:r[2],en:r[3],addr:'',reg:r[4],cid:'sc'+i});});computeCache();renderLegend();render();}).catch(function(){});
+ fetch('parks.json').then(function(r){return r.ok?r.json():[];}).then(function(a){a.forEach(function(r,i){addItem({lon:r[0],lat:r[1],cat:'park',ko:r[2],en:r[3],addr:'',reg:r[4],cid:'pk'+i});});computeCache();renderLegend();render();}).catch(function(){});
 }).catch(function(){loadState='fail';renderChip();toast(pk2(S.loadFail));});
 if(window.ResizeObserver){new ResizeObserver(function(){layout();}).observe(box);}else{window.addEventListener('resize',layout);}
 })();
