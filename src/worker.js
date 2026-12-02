@@ -353,7 +353,7 @@ async function refreshKopis(env, step) {
   const cr = await stub.fetch('https://board/kpc'); const cache = cr.ok ? (await cr.json().catch(() => null)) || {} : {};
   cache.fac = cache.fac || {}; cache.shw = cache.shw || {};
   const d = new Date(Date.now() + 9 * 3600e3), ymd = (x) => x.toISOString().slice(0, 10).replace(/-/g, '');
-  const CAP = +env.KOPIS_CAP || 5; let ext = 0, err = '', stop = false;
+  const CAP = +env.KOPIS_CAP || 30; let ext = 0, err = '', stop = false;
   const get = async (u) => { if (ext >= CAP) { stop = true; throw new Error('cap'); } ext++; try { return await kGet(u); } catch (e) { if (/Too many subrequests/.test(String(e.message || e))) stop = true; throw e; } };
   let shows;
   if (cache.list && cache.list.d === ymd(d)) shows = cache.list.v;

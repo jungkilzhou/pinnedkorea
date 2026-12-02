@@ -13,7 +13,7 @@
     { "pattern": "www.pinnedkorea.com", "custom_domain": true }
   ],
   "ai": { "binding": "AI" },
-  "triggers": { "crons": ["0 14 * * *", "10 14 * * *", "*/10 * * * *"] },
+  "triggers": { "crons": ["0 14 * * *", "10 14 * * *", "* * * * *"] },
   "vars": { "NOTIFY_EMAIL": "autoboxtv@gmail.com" },
   "durable_objects": { "bindings": [{ "name": "BOARD", "class_name": "Board" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Board"] }]
