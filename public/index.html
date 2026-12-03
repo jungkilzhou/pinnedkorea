@@ -1937,8 +1937,23 @@ function nowHTML(){
 var NOWRK={};function nowRk(e){var k=e.id||e.t;return NOWRK[k]!==undefined?NOWRK[k]:(NOWRK[k]=Math.random());}
 /* auto-slide right to left, loop; pauses on hover/focus/touch; off for reduced-motion */
 var NOWTOUCH=0;['pointerdown','touchstart','wheel','keydown'].forEach(function(t){document.addEventListener(t,function(){NOWTOUCH=Date.now();},{passive:true,capture:true});});
+var COARSE=window.matchMedia&&matchMedia('(hover:none)').matches;
+/* touch devices: slow continuous drift (seamless loop via cloned cards), resumes 5s after the finger leaves */
+if(COARSE){var NF=0,NLAST=0;
+ function nowDrift(ts){requestAnimationFrame(nowDrift);var dt=Math.min(50,ts-NLAST);NLAST=ts;
+  if(reduce||document.hidden||Date.now()-NOWTOUCH<5000)return;
+  var gs=document.querySelectorAll('#sec-now .nwg');
+  for(var i=0;i<gs.length;i++){var g=gs[i];
+   if(g.children.length<2||g.scrollWidth<=g.clientWidth+8)continue;
+   var r=g.getBoundingClientRect();if(r.bottom<0||r.top>(window.innerHeight||800))continue;
+   if(!g.getAttribute('data-cl')){g.setAttribute('data-cl','1');g.style.scrollSnapType='none';g.style.scrollBehavior='auto';var n0=g.children.length;g._w=g.scrollWidth;Array.prototype.slice.call(g.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');g.appendChild(k);});g._half=g.children[n0].offsetLeft-g.children[0].offsetLeft;g.scrollLeft=Math.floor(Math.random()*g._w*0.6);}
+   g._p=(g._p===undefined||Math.abs(g._p-g.scrollLeft)>3)?g.scrollLeft:g._p;
+   g._p+=0.028*dt;if(g._p>=g._half)g._p-=g._half;
+   g.scrollLeft=g._p;
+  }}
+ requestAnimationFrame(nowDrift);}
 setInterval(function(){
- if(reduce||document.hidden||Date.now()-NOWTOUCH<7000)return;
+ if(COARSE||reduce||document.hidden||Date.now()-NOWTOUCH<7000)return;
  var gs=document.querySelectorAll('#sec-now .nwg');
  for(var i=0;i<gs.length;i++){var g=gs[i];
   if(g.scrollWidth<=g.clientWidth+8||g.matches(':hover')||g.contains(document.activeElement))continue;
