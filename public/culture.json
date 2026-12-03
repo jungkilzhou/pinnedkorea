@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-02T23:30:00+09:00",
+ "upd": "2026-12-03T23:00:00+09:00",
  "ev": [
   {
    "id": "c1",
@@ -875,6 +875,124 @@
    ],
    "src": "https://nol.yanolja.com/ticket/products/26016164",
    "st": "NOL티켓"
+  },
+  {
+   "id": "c45",
+   "k": "kpop",
+   "t": "마마무 월드투어 4WARD FINALE in SEOUL (앙코르)",
+   "s": "20270102",
+   "e": "20270103",
+   "r": "seoul",
+   "v": "티켓링크 라이브 아레나(올림픽공원)",
+   "tags": [
+    "MAMAMOO",
+    "4WARD"
+   ],
+   "who": "MAMAMOO",
+   "src": "https://sports.khan.co.kr/en/article/202611051721007",
+   "st": "경향신문 스포츠",
+   "te": "MAMAMOO World Tour '4WARD' FINALE in SEOUL (Encore)",
+   "ve": "Ticketlink Live Arena, Olympic Park"
+  },
+  {
+   "id": "c46",
+   "k": "kpop",
+   "t": "아이브 월드투어 <Show What I Am> 앙코르",
+   "s": "20270129",
+   "e": "20270131",
+   "r": "seoul",
+   "la": 37.5189,
+   "lo": 127.1269,
+   "v": "KSPO DOME(올림픽공원) · 멜론티켓, 일반예매 12/18",
+   "tags": [
+    "IVE",
+    "ShowWhatIAm"
+   ],
+   "who": "IVE",
+   "src": "https://sports.khan.co.kr/en/article/202611202333007",
+   "st": "경향신문 스포츠",
+   "te": "IVE World Tour 'Show What I Am' Encore",
+   "ve": "KSPO DOME, Olympic Park · Melon Ticket, general sale Dec 18"
+  },
+  {
+   "id": "c47",
+   "k": "kpop",
+   "t": "플레이브 KEEP IT MANIC 월드투어 앙코르",
+   "s": "20270122",
+   "e": "20270124",
+   "r": "seoul",
+   "la": 37.4982,
+   "lo": 126.8671,
+   "v": "고척스카이돔 · 1/22 19시, 1/23 18시, 1/24 17시",
+   "tags": [
+    "PLAVE",
+    "KEEPITMANIC"
+   ],
+   "who": "PLAVE",
+   "src": "https://sports.khan.co.kr/en/article/202611191523007",
+   "st": "경향신문 스포츠",
+   "te": "PLAVE World Tour 'KEEP IT MANIC' Encore",
+   "ve": "Gocheok Sky Dome · Jan 22 7pm, Jan 23 6pm, Jan 24 5pm"
+  },
+  {
+   "id": "c48",
+   "k": "kpop",
+   "t": "JX 2027 투어 앙코르 콘서트 <CORE> in BUSAN",
+   "s": "20270101",
+   "e": "20270103",
+   "r": "busan",
+   "la": 35.169,
+   "lo": 129.136,
+   "v": "벡스코 제1전시장 1~2홀",
+   "tags": [
+    "JX",
+    "김재중김준수"
+   ],
+   "who": "김재중 · 김준수",
+   "src": "https://sports.khan.co.kr/en/article/202611201915007",
+   "st": "경향신문 스포츠",
+   "te": "JX 2027 Tour Encore Concert <CORE> in BUSAN",
+   "ve": "BEXCO Exhibition Hall 1, Halls 1-2"
+  },
+  {
+   "id": "c49",
+   "k": "kpop",
+   "t": "악뮤 콘서트 [소문의 낙원] 앙코르",
+   "s": "20270102",
+   "e": "20270103",
+   "r": "gyeonggi",
+   "la": 37.6689,
+   "lo": 126.7459,
+   "v": "킨텍스 제1전시장(고양)",
+   "tags": [
+    "AKMU",
+    "소문의낙원"
+   ],
+   "who": "AKMU",
+   "src": "https://sports.khan.co.kr/en/article/202611051510007",
+   "st": "경향신문 스포츠",
+   "te": "AKMU Concert [Paradise of Rumors] Encore",
+   "ve": "KINTEX Exhibition Hall 1, Goyang"
+  },
+  {
+   "id": "c50",
+   "k": "popup",
+   "t": "HYBE 시즌그리팅 팝업 HOLIDAY HOUSE (서울)",
+   "s": "20261203",
+   "e": "20261213",
+   "r": "seoul",
+   "la": 37.5258,
+   "lo": 126.9285,
+   "v": "더현대 서울 B1 · 네이버 사전예약/현장방문",
+   "tags": [
+    "시즌그리팅",
+    "HOLIDAYHOUSE"
+   ],
+   "who": "SEVENTEEN · TXT · ENHYPEN · LE SSERAFIM · &TEAM · BOYNEXTDOOR · ILLIT",
+   "src": "https://sports.khan.co.kr/en/article/202611281200007",
+   "st": "경향신문 스포츠",
+   "te": "HYBE 2027 Season's Greetings Pop-Up HOLIDAY HOUSE (Seoul)",
+   "ve": "The Hyundai Seoul B1 · Naver reservation / walk-in"
   }
  ]
 }
