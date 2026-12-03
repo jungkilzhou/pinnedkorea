@@ -133,6 +133,8 @@ export class Board extends DurableObject {
       CREATE TABLE IF NOT EXISTS replies(id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, nick TEXT, body TEXT, ts INTEGER, th TEXT, reports INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS votes(post_id INTEGER, voter TEXT, PRIMARY KEY(post_id, voter));
       CREATE TABLE IF NOT EXISTS rate(voter TEXT, ts INTEGER);
+      CREATE TABLE IF NOT EXISTS pins(id TEXT PRIMARY KEY, name TEXT, la REAL, lo REAL, cnt INTEGER DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS pinlog(d TEXT, id TEXT, PRIMARY KEY(d, id));
       CREATE TABLE IF NOT EXISTS together(id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, name TEXT, email TEXT, msg TEXT, country TEXT, reply_lang TEXT, site_lang TEXT, type TEXT, place TEXT, when_ TEXT, note TEXT, consent_v TEXT, consent TEXT, vh TEXT);`);
   }
   rows(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
@@ -155,6 +157,27 @@ export class Board extends DurableObject {
       const mine = new Set(this.rows('SELECT post_id FROM votes WHERE voter=?', voter).map((r) => r.post_id));
       posts.forEach((p) => { p.replies = rep.filter((r) => r.post_id === p.id); p.liked = mine.has(p.id); });
       return Response.json({ posts });
+    }
+    if (u.pathname === '/pin') {
+      const b = await req.json().catch(() => null);
+      if (!b || typeof b.id !== 'string' || typeof b.d !== 'string') return Response.json({ ok: false }, { status: 400 });
+      const id = b.id.slice(0, 64), d = b.d.slice(0, 40), name = String(b.n || '').slice(0, 80);
+      const la = Number(b.la), lo = Number(b.lo);
+      if (!id || !d || !isFinite(la) || !isFinite(lo)) return Response.json({ ok: false }, { status: 400 });
+      const has = this.rows('SELECT 1 x FROM pinlog WHERE d=? AND id=?', d, id).length > 0;
+      if (b.on && !has) {
+        if (this.rows('SELECT COUNT(*) c FROM pinlog WHERE d=?', d)[0].c >= 300) return Response.json({ ok: false }, { status: 429 });
+        this.sql.exec('INSERT INTO pinlog(d,id) VALUES(?,?)', d, id);
+        this.sql.exec('INSERT INTO pins(id,name,la,lo,cnt) VALUES(?,?,?,?,1) ON CONFLICT(id) DO UPDATE SET cnt=cnt+1', id, name, la, lo);
+      } else if (!b.on && has) {
+        this.sql.exec('DELETE FROM pinlog WHERE d=? AND id=?', d, id);
+        this.sql.exec('UPDATE pins SET cnt=MAX(cnt-1,0) WHERE id=?', id);
+      }
+      return Response.json({ ok: true });
+    }
+    if (u.pathname === '/pintop') {
+      const items = this.rows('SELECT id, name n, la, lo, cnt c FROM pins WHERE cnt>0 ORDER BY cnt DESC, rowid ASC LIMIT 10');
+      return new Response(JSON.stringify({ items }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60' } });
     }
     if (u.pathname === '/events') {
       const v = await this.ctx.storage.get('events');
@@ -569,6 +592,12 @@ export default {
         if (!keys.length) return json({ error: 'range' }, 502);
         return new Response(JSON.stringify({ time: keys, temperature_2m_max: keys.map((k) => day[k].mx), temperature_2m_min: keys.map((k) => day[k].mn), precipitation_sum: keys.map((k) => day[k].p), snowfall_sum: keys.map((k) => (day[k].sn ? 1 : 0)), src: 'MET Norway' }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=1800' } });
       } catch (err) { return json({ error: 'fail' }, 502); }
+    }
+    if (url.pathname === '/api/pin' && req.method === 'POST') {
+      return env.BOARD.get(env.BOARD.idFromName('main')).fetch('https://board/pin', { method: 'POST', body: await req.text() });
+    }
+    if (url.pathname === '/api/pintop') {
+      return env.BOARD.get(env.BOARD.idFromName('main')).fetch('https://board/pintop');
     }
     if (url.pathname === '/api/rank') {
       const stub = env.BOARD.get(env.BOARD.idFromName('main'));
