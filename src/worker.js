@@ -135,6 +135,7 @@ export class Board extends DurableObject {
       CREATE TABLE IF NOT EXISTS rate(voter TEXT, ts INTEGER);
       CREATE TABLE IF NOT EXISTS pins(id TEXT PRIMARY KEY, name TEXT, la REAL, lo REAL, cnt INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS pinlog(d TEXT, id TEXT, PRIMARY KEY(d, id));
+      CREATE TABLE IF NOT EXISTS ratings(d TEXT, id TEXT, s INTEGER, PRIMARY KEY(d, id));
       CREATE TABLE IF NOT EXISTS together(id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, name TEXT, email TEXT, msg TEXT, country TEXT, reply_lang TEXT, site_lang TEXT, type TEXT, place TEXT, when_ TEXT, note TEXT, consent_v TEXT, consent TEXT, vh TEXT);`);
   }
   rows(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
@@ -175,9 +176,24 @@ export class Board extends DurableObject {
       }
       return Response.json({ ok: true });
     }
+    if (u.pathname === '/rate') {
+      const b = await req.json().catch(() => null);
+      if (!b || typeof b.id !== 'string' || typeof b.d !== 'string') return Response.json({ ok: false }, { status: 400 });
+      const id = b.id.slice(0, 64), d = b.d.slice(0, 40), sv = Math.round(Number(b.s));
+      if (!id || !d || !(sv >= 0 && sv <= 5)) return Response.json({ ok: false }, { status: 400 });
+      if (sv === 0) { this.sql.exec('DELETE FROM ratings WHERE d=? AND id=?', d, id); return Response.json({ ok: true }); }
+      if (this.rows('SELECT COUNT(*) c FROM ratings WHERE d=?', d)[0].c >= 300) return Response.json({ ok: false }, { status: 429 });
+      this.sql.exec('INSERT INTO ratings(d,id,s) VALUES(?,?,?) ON CONFLICT(d,id) DO UPDATE SET s=excluded.s', d, id, sv);
+      const la = Number(b.la), lo = Number(b.lo);
+      if (isFinite(la) && isFinite(lo)) this.sql.exec('INSERT INTO pins(id,name,la,lo,cnt) VALUES(?,?,?,?,0) ON CONFLICT(id) DO NOTHING', id, String(b.n || '').slice(0, 80), la, lo);
+      return Response.json({ ok: true });
+    }
     if (u.pathname === '/pintop') {
       const items = this.rows('SELECT id, name n, la, lo, cnt c FROM pins WHERE cnt>0 ORDER BY cnt DESC, rowid ASC LIMIT 10');
-      return new Response(JSON.stringify({ items }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60' } });
+      const avg = {};
+      this.rows('SELECT id, ROUND(AVG(s),1) a, COUNT(*) c FROM ratings GROUP BY id LIMIT 800').forEach((r) => { avg[r.id] = [r.a, r.c]; });
+      items.forEach((x) => { if (avg[x.id]) x.a = avg[x.id][0]; });
+      return new Response(JSON.stringify({ items, avg }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60' } });
     }
     if (u.pathname === '/events') {
       const v = await this.ctx.storage.get('events');
@@ -595,6 +611,9 @@ export default {
     }
     if (url.pathname === '/api/pin' && req.method === 'POST') {
       return env.BOARD.get(env.BOARD.idFromName('main')).fetch('https://board/pin', { method: 'POST', body: await req.text() });
+    }
+    if (url.pathname === '/api/rate' && req.method === 'POST') {
+      return env.BOARD.get(env.BOARD.idFromName('main')).fetch('https://board/rate', { method: 'POST', body: await req.text() });
     }
     if (url.pathname === '/api/pintop') {
       return env.BOARD.get(env.BOARD.idFromName('main')).fetch('https://board/pintop');
