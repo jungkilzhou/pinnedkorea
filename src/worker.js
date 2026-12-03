@@ -1,7 +1,7 @@
 // PINNED KOREA — static site + /api/translate (Workers AI) + /api/board (Durable Object, SQLite)
 import { DurableObject } from 'cloudflare:workers';
-const CODES = { en: 'en', ko: 'ko', ja: 'ja', zh: 'zh', tw: 'tw', es: 'es', vi: 'vi' };
-const NAMES = { en: 'English', ko: 'Korean', ja: 'Japanese', zh: 'Simplified Chinese', tw: 'Traditional Chinese (Taiwan)', es: 'Spanish', vi: 'Vietnamese' };
+const CODES = { en: 'en', ko: 'ko', ja: 'ja', zh: 'zh', tw: 'tw', es: 'es', vi: 'vi', th: 'th', id: 'id', de: 'de', fr: 'fr' };
+const NAMES = { en: 'English', ko: 'Korean', ja: 'Japanese', zh: 'Simplified Chinese', tw: 'Traditional Chinese (Taiwan)', es: 'Spanish', vi: 'Vietnamese', th: 'Thai', id: 'Indonesian', de: 'German', fr: 'French' };
 const SPEECH = ' IMPORTANT: the input is a raw speech-recognition transcript. Punctuation is missing or unreliable and some words may be misheard (similar-sounding words, wrong particles or endings). Before translating, decide from the wording and the preceding conversation whether the speaker is asking a question, answering one, making a request, stating something, exclaiming, or only reacting with a short filler or backchannel (e.g. 네, 아, 음, 그렇군요, 어머, yeah, oh, uh-huh). Then translate with the matching sentence type: use proper question forms and ? for questions, ! for exclamations, never turn an answer into a question or a question into a statement, and render short reactions as the natural equivalent a native speaker would say. If a word looks like a mishearing, choose the reading that fits the context.';
 const json = (o, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -502,7 +502,8 @@ export default {
       const u8 = new Uint8Array(buf);
       let bin = '';
       for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
-      const PR = { ko: '안녕하세요. 화장실이 어디예요? 이거 얼마예요? 네, 감사합니다!', en: 'Hello. Where is the restroom? How much is this? Yes, thank you!', ja: 'こんにちは。トイレはどこですか？これはいくらですか？はい、ありがとうございます！', zh: '你好。洗手间在哪里？这个多少钱？好的，谢谢！', tw: '你好。洗手間在哪裡？這個多少錢？好的，謝謝！', es: 'Hola. ¿Dónde está el baño? ¿Cuánto cuesta esto? Sí, ¡gracias!', vi: 'Xin chào. Nhà vệ sinh ở đâu ạ? Cái này giá bao nhiêu? Vâng, cảm ơn!' };
+      const PR = { ko: '안녕하세요. 화장실이 어디예요? 이거 얼마예요? 네, 감사합니다!', en: 'Hello. Where is the restroom? How much is this? Yes, thank you!', ja: 'こんにちは。トイレはどこですか？これはいくらですか？はい、ありがとうございます！', zh: '你好。洗手间在哪里？这个多少钱？好的，谢谢！', tw: '你好。洗手間在哪裡？這個多少錢？好的，謝謝！', es: 'Hola. ¿Dónde está el baño? ¿Cuánto cuesta esto? Sí, ¡gracias!', vi: 'Xin chào. Nhà vệ sinh ở đâu ạ? Cái này giá bao nhiêu? Vâng, cảm ơn!',
+        th: 'สวัสดีครับ ห้องน้ำอยู่ที่ไหนครับ อันนี้ราคาเท่าไหร่ครับ ครับ ขอบคุณครับ', id: 'Halo. Di mana toilet? Berapa harga ini? Ya, terima kasih!', de: 'Hallo. Wo ist die Toilette? Wie viel kostet das? Ja, danke!', fr: "Bonjour. Où sont les toilettes ? Combien ça coûte ? Oui, merci !" };
       try {
         const r = await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: btoa(bin), task: 'transcribe', language: lg === 'tw' ? 'zh' : lg, initial_prompt: PR[lg] });
         const out = String((r && r.text) || '').trim();
@@ -614,6 +615,9 @@ export default {
     }
     if (url.pathname === '/api/rate' && req.method === 'POST') {
       return env.BOARD.get(env.BOARD.idFromName('main')).fetch('https://board/rate', { method: 'POST', body: await req.text() });
+    }
+    if (url.pathname === '/api/geo') {
+      return new Response(JSON.stringify({ c: (req.cf && req.cf.country) || '' }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
     }
     if (url.pathname === '/api/pintop') {
       return env.BOARD.get(env.BOARD.idFromName('main')).fetch('https://board/pintop');
