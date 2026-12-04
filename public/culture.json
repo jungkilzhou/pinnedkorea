@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-03T23:00:00+09:00",
+ "upd": "2026-12-04T23:00:00+09:00",
  "ev": [
   {
    "id": "c1",
@@ -993,6 +993,76 @@
    "st": "경향신문 스포츠",
    "te": "HYBE 2027 Season's Greetings Pop-Up HOLIDAY HOUSE (Seoul)",
    "ve": "The Hyundai Seoul B1 · Naver reservation / walk-in"
+  },
+  {
+   "id": "c51",
+   "k": "kpop",
+   "t": "아이콘 팬콘서트 FOUREVER HOMECOMING",
+   "te": "iKON Fan Concert FOUREVER HOMECOMING in Seoul",
+   "s": "20270109",
+   "e": "20270110",
+   "r": "seoul",
+   "la": 37.5505,
+   "lo": 127.0735,
+   "v": "세종대 대양홀 · 1/9 17시, 1/10 16시",
+   "ve": "Sejong Univ. Daeyang Hall · Jan 9 5PM, Jan 10 4PM",
+   "tags": [
+    "iKON",
+    "아이콘"
+   ],
+   "i": "https://ticketimage.interpark.com/Play/image/large/26/26017099_p.gif",
+   "src": "https://nol.yanolja.com/ticket/products/26017099",
+   "st": "NOL 티켓(인터파크)"
+  },
+  {
+   "id": "c52",
+   "k": "kpop",
+   "t": "권진아 라이브 투어 THIS WINTER (대구)",
+   "te": "Kwon Jin Ah Live Tour THIS WINTER in Daegu",
+   "s": "20261212",
+   "e": "20261213",
+   "r": "daegu",
+   "v": "엑스코 오디토리움 · 12/12 18시, 12/13 17시",
+   "ve": "EXCO Auditorium · Dec 12 6PM, Dec 13 5PM",
+   "tags": [
+    "권진아"
+   ],
+   "i": "https://ticketimage.interpark.com/Play/image/large/26/26013115_p.gif",
+   "src": "https://nol.yanolja.com/ticket/products/26013115",
+   "st": "NOL 티켓(인터파크)"
+  },
+  {
+   "id": "c53",
+   "k": "kpop",
+   "t": "권진아 라이브 투어 THIS WINTER (부산)",
+   "te": "Kwon Jin Ah Live Tour THIS WINTER in Busan",
+   "s": "20261225",
+   "e": "20261226",
+   "r": "busan",
+   "v": "KBS부산홀 · 12/25 18시, 12/26 17시",
+   "ve": "KBS Busan Hall · Dec 25 6PM, Dec 26 5PM",
+   "tags": [
+    "권진아"
+   ],
+   "i": "https://ticketimage.interpark.com/Play/image/large/26/26013067_p.gif",
+   "src": "https://nol.yanolja.com/ticket/products/26013067",
+   "st": "NOL 티켓(인터파크)"
+  },
+  {
+   "id": "c54",
+   "k": "popup",
+   "t": "샤넬 홀리데이 팝업 (성수)",
+   "te": "Chanel Holiday Pop-up (Seongsu)",
+   "s": "20261121",
+   "e": "20261231",
+   "r": "seoul",
+   "v": "서울 성동구 성수이로7가길 9",
+   "ve": "9 Seongsu-iro 7ga-gil, Seongdong-gu, Seoul",
+   "tags": [
+    "성수팝업"
+   ],
+   "src": "https://letter.wepick.kr/post/26833",
+   "st": "위픽레터"
   }
  ]
 }
