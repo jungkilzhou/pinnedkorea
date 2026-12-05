@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-04T23:00:00+09:00",
+ "upd": "2026-12-05T23:00:00+09:00",
  "ev": [
   {
    "id": "c1",
@@ -1063,6 +1063,64 @@
    ],
    "src": "https://letter.wepick.kr/post/26833",
    "st": "위픽레터"
+  },
+  {
+   "id": "c55",
+   "k": "kpop",
+   "t": "2027 온앤오프 콘서트 CITY OF ONF : DAY and NIGHT",
+   "s": "20270109",
+   "e": "20270110",
+   "r": "seoul",
+   "v": "KBS 아레나 · 일반예매 11/30 20시(티켓링크)",
+   "tags": [
+    "ONF",
+    "온앤오프"
+   ],
+   "who": "ONF",
+   "src": "https://sports.khan.co.kr/en/article/202611200701007",
+   "st": "경향신문 스포츠",
+   "te": "2027 ONF CONCERT [CITY OF ONF : DAY and NIGHT]",
+   "ve": "KBS Arena, Seoul · General sale 11/30 8pm (Ticketlink)"
+  },
+  {
+   "id": "c56",
+   "k": "kpop",
+   "t": "2027 이준호 팬콘서트 Twilight",
+   "s": "20270115",
+   "e": "20270117",
+   "r": "seoul",
+   "la": 37.519,
+   "lo": 127.127,
+   "v": "티켓링크 라이브 아레나(올림픽공원)",
+   "tags": [
+    "이준호",
+    "Twilight"
+   ],
+   "who": "이준호",
+   "src": "https://www.starnewskorea.com/en/star/2026/11/23/2026112308012192043",
+   "st": "스타뉴스",
+   "te": "2027 Lee Jun-ho Fan Concert 'Twilight'",
+   "ve": "Ticketlink Live Arena, Olympic Park"
+  },
+  {
+   "id": "c57",
+   "k": "kpop",
+   "t": "2027 리센느 콘서트 NOTES : BLOOMING IN SEOUL",
+   "s": "20270219",
+   "e": "20270221",
+   "r": "seoul",
+   "la": 37.5206,
+   "lo": 127.1216,
+   "v": "올림픽홀 · 올림픽공원 · 쿠팡플레이 12월 예매",
+   "tags": [
+    "RESCENE",
+    "리센느"
+   ],
+   "who": "RESCENE",
+   "src": "https://sports.khan.co.kr/en/article/202611110910007",
+   "st": "경향신문 스포츠",
+   "te": "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL",
+   "ve": "Olympic Hall, Olympic Park · Tickets on Coupang Play (Dec)"
   }
  ]
 }
