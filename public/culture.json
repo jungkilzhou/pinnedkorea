@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-06T23:06:51+09:00",
+ "upd": "2026-12-06T23:20:00+09:00",
  "ev": [
   {
    "id": "c1",
@@ -1235,6 +1235,78 @@
    "who": "Torriden · CORTIS",
    "src": "https://letter.wepick.kr/post/26916",
    "st": "위픽 성수 팝업"
+  },
+  {
+   "id": "c64",
+   "k": "kpop",
+   "t": "2027 짙은 겨울 콘서트 〈겨울이 짙어질 때〉 (서울)",
+   "te": "2027 Deep Winter Concert <When Winter Deepens> (Seoul)",
+   "s": "20270130",
+   "e": "20270131",
+   "r": "seoul",
+   "v": "홍대 구름아래소극장 · 토 17시, 일 16시",
+   "ve": "Cloud Under Theater, Hongdae · Sat 5pm, Sun 4pm",
+   "tags": [
+    "짙은겨울콘서트",
+    "홍대공연"
+   ],
+   "i": "https://ticketimage.interpark.com/Play/image/large/26/26017054_p.gif",
+   "src": "https://nol.yanolja.com/ticket/products/26017054",
+   "st": "NOL 티켓"
+  },
+  {
+   "id": "c65",
+   "k": "kpop",
+   "t": "2027 무명전설 전국투어 콘서트 (서울 앵콜)",
+   "te": "2027 Mumyeong Legend Nationwide Tour (Seoul Encore)",
+   "s": "20270220",
+   "e": "20270221",
+   "r": "seoul",
+   "la": 37.5906,
+   "lo": 127.032,
+   "v": "고려대 화정체육관 · 2/20 13시·18시, 2/21 13시",
+   "ve": "Korea Univ. Hwajeong Gymnasium · Feb 20 1pm & 6pm, Feb 21 1pm",
+   "tags": [
+    "무명전설",
+    "무명전설콘서트"
+   ],
+   "i": "https://ticketimage.interpark.com/Play/image/large/26/26017346_p.gif",
+   "src": "https://nol.yanolja.com/ticket/products/26017346",
+   "st": "NOL 티켓"
+  },
+  {
+   "id": "c66",
+   "k": "popup",
+   "t": "베리시 X 헬로키티 팝업 (성수)",
+   "te": "Berrisom x Hello Kitty Pop-up (Seongsu)",
+   "s": "20261201",
+   "e": "20261231",
+   "r": "seoul",
+   "v": "베리시 성수 플래그십 스토어 · 연무장길 36",
+   "ve": "Berrisom Seongsu Flagship, Yeonmujang-gil 36",
+   "tags": [
+    "성수팝업",
+    "헬로키티"
+   ],
+   "src": "https://letter.wepick.kr/post/26916",
+   "st": "위픽레터"
+  },
+  {
+   "id": "c67",
+   "k": "popup",
+   "t": "온그리디언츠 팝업 (성수)",
+   "te": "Ongredients Pop-up (Seongsu)",
+   "s": "20261113",
+   "e": "20270210",
+   "r": "seoul",
+   "v": "LECT 성수 · 연무장길 65",
+   "ve": "LECT Seongsu, Yeonmujang-gil 65",
+   "tags": [
+    "성수팝업",
+    "온그리디언츠"
+   ],
+   "src": "https://letter.wepick.kr/post/26916",
+   "st": "위픽레터"
   }
  ]
 }
