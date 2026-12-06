@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-05T23:00:00+09:00",
+ "upd": "2026-12-06T23:06:51+09:00",
  "ev": [
   {
    "id": "c1",
@@ -1121,6 +1121,120 @@
    "st": "경향신문 스포츠",
    "te": "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL",
    "ve": "Olympic Hall, Olympic Park · Tickets on Coupang Play (Dec)"
+  },
+  {
+   "id": "c58",
+   "k": "kpop",
+   "t": "거미 투어 콘서트 2026 LOVE (대구)",
+   "te": "GUMMY Tour Concert 2026 LOVE (Daegu)",
+   "s": "20261219",
+   "e": "20261220",
+   "r": "daegu",
+   "la": 35.9065,
+   "lo": 128.6149,
+   "v": "엑스코 5층 컨벤션홀 · 12/19 18시, 12/20 15시",
+   "ve": "EXCO 5F Convention Hall, Daegu",
+   "tags": [
+    "거미",
+    "GUMMY"
+   ],
+   "who": "GUMMY",
+   "src": "https://nol.yanolja.com/ticket/products/26013380",
+   "st": "NOL 티켓"
+  },
+  {
+   "id": "c59",
+   "k": "kpop",
+   "t": "엠씨더맥스 이수 콘서트 겨울나기 (대구)",
+   "te": "MC THE MAX Lee Soo Concert Winter (Daegu)",
+   "s": "20261219",
+   "e": "20261219",
+   "r": "daegu",
+   "la": 35.9065,
+   "lo": 128.6149,
+   "v": "엑스코 동관 · 오후 6시",
+   "ve": "EXCO East Hall, Daegu",
+   "tags": [
+    "엠씨더맥스",
+    "이수"
+   ],
+   "who": "MC THE MAX 이수",
+   "src": "https://nol.yanolja.com/ticket/products/26015063",
+   "st": "NOL 티켓"
+  },
+  {
+   "id": "c60",
+   "k": "kpop",
+   "t": "V.O.S 전국투어 제2회 동창회 (대전)",
+   "te": "V.O.S Tour 2nd Reunion (Daejeon)",
+   "s": "20261224",
+   "e": "20261224",
+   "r": "daejeon",
+   "v": "대전 우송예술회관 · 오후 7시 30분",
+   "ve": "Woosong Arts Center, Daejeon",
+   "tags": [
+    "V.O.S"
+   ],
+   "who": "V.O.S",
+   "src": "https://nol.yanolja.com/ticket/products/26016534",
+   "st": "NOL 티켓"
+  },
+  {
+   "id": "c61",
+   "k": "kpop",
+   "t": "데이브레이크·루시·산보 연말콘서트 WINTER CITY",
+   "te": "Daybreak·LUCY·SANBO Winter Concert WINTER CITY",
+   "s": "20261212",
+   "e": "20261213",
+   "r": "gyeonggi",
+   "la": 37.402,
+   "lo": 127.1095,
+   "v": "성남아트센터 오페라하우스 · 12/12 18시, 12/13 17시",
+   "ve": "Seongnam Arts Center Opera House",
+   "tags": [
+    "데이브레이크",
+    "루시",
+    "산보"
+   ],
+   "who": "Daybreak · LUCY · SANBO",
+   "src": "https://nol.yanolja.com/ticket/products/26015467",
+   "st": "NOL 티켓"
+  },
+  {
+   "id": "c62",
+   "k": "popup",
+   "t": "2026 올리브영 어워즈 팝업 (성수)",
+   "te": "Olive Young Awards 2026 Pop-up (Seongsu)",
+   "s": "20261129",
+   "e": "20261228",
+   "r": "seoul",
+   "v": "올리브영N 성수 · 연무장7길 13",
+   "ve": "Olive Young N Seongsu",
+   "tags": [
+    "올리브영",
+    "어워즈"
+   ],
+   "who": "Olive Young",
+   "src": "https://letter.wepick.kr/post/26916",
+   "st": "위픽 성수 팝업"
+  },
+  {
+   "id": "c63",
+   "k": "popup",
+   "t": "토리든 팝업 (성수) · 코르티스 포토존",
+   "te": "Torriden Pop-up (Seongsu) with CORTIS photozone",
+   "s": "20261129",
+   "e": "20261230",
+   "r": "seoul",
+   "v": "올리브영 뷰티 맨션 성수 · 성수이로 108",
+   "ve": "Olive Young Beauty Mansion Seongsu",
+   "tags": [
+    "토리든",
+    "CORTIS"
+   ],
+   "who": "Torriden · CORTIS",
+   "src": "https://letter.wepick.kr/post/26916",
+   "st": "위픽 성수 팝업"
   }
  ]
 }
