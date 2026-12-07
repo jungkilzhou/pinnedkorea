@@ -1,27 +1,6 @@
 {
- "upd": "2026-12-06T23:20:00+09:00",
+ "upd": "2026-12-07T17:30:00+09:00",
  "ev": [
-  {
-   "id": "c1",
-   "k": "award",
-   "t": "MMA2026 멜론뮤직어워드",
-   "s": "20261114",
-   "e": "20261115",
-   "r": "seoul",
-   "la": 37.4982,
-   "lo": 126.8671,
-   "v": "고척스카이돔",
-   "tags": [
-    "MMA2026",
-    "멜론뮤직어워드"
-   ],
-   "who": "aespa · IVE · NCT DREAM · ILLIT · PLAVE · ATEEZ · RIIZE · I.O.I",
-   "src": "https://www.koreatimes.co.kr/entertainment/k-pop/20261014/mma2026-brings-26-k-pop-acts-to-gocheok-dome-for-2-night-spectacle",
-   "st": "Korea Times",
-   "te": "MMA2026 · 18th Melon Music Awards",
-   "ve": "Gocheok Sky Dome",
-   "i": "https://newsimg.koreatimes.co.kr/2026/10/14/7d9c6928-b20a-48e9-8159-0f8b5c41bc86.jpg"
-  },
   {
    "id": "c2",
    "k": "kpop",
@@ -1304,6 +1283,162 @@
    "tags": [
     "성수팝업",
     "온그리디언츠"
+   ],
+   "src": "https://letter.wepick.kr/post/26916",
+   "st": "위픽레터"
+  },
+  {
+   "id": "c68",
+   "k": "kpop",
+   "t": "마룬 5 내한 콘서트 Maroon 5 Asia 2027 in Seoul",
+   "te": "Maroon 5 Asia 2027 in Seoul",
+   "s": "20270127",
+   "e": "20270127",
+   "r": "gyeonggi",
+   "la": 37.6689,
+   "lo": 126.7459,
+   "v": "킨텍스 1관",
+   "ve": "KINTEX Exhibition Hall 1",
+   "tags": [
+    "Maroon5",
+    "마룬5내한"
+   ],
+   "src": "https://view.asiae.co.kr/en/article/2026080509451414608",
+   "st": "Asia Economy"
+  },
+  {
+   "id": "c69",
+   "k": "kpop",
+   "t": "에반 팬라이브 EVERLASTING (인천)",
+   "te": "EVAN FAN LIVE EVERLASTING (Incheon)",
+   "s": "20270130",
+   "e": "20270131",
+   "r": "incheon",
+   "la": 37.4426,
+   "lo": 126.4533,
+   "v": "인스파이어 아레나(네이버 아레나)",
+   "ve": "Naver Arena at Inspire",
+   "tags": [
+    "EVAN",
+    "EVERLASTING"
+   ],
+   "src": "https://sports.khan.co.kr/en/article/202612020222007",
+   "st": "Sports Kyunghyang"
+  },
+  {
+   "id": "c70",
+   "k": "kpop",
+   "t": "슈퍼주니어-83z 콘서트 1983 (부산)",
+   "te": "Super Junior-83z 1983 (Busan)",
+   "s": "20270123",
+   "e": "20270124",
+   "r": "busan",
+   "v": "KBS부산홀",
+   "ve": "KBS Busan Hall",
+   "tags": [
+    "SuperJunior",
+    "83z"
+   ],
+   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+   "st": "Soompi"
+  },
+  {
+   "id": "c71",
+   "k": "kpop",
+   "t": "JxJ 콘서트 JOURNEY INTO [DREAMING] (부산)",
+   "te": "JxJ JOURNEY INTO [DREAMING] (Busan)",
+   "s": "20270130",
+   "e": "20270131",
+   "r": "busan",
+   "v": "벡스코",
+   "ve": "BEXCO",
+   "tags": [
+    "JxJ"
+   ],
+   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+   "st": "Soompi"
+  },
+  {
+   "id": "c72",
+   "k": "kpop",
+   "t": "남우현 콘서트 EVER GREEN (대구)",
+   "te": "Nam Woo Hyun EVER GREEN (Daegu)",
+   "s": "20270109",
+   "e": "20270110",
+   "r": "daegu",
+   "v": "천마아트센터 그랜드홀",
+   "ve": "Chunma Arts Center Grand Hall",
+   "tags": [
+    "남우현",
+    "EVERGREEN"
+   ],
+   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+   "st": "Soompi"
+  },
+  {
+   "id": "c73",
+   "k": "kpop",
+   "t": "제로베이스원 INTO THE V 서울 (장소 미공개)",
+   "te": "ZEROBASEONE INTO THE V Seoul",
+   "s": "20270205",
+   "e": "20270207",
+   "r": "seoul",
+   "v": "서울 · 장소 예정",
+   "ve": "Seoul · venue TBA",
+   "tags": [
+    "ZB1",
+    "제로베이스원"
+   ],
+   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+   "st": "Soompi"
+  },
+  {
+   "id": "c74",
+   "k": "popup",
+   "t": "퀘린 홀리데이 팝업 (성수)",
+   "te": "Querin Holiday Popup (Seongsu)",
+   "s": "20261201",
+   "e": "20270117",
+   "r": "seoul",
+   "v": "성수 태너리",
+   "ve": "Tannery, Seongsu",
+   "tags": [
+    "성수팝업",
+    "퀘린"
+   ],
+   "src": "https://letter.wepick.kr/post/26916",
+   "st": "위픽레터"
+  },
+  {
+   "id": "c75",
+   "k": "popup",
+   "t": "SEED VAULT 26 팝업 (성수)",
+   "te": "2026 Memory Vault: SEED VAULT 26 (Seongsu)",
+   "s": "20261121",
+   "e": "20270124",
+   "r": "seoul",
+   "v": "성수 티팩토리",
+   "ve": "T Factory Seongsu",
+   "tags": [
+    "성수팝업",
+    "SEEDVAULT"
+   ],
+   "src": "https://letter.wepick.kr/post/26916",
+   "st": "위픽레터"
+  },
+  {
+   "id": "c76",
+   "k": "popup",
+   "t": "루브레브 팝업 (성수)",
+   "te": "Lubrev Popup (Seongsu)",
+   "s": "20261120",
+   "e": "20270228",
+   "r": "seoul",
+   "v": "성수 연무장17길",
+   "ve": "Yeonmujang 17-gil, Seongsu",
+   "tags": [
+    "성수팝업",
+    "루브레브"
    ],
    "src": "https://letter.wepick.kr/post/26916",
    "st": "위픽레터"
