@@ -610,6 +610,31 @@ export default {
         return new Response(JSON.stringify({ time: keys, temperature_2m_max: keys.map((k) => day[k].mx), temperature_2m_min: keys.map((k) => day[k].mn), precipitation_sum: keys.map((k) => day[k].p), snowfall_sum: keys.map((k) => (day[k].sn ? 1 : 0)), src: 'MET Norway' }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=1800' } });
       } catch (err) { return json({ error: 'fail' }, 502); }
     }
+    // Korean address for the "show to taxi driver" screen. KTO Korean service keyword search, matched by distance to the pin. Best effort: returns {a:''} on any failure.
+    if (url.pathname === '/api/kraddr') {
+      const q = (url.searchParams.get('q') || '').trim().slice(0, 60), la = +url.searchParams.get('la'), lo = +url.searchParams.get('lo');
+      const hdr = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=86400' };
+      if (!q || !isFinite(la) || !isFinite(lo) || !env.TOUR_KEY) return new Response('{"a":""}', { headers: hdr });
+      const ck = new Request('https://pk-cache.internal/kraddr?q=' + encodeURIComponent(q) + '&la=' + la.toFixed(3) + '&lo=' + lo.toFixed(3));
+      try { const hit = await caches.default.match(ck); if (hit) return hit; } catch (e) {}
+      let a = '', ok = false;
+      try {
+        const r = await fetch('https://apis.data.go.kr/B551011/KorService2/searchKeyword2?serviceKey=' + encodeURIComponent(tourKey(env)) + '&MobileOS=ETC&MobileApp=PinnedKorea&_type=json&numOfRows=10&pageNo=1&arrange=A&keyword=' + encodeURIComponent(q));
+        const j = await r.json();
+        let it = j && j.response && j.response.body && j.response.body.items && j.response.body.items.item;
+        if (it && !Array.isArray(it)) it = [it];
+        ok = !!it;
+        let bd = 0.3;
+        for (const x of (it || [])) {
+          const y = +x.mapy, z = +x.mapx; if (!isFinite(y) || !isFinite(z) || !x.addr1) continue;
+          const dy = (y - la) * 111, dx = (z - lo) * 111 * Math.cos(la * Math.PI / 180), d = Math.sqrt(dx * dx + dy * dy);
+          if (d < bd) { bd = d; a = String(x.addr1).trim() + (x.addr2 ? ' ' + String(x.addr2).trim() : ''); }
+        }
+      } catch (e) { ok = false; }
+      const res = new Response(JSON.stringify({ a }), { headers: Object.assign({}, hdr, { 'cache-control': 'public, max-age=' + (a ? 2592000 : (ok ? 86400 : 600)) }) });
+      try { ctx.waitUntil(caches.default.put(ck, res.clone())); } catch (e) {}
+      return res;
+    }
     if (url.pathname === '/api/pin' && req.method === 'POST') {
       return env.BOARD.get(env.BOARD.idFromName('main')).fetch('https://board/pin', { method: 'POST', body: await req.text() });
     }
