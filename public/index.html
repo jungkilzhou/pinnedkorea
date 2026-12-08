@@ -563,6 +563,18 @@ button.hka{background:none;font-family:inherit;cursor:pointer}.hksoc{display:fle
 .gvc-i{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center}
 .gv{position:fixed;inset:0;z-index:200;background:rgba(10,15,25,.55);backdrop-filter:blur(6px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .gv[hidden]{display:none}
+.links .txb{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--fg);color:var(--bg);border:0;font-weight:800;font-size:14px;padding:6px 8px;cursor:pointer}
+.txo{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.txo[hidden]{display:none}
+.tx-in{position:relative;width:100%;max-width:560px;background:#fff;color:#111;border-radius:28px;padding:30px 22px 22px;text-align:center}
+.tx-x{position:absolute;right:12px;top:10px;width:42px;height:42px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:26px;line-height:1;color:#111}
+.tx-s{margin:0 0 10px;font-size:13px;color:#667}
+.tx-ko{font-size:clamp(34px,10vw,56px);font-weight:900;line-height:1.2;letter-spacing:-.02em;word-break:keep-all}
+.tx-en{margin-top:8px;font-size:15px;color:#556}
+.tx-go{margin:22px 0 2px;font-size:clamp(24px,7vw,34px);font-weight:800}
+.tx-gl{margin:0 0 18px;font-size:14px;color:#556}
+.tx-c{min-height:46px;padding:0 22px;border-radius:12px;border:0;background:#E94F3D;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.tx-h{margin:14px 0 0;font-size:12.5px;color:#778}
 .gv-in{position:relative;max-width:640px;margin:0 auto;min-height:100%;background:var(--bg);padding:max(22px,env(safe-area-inset-top,0px)) 16px 40px}
 @media(min-width:700px){.gv-in{margin:24px auto;min-height:0;border-radius:28px;padding-top:28px}}
 .gv-x{position:absolute;right:14px;top:max(12px,env(safe-area-inset-top,0px));width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:26px;line-height:1;color:var(--fg)}
@@ -718,6 +730,7 @@ button.hka{background:none;font-family:inherit;cursor:pointer}.hksoc{display:fle
     </div>
   </div>
   <div id="guideov" class="gv" hidden></div>
+  <div id="taxiov" class="txo" hidden></div>
   <div class="wrap">
     <section class="band" id="sec-near"><h2 class="h2" id="qfH"></h2><p class="lead" id="qfL"></p><div class="qf" id="qf"></div><div class="qfres" id="qfres" hidden></div><div class="qfres mpres" id="mpres" hidden></div></section>
     <section class="band" id="sec-now"></section>
@@ -826,6 +839,11 @@ var S={
  locBtn:['내 위치','My location','現在地','我的位置','我的位置','Mi ubicación','Vị trí của tôi','ตำแหน่งของฉัน','Lokasiku','Mein Standort','Ma position'],
  rtN:['네이버 길찾기','Directions (Naver)','NAVER経路','NAVER 路线','NAVER 路線','Ruta (Naver)','Hướng dẫn (Naver)','นำทาง (Naver)','Rute (Naver)','Route (Naver)','Itinéraire (Naver)'],
  rtK:['카카오 길찾기','Directions (Kakao)','カカオ経路','Kakao 路线','Kakao 路線','Ruta (Kakao)','Hướng dẫn (Kakao)','นำทาง (Kakao)','Rute (Kakao)','Route (Kakao)','Itinéraire (Kakao)'],
+ txBtn:['택시 기사님께 보여 주기','Show to taxi driver','タクシー運転手に見せる','给出租车司机看','給計程車司機看','Mostrar al taxista','Cho tài xế taxi xem','แสดงให้คนขับแท็กซี่ดู','Tunjukkan ke sopir taksi','Dem Taxifahrer zeigen','Montrer au chauffeur de taxi'],
+ txGo:['여기로 가 주세요.','Please take me here.','ここまでお願いします。','请带我去这里。','請載我到這裡。','Lléveme aquí, por favor.','Vui lòng chở tôi đến đây.','ช่วยพาไปที่นี่หน่อย','Tolong antar saya ke sini.','Bitte bringen Sie mich hierher.','Emmenez-moi ici, s\'il vous plaît.'],
+ txCopy:['이름 복사','Copy name','名前をコピー','复制名称','複製名稱','Copiar nombre','Sao chép tên','คัดลอกชื่อ','Salin nama','Name kopieren','Copier le nom'],
+ txDone:['복사했어요','Copied','コピーしました','已复制','已複製','Copiado','Đã sao chép','คัดลอกแล้ว','Tersalin','Kopiert','Copié'],
+ txHint:['내비게이션에는 위 한국어 이름으로 검색해 주세요.','Search the Korean name above in the navigation app.','上の韓国語名でナビ検索してください。','请在导航中搜索上面的韩文名称。','請在導航中搜尋上方的韓文名稱。','Busque el nombre coreano de arriba en el navegador.','Hãy tìm tên tiếng Hàn ở trên trong ứng dụng dẫn đường.','ค้นหาชื่อภาษาเกาหลีด้านบนในแอปนำทาง','Cari nama Korea di atas di aplikasi navigasi.','Suchen Sie den koreanischen Namen oben in der Navi-App.','Cherchez le nom coréen ci-dessus dans l\'appli de navigation.'],
  rtHint:['내 위치를 켜면 출발지가 자동으로 채워집니다.','Turn on My location to fill in the start point automatically.','現在地をオンにすると出発地が自動で入ります。','开启“我的位置”后将自动填入出发地。','開啟「我的位置」後將自動填入出發地。','Activa Mi ubicación para rellenar el origen.','Bật Vị trí của tôi để tự động điền điểm bắt đầu.','เปิดตำแหน่งของฉันเพื่อกรอกจุดเริ่มต้นอัตโนมัติ','Aktifkan Lokasiku untuk mengisi titik awal secara otomatis.','Aktiviere „Mein Standort“, um den Startpunkt automatisch einzutragen.','Activez « Ma position » pour renseigner automatiquement le point de départ.'],
  locOn:['내 위치 켜기','Use my location','現在地をオンにする','开启我的位置','開啟我的位置','Usar mi ubicación','Sử dụng vị trí của tôi','ใช้ตำแหน่งของฉัน','Gunakan lokasiku','Meinen Standort nutzen','Utiliser ma position'],
  locDenied:['위치 권한이 꺼져 있습니다. 브라우저 설정에서 허용해 주세요.','Location is blocked. Please allow it in your browser settings.','位置情報が許可されていません。設定で許可してください。','位置权限被关闭，请在浏览器设置中允许。','位置權限被關閉，請在瀏覽器設定中允許。','Ubicación bloqueada. Permítela en el navegador.','Vị trí bị chặn. Vui lòng cho phép nó trong cài đặt trình duyệt của bạn.','ตำแหน่งถูกบล็อก โปรดอนุญาตในการตั้งค่าเบราว์เซอร์','Lokasi diblokir. Izinkan di pengaturan browser.','Standort ist blockiert. Bitte in den Browsereinstellungen erlauben.','La localisation est bloquée. Autorisez-la dans les réglages du navigateur.'],
@@ -1595,7 +1613,7 @@ function renderSheet(keepScroll){
  var p=it.p,col='var(--c-'+it.cat+')',L=mapLinks(it),h='',sim=itImg(it),st=sheet.scrollTop;
  sheet.classList.toggle('pk',!expanded);
  var rt=routeHTML(it);
- var links=rt+'<div class="links"><a href="'+L.n+'" target="_blank" rel="noopener">'+esc(t('openNaver'))+'</a><a href="'+L.k+'" target="_blank" rel="noopener">'+esc(t('openKakao'))+'</a><button type="button" class="wxb" data-la="'+it.lat+'" data-lo="'+it.lon+'">'+esc(pk2s(P.wBtn))+'</button></div>';
+ var links=rt+'<div class="links"><a href="'+L.n+'" target="_blank" rel="noopener">'+esc(t('openNaver'))+'</a><a href="'+L.k+'" target="_blank" rel="noopener">'+esc(t('openKakao'))+'</a><button type="button" class="wxb" data-la="'+it.lat+'" data-lo="'+it.lon+'">'+esc(pk2s(P.wBtn))+'</button>'+(koNm(it)?'<button type="button" class="txb" data-act="taxi">'+esc(t('txBtn'))+'</button>':'')+'</div>';
  if(!expanded){
   h+='<div class="peek" role="button" tabindex="0" data-act="expand"><span class="pkph"'+(sim?' style="background-image:url(&quot;'+sim+'&quot;)"':'')+'></span><div class="pkb"><div class="sh-top" style="margin:0"><span class="tag" style="--c:'+col+'"><i></i>'+esc(catName(it.cat))+'</span><span class="reg">'+esc(regName(it.reg))+'</span></div><h3>'+esc(itNameL(it))+'</h3><p class="pk1">'+esc(oneLine(it))+'</p></div></div>';
   h+=(canVisit(it)?'<button class="mppk" type="button" data-act="visit" aria-pressed="'+!!visited[vkey(it)]+'" aria-label="My Pin">📌</button>':'')+'<button class="x" type="button" data-act="close" aria-label="'+esc(t('close'))+'">&times;</button><div class="pks">'+snsRow(tagOf(it),true)+'</div>'+rt+'<button class="more" type="button" data-act="expand">'+esc(t('moreD'))+' ▾</button>';
@@ -1637,6 +1655,7 @@ function closeSheet(){sel=null;sheet.hidden=true;render();}
 sheet.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el)return;var a=el.getAttribute('data-act');
  if(a==='close')closeSheet();
  else if(a==='loc')locate();
+ else if(a==='taxi')openTaxi(sel);
  else if(a==='expand'){expanded=true;renderSheet();sheet.scrollTop=0;}
  else if(a==='collapse'){expanded=false;renderSheet();}
  else if(a==='visit'){var key=vkey(ITEMS[sel]);if(visited[key])delete visited[key];else visited[key]=1;saveV();pinSyncPlace(key);refreshSaved();}
@@ -2030,7 +2049,9 @@ var GT=[
  [0,'plug',['전압 220V','220V plugs','電圧220V','电压220V','電壓220V','Enchufes 220V','Đầu cắm 220V','ปลั๊ก 220V','Colokan 220V','220-V-Stecker','Prises 220 V'],['둥근 핀 2개 (C/F형)','Two round pins (C/F)','丸ピン2本（C/F）','两个圆孔（C/F型）','兩孔圓形（C/F型）','Dos clavijas redondas','Hai chân cắm tròn (C/F)','ปลั๊กสองขากลม (C/F)','Dua pin bulat (C/F)','Zwei runde Stifte (C/F)','Deux broches rondes (C/F)'],'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140041'],
  [1,'card',['교통카드','T-money card','T-money','T-money 交通卡','T-money 交通卡','Tarjeta T-money','Thẻ T-money','บัตร T-money','Kartu T-money','T-money-Karte','Carte T-money'],['편의점 구매 · 환승 할인','Buy at a store · transfer discount','コンビニで購入・乗換割引','便利店购买·换乘优惠','便利商店購買·轉乘優惠','Tienda 24h · descuento','Mua tại cửa hàng · chuyển khoản giảm giá','ซื้อที่ร้านค้า · ส่วนลดการเปลี่ยนสาย','Beli di toko · diskon transfer','Im Laden kaufen · Umsteigerabatt','À acheter en magasin · réduction sur les correspondances'],'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663'],
  [1,'apps',['필수 앱','Must-have apps','必須アプリ','必备应用','必備App','Apps clave','Các ứng dụng cần thiết','แอปที่ต้องมี','Aplikasi wajib','Must-have-Apps','Applis indispensables'],['네이버지도 · 카카오T · 파파고','Naver Map · Kakao T · Papago','Naver Map・Kakao T・Papago','Naver Map·Kakao T·Papago','Naver Map·Kakao T·Papago','Naver Map · Kakao T · Papago','Bản đồ Naver · Kakao T · Papago','Naver Map · Kakao T · Papago','Naver Map · Kakao T · Papago','Naver Map · Kakao T · Papago','Naver Map · Kakao T · Papago'],'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=198570'],
- [2,'wallet',['결제 · 팁','Pay & tipping','支払い・チップ','支付与小费','支付與小費','Pagos y propinas','Trả tiền và tiền boa','การชำระเงินและทิป','Pembayaran & tip','Zahlung & Trinkgeld','Paiement & pourboire'],['팁 없음 · 카드 OK · 소액 현금','No tips · cards OK · some cash','チップ不要・カード可・少額現金','无小费·可刷卡·备少量现金','無小費·可刷卡·備少量現金','Sin propina · tarjeta · algo de efectivo','Không cần boa · thẻ được chấp nhận · một chút tiền mặt','ไม่มีทิป · ใช้บัตรได้ · พกเงินสดบ้าง','Tanpa tip · kartu diterima · bawa sedikit tunai','Kein Trinkgeld · Karten OK · etwas Bargeld','Pas de pourboire · cartes acceptées · un peu d\'espèces'],'https://www.seouldanurim.net/en/money']
+ [2,'wallet',['결제 · 팁','Pay & tipping','支払い・チップ','支付与小费','支付與小費','Pagos y propinas','Trả tiền và tiền boa','การชำระเงินและทิป','Pembayaran & tip','Zahlung & Trinkgeld','Paiement & pourboire'],['팁 없음 · 카드 OK · 소액 현금','No tips · cards OK · some cash','チップ不要・カード可・少額現金','无小费·可刷卡·备少量现金','無小費·可刷卡·備少量現金','Sin propina · tarjeta · algo de efectivo','Không cần boa · thẻ được chấp nhận · một chút tiền mặt','ไม่มีทิป · ใช้บัตรได้ · พกเงินสดบ้าง','Tanpa tip · kartu diterima · bawa sedikit tunai','Kein Trinkgeld · Karten OK · etwas Bargeld','Pas de pourboire · cartes acceptées · un peu d\'espèces'],'https://www.seouldanurim.net/en/money'],
+ [0,'train',['KTX 예약','Book KTX','KTX予約','KTX 订票','KTX 訂票','Reservar KTX','Đặt vé KTX','จองตั๋ว KTX','Pesan KTX','KTX buchen','Réserver le KTX'],['코레일 공식 · 영어 지원','Korail official · English','コレイル公式・英語対応','Korail 官方·支持英文','Korail 官方·支援英文','Korail oficial · en inglés','Korail chính thức · tiếng Anh','Korail ทางการ · มีภาษาอังกฤษ','Korail resmi · bahasa Inggris','Korail offiziell · Englisch','Korail officiel · en anglais'],'https://www.korail.com/'],
+ [2,'car',['택시 이용','Taking a taxi','タクシーの使い方','乘坐出租车','搭乘計程車','Usar taxi','Đi taxi','การใช้แท็กซี่','Naik taksi','Taxi fahren','Prendre un taxi'],['앱 호출 · 한국어 이름 보여 주기','App hailing · show the Korean name','アプリ配車・韓国語名を見せる','用App叫车·出示韩文名称','用App叫車·出示韓文名稱','Pide por app · muestra el nombre en coreano','Gọi bằng ứng dụng · đưa tên tiếng Hàn','เรียกผ่านแอป · แสดงชื่อภาษาเกาหลี','Pesan via aplikasi · tunjukkan nama Korea','Per App rufen · koreanischen Namen zeigen','Appel par appli · montrer le nom coréen'],'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=198570']
 ];
 var GL=[['여행 준비 가이드','Trip prep guide','旅の準備ガイド','旅行准备指南','旅行準備指南','Guía de preparación','Hướng dẫn chuẩn bị chuyến đi','คู่มือเตรียมเดินทาง','Panduan persiapan perjalanan','Reisevorbereitung','Guide de préparation'],['입국 체크리스트 · 실시간 혼잡도 · 방문 통계','Entry checklist · live crowds · visitor stats','入国チェック・混雑度・統計','入境清单·拥挤度·访客统计','入境清單·擁擠度·訪客統計','Lista de entrada · afluencia · estadísticas','Danh sách kiểm tra nhập cảnh · đám đông trực tiếp · thống kê du khách','เช็กลิสต์เข้าประเทศ · ความหนาแน่นสด · สถิติผู้มาเยือน','Daftar periksa masuk · keramaian langsung · statistik pengunjung','Einreise-Checkliste · Live-Andrang · Besucherstatistiken','Check-list d\'entrée · affluence en direct · stats de visiteurs'],['열기','Open','開く','打开','開啟','Abrir','Mở','เปิด','Buka','Öffnen','Ouvrir'],['닫기','Close','閉じる','关闭','關閉','Cerrar','Đóng','ปิด','Tutup','Schließen','Fermer'],['실시간 혼잡도','Live crowd levels','リアルタイム混雑度','实时拥挤度','即時擁擠度','Afluencia en vivo','Mật độ đông đúc trực tiếp','ระดับความหนาแน่นสด','Tingkat keramaian langsung','Live-Andrang','Affluence en direct'],['서울 주요 명소','Major Seoul spots','ソウルの主要スポット','首尔主要景点','首爾主要景點','Lugares clave de Seúl','Các địa điểm chính ở Seoul','จุดสำคัญในโซล','Titik utama di Seoul','Wichtige Orte in Seoul','Principaux sites de Séoul'],['방문 통계','Visitor stats','訪問統計','访客统计','訪客統計','Estadísticas de visitas','Thống kê du khách','สถิติผู้มาเยือน','Statistik pengunjung','Besucherstatistiken','Statistiques de visiteurs'],['한국관광 데이터랩','Korea Tourism Data Lab','韓国観光データラボ','韩国旅游数据实验室','韓國旅遊數據實驗室','Data Lab de turismo','Korea Tourism Data Lab','Korea Tourism Data Lab','Korea Tourism Data Lab','Korea Tourism Data Lab','Korea Tourism Data Lab']];
 function guideHTML(){
@@ -2040,6 +2061,16 @@ function guideHTML(){
  h+='<section class="gv-st"><div class="gv-sh alt"><b>'+ico('crowd',16)+'</b>'+esc(pk2s(GL[4]))+' · '+esc(pk2s(GL[6]))+'</div><div class="gv-g"><a class="gv-t big" href="https://data.seoul.go.kr/SeoulRtd/" target="_blank" rel="noopener"><span class="gv-i">'+ico('crowd',26)+'</span><b>'+esc(pk2s(GL[4]))+'</b><span>'+esc(pk2s(GL[5]))+'</span></a><a class="gv-t big" href="https://datalab.visitkorea.or.kr" target="_blank" rel="noopener"><span class="gv-i">'+ico('chart',26)+'</span><b>'+esc(pk2s(GL[6]))+'</b><span>'+esc(pk2s(GL[7]))+'</span></a></div></section></div>';
  return h;
 }
+function openTaxi(i){var it=ITEMS[i];if(!it)return;var ko=koNm(it);if(!ko)return;var en=it.p?pick(it.p.n):(it.en||'');
+ var o=$('#taxiov');o.innerHTML='<div class="tx-in"><button type="button" class="tx-x" aria-label="'+esc(t('close'))+'">&times;</button><p class="tx-s">'+esc(t('txBtn'))+'</p><div class="tx-ko" lang="ko">'+esc(ko)+'</div>'+(en&&en!==ko?'<div class="tx-en">'+esc(en)+'</div>':'')+'<p class="tx-go" lang="ko">여기로 가 주세요.</p><p class="tx-gl">'+esc(t('txGo'))+'</p><button type="button" class="tx-c" data-n="'+esc(ko)+'">'+esc(t('txCopy'))+'</button><p class="tx-h">'+esc(t('txHint'))+'</p></div>';
+ o.hidden=false;document.body.style.overflow='hidden';}
+function closeTaxi(){var o=$('#taxiov');o.hidden=true;document.body.style.overflow=($('#guideov')&&!$('#guideov').hidden)?'hidden':'';}
+document.addEventListener('click',function(e){var c=e.target.closest('.tx-c');if(c){var n=c.getAttribute('data-n'),done=function(){c.textContent=t('txDone');setTimeout(function(){c.textContent=t('txCopy');},1600);};
+  var fb=function(){try{var ta=document.createElement('textarea');ta.value=n;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);if(ok)done();}catch(x){}};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(done,fb);return;}}catch(x){}
+  fb();return;}
+ if(e.target.closest('.tx-x')||e.target.id==='taxiov')closeTaxi();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#taxiov')&&!$('#taxiov').hidden)closeTaxi();});
 function openGuide(){var g=$('#guideov');g.innerHTML=guideHTML();g.hidden=false;document.body.style.overflow='hidden';}
 function closeGuide(){var g=$('#guideov');g.hidden=true;document.body.style.overflow='';}
 document.addEventListener('click',function(e){if(e.target.closest('#guideBtn'))openGuide();else if(e.target.closest('.gv-x')||e.target.id==='guideov')closeGuide();});
