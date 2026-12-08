@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-07T17:30:00+09:00",
+ "upd": "2026-12-08T23:10:54+09:00",
  "ev": [
   {
    "id": "c2",
@@ -1442,6 +1442,60 @@
    ],
    "src": "https://letter.wepick.kr/post/26916",
    "st": "위픽레터"
+  },
+  {
+   "id": "c77",
+   "k": "kpop",
+   "t": "투에이엠 연말 단독 콘서트 \"Again, Today\"",
+   "te": "2AM Year-End Concert \"Again, Today\"",
+   "s": "20261226",
+   "e": "20261227",
+   "r": "seoul",
+   "la": 37.5925,
+   "lo": 127.0165,
+   "v": "성신여대 운정그린캠퍼스 대강당 (26일 18시·27일 17시)",
+   "ve": "Sungshin Women's Univ. Unjeong Green Campus Grand Auditorium (Dec 26 6pm, Dec 27 5pm)",
+   "tags": [
+    "2AM",
+    "투에이엠"
+   ],
+   "who": "2AM",
+   "src": "https://sports.khan.co.kr/en/article/202611170218007",
+   "st": "Kyunghyang"
+  },
+  {
+   "id": "c78",
+   "k": "popup",
+   "t": "페이블 팝업: UNFINISHED FABLE (성수)",
+   "te": "Fable Pop-up: UNFINISHED FABLE (Seongsu)",
+   "s": "20261201",
+   "e": "20261228",
+   "r": "seoul",
+   "v": "성수 LCDC Seoul 1F",
+   "ve": "LCDC Seoul 1F, Seongsu",
+   "tags": [
+    "성수팝업",
+    "팝업스토어"
+   ],
+   "src": "https://letter.wepick.kr/post/26916",
+   "st": "Wepick"
+  },
+  {
+   "id": "c79",
+   "k": "popup",
+   "t": "오에프알 서울 X 더바넷 홀리데이 팝업 (성수)",
+   "te": "0fr. Seoul X The Barnet Holiday Pop-up (Seongsu)",
+   "s": "20261203",
+   "e": "20261217",
+   "r": "seoul",
+   "v": "성수 더바넷 성수 (연무장길 29-1)",
+   "ve": "The Barnet Seongsu, Seongsu",
+   "tags": [
+    "성수팝업",
+    "팝업스토어"
+   ],
+   "src": "https://letter.wepick.kr/post/26916",
+   "st": "Wepick"
   }
  ]
 }
