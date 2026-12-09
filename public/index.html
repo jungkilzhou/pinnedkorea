@@ -136,6 +136,7 @@ html[lang="vi"] #lang{max-width:98px;font-size:13px}html[lang="vi"] .wm{letter-s
  .sheet{left:12px;right:auto;top:56px;bottom:auto;width:350px;max-height:calc(100% - 68px)}
  .sheet.pk{bottom:auto}
 }
+.meacc{position:absolute;left:0;top:0;z-index:19;border-radius:50%;background:rgba(44,91,212,.12);border:1px solid rgba(44,91,212,.35);display:none;pointer-events:none}
 .medot{position:absolute;left:0;top:0;z-index:20;width:20px;height:20px;border-radius:50%;background:#2C5BD4;border:3px solid #fff;box-shadow:0 0 0 8px rgba(44,91,212,.22),0 2px 8px rgba(24,50,53,.35);display:none;pointer-events:none;animation:mep 2.4s ease-out infinite}
 @keyframes mep{0%{box-shadow:0 0 0 0 rgba(44,91,212,.45),0 2px 8px rgba(24,50,53,.35)}100%{box-shadow:0 0 0 18px rgba(44,91,212,0),0 2px 8px rgba(24,50,53,.35)}}
 .me.__x{width:18px;height:18px;border-radius:50%;background:#2C5BD4;border:3px solid #fff;box-shadow:0 0 0 7px rgba(44,91,212,.22),0 2px 6px rgba(24,50,53,.3)}
@@ -703,7 +704,7 @@ button.hka{background:none;font-family:inherit;cursor:pointer}.hksoc{display:fle
     <div class="mapbox" id="mapbox">
       <div id="gl" class="gl"></div>
       <div class="mapfail" id="mapFail" hidden>Map could not be loaded. Please check your connection and reload.</div>
-      <div class="fog"></div><div class="medot" id="medot"></div><div class="spotdim" id="dim"></div><div class="pins" id="pins"></div>
+      <div class="fog"></div><div class="meacc" id="meacc"></div><div class="medot" id="medot"></div><div class="spotdim" id="dim"></div><div class="pins" id="pins"></div>
       <div class="chip" id="chip"></div>
       <div class="rail" id="rail"></div><div class="railtip" id="railtip" hidden></div><div class="mpmapbox" id="mpmapbox" hidden></div>
       <div class="ctl">
@@ -1297,7 +1298,7 @@ function initMap(){
   map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
   map.on('load',function(){var at=document.querySelector('.maplibregl-ctrl-attrib');if(at)at.classList.remove('maplibregl-compact-show');Z0=map.getZoom();map.setMinZoom(Z0-0.6);map.setMaxBounds([[119,28],[137,43]]);addOverlays(geo);mapOK=true;applyMapLang();applyMe();render();});
   map.on('move',render);map.on('move',placeSheet);map.on('zoom',lmUpdate);map.on('load',lmInit);if(map.loaded())lmInit();map.on('moveend',storeTick);
-  map.on('click',function(){if(sel!==null)closeSheet();});
+  map.on('click',function(){if(sel!==null)closeSheet();});map.on('dragstart',function(e){if(e&&e.originalEvent)follow=false;});
  }).catch(fail);
 }
 
@@ -1465,7 +1466,7 @@ function render(){
   else{var cx=c.sx/c.n,cy=c.sy/c.n,e=getCl(ci++);e.textContent=fmtN(c.n);e._ll=unproj(cx,cy);
    var sz=c.n>=100?46:c.n>=10?40:34;e.style.width=sz+'px';e.style.height=sz+'px';e.style.display='flex';e.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px) translate(-50%,-50%) scale('+dscale(cy)+')';e.setAttribute('aria-label',String(c.n));}});
  if(selPos)placePin(sel,selPos.x,selPos.y,9);
- var md=$('#medot');if(me){var mq=sxy(me.lon,me.lat);if(mq[0]>-20&&mq[0]<W+20&&mq[1]>0&&mq[1]<H+20){md.style.display='block';md.style.transform='translate('+(mq[0]-10).toFixed(1)+'px,'+(mq[1]-10).toFixed(1)+'px)';}else md.style.display='none';}
+ var md=$('#medot');if(me){var mq=sxy(me.lon,me.lat);if(mq[0]>-20&&mq[0]<W+20&&mq[1]>0&&mq[1]<H+20){md.style.display='block';md.style.transform='translate('+(mq[0]-10).toFixed(1)+'px,'+(mq[1]-10).toFixed(1)+'px)';}else md.style.display='none';var ac=$('#meacc');if(me.acc&&me.acc>60){var rr=me.acc/(78271.5*Math.cos(me.lat*Math.PI/180)/Math.pow(2,map.getZoom()));if(rr>14&&rr<4000){ac.style.display='block';ac.style.width=ac.style.height=(rr*2).toFixed(0)+'px';ac.style.transform='translate('+(mq[0]-rr).toFixed(1)+'px,'+(mq[1]-rr).toFixed(1)+'px)';}else ac.style.display='none';}else ac.style.display='none';}
  box.classList.toggle('spot',!!selPos);if(selPos){var dm=$('#dim');dm.style.setProperty('--sx',selPos.x.toFixed(0)+'px');dm.style.setProperty('--sy',(selPos.y-20).toFixed(0)+'px');}
  function it_z(c){return ITEMS[c.i].p?4:Math.round(c.sy/10)%3;}
  for(var j=pn;j<pool.length;j++)pool[j].style.display='none';
@@ -1502,14 +1503,19 @@ function routeHTML(it){
 }
 var watchId=null,locFirst=true,locDenied=false;
 function inKorea(la,lo){return la>32.8&&la<39&&lo>124&&lo<132.2;}
+var follow=true,lastAcc=1e9;
 function applyMe(){
  if(!me||!map||!mapOK)return;
- if(locFirst){locFirst=false;if(sel===null&&inKorea(me.lat,me.lon))map.easeTo({center:[me.lon,me.lat],zoom:12.6,pitch:50,duration:reduce?0:1600});}
+ var kr=inKorea(me.lat,me.lon);
+ if(locFirst){locFirst=false;lastAcc=me.acc||1e9;if(sel===null&&kr)map.easeTo({center:[me.lon,me.lat],zoom:me.acc>3000?11:12.6,pitch:50,duration:reduce?0:1600});return;}
+ if(follow&&sel===null&&kr&&(!inFly)){var better=(me.acc||1e9)<lastAcc*0.7;lastAcc=Math.min(lastAcc,me.acc||1e9);map.easeTo({center:[me.lon,me.lat],duration:reduce?0:600,zoom:better&&me.acc<1500?Math.max(map.getZoom(),13):undefined});}
 }
+var inFly=false;
 function onFix(g){
- var nl={lat:g.coords.latitude,lon:g.coords.longitude},moved=!me||hav(me.lat,me.lon,nl.lat,nl.lon)>0.03;
+ var nl={lat:g.coords.latitude,lon:g.coords.longitude,acc:g.coords.accuracy||0},moved=!me||hav(me.lat,me.lon,nl.lat,nl.lon)>0.03;
  me=nl;locBusy=false;$('#zloc').classList.add('on');applyMe();render();
  if(moved&&sel!==null)renderSheet(true);
+ if(nl.acc>3000&&!window._accW){window._accW=1;toast(lang==='ko'?'PC는 위치가 부정확할 수 있어요 (±'+Math.round(nl.acc/1000)+'km). 휴대폰에서 더 정확해요':'Location is approximate on this device (±'+Math.round(nl.acc/1000)+' km). Phones are more accurate.');}
 }
 function onLocErr(e){locBusy=false;if(e&&e.code===1){locDenied=true;toast(pk2(S.locDenied));}}
 function startWatch(){
@@ -1518,7 +1524,7 @@ function startWatch(){
 }
 function locate(){
  if(!navigator.geolocation){toast(pk2(S.locDenied));return;}
- if(me){if(map)map.easeTo({center:[me.lon,me.lat],zoom:Math.max(map.getZoom(),13),pitch:Math.max(map.getPitch(),46),duration:reduce?0:800});return;}
+ if(me){follow=true;if(map)map.easeTo({center:[me.lon,me.lat],zoom:Math.max(map.getZoom(),13),pitch:Math.max(map.getPitch(),46),duration:reduce?0:800});return;}
  if(locDenied){toast(pk2(S.locDenied));return;}
  locBusy=true;toast(pk2(S.locWait));startWatch();
 }
