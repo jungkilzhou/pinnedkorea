@@ -100,6 +100,8 @@ html[lang="vi"] #lang{max-width:98px;font-size:13px}html[lang="vi"] .wm{letter-s
 .gca{width:100%;min-height:46px;border:0;border-radius:12px;background:#E8503A;color:#fff;font-weight:800;font-size:15px}
 .gcx{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-size:20px;line-height:1}
 .geopin{width:30px;height:38px;cursor:pointer}.geopin svg{display:block;filter:drop-shadow(0 2px 3px rgba(24,50,53,.4))}
+.sres i.ev{width:38px;height:38px;border-radius:12px;background:#F1EBDD;color:#B9442F;display:grid;place-items:center;flex:none}
+.sres em{white-space:nowrap}
 .sres em{font-style:normal;color:var(--muted);font-size:12.5px}
 .micro{color:#869492;font-size:12px;margin:10px 0 0}
 .cta{display:flex;margin:14px 0 0}
@@ -2409,7 +2411,8 @@ function searchRun(){
  if(pk){for(var s2=0;s2<ITEMS.length&&out.length<8;s2++){var pi=ITEMS[s2];if(pi.cat!=='park'||out.indexOf(s2)>=0)continue;var pa=((pi.ko||'')+' '+(pi.en||'')).toLowerCase();if(pa.indexOf(q)>=0||q.length<=3||/^(공원|park|국립공원|도립공원|national park|national|provincial)/.test(q))out.push(s2);}}
  for(var i=0;i<ITEMS.length&&out.length<8;i++){if(out.indexOf(i)>=0)continue;var it=ITEMS[i],a=((it.p?pick(it.p.n):'')+' '+(it.ko||'')+' '+(it.en||'')+' '+regName(it.reg)).toLowerCase();if(it.p){a+=' '+it.p.n.join(' ').toLowerCase();}if(a.indexOf(q)>=0)out.push(i);}
  var h='';out.forEach(function(i){var it=ITEMS[i];var im=itImg(it);h+='<button type="button" data-i="'+i+'"><i class="sp" style="--c:var(--c-'+it.cat+')'+(im?';--im:url(&quot;'+esc(im)+'&quot;)':'')+'"></i><span>'+esc(itName(it))+'</span><em>'+esc(regName(it.reg))+'</em></button>';});
- if(q.length>=2)h+='<button type="button" data-geo="1" class="geo"><i class="sp gp"></i><span>'+esc(GEOL())+' “'+esc($('#q').value.trim())+'”</span></button>';
+ if(q.length>=2){var qn=q.replace(/\s/g,''),evn=0;try{nowAll().forEach(function(e){if(evn>=5)return;var hay=((e.t||'')+' '+(e.te||'')+' '+(evT(e)||'')+' '+((e.tags||[]).join(' '))+' '+(e.who||'')).toLowerCase().replace(/\s/g,'');if(hay.indexOf(qn)<0)return;evn++;var key=String(e.id||e.t);NOWEV[key]=e;var gl=KG[e.k]||'';h+='<button type="button" data-ev="'+esc(key)+'" class="evr k-'+esc(e.k)+'"><i class="ev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(gl||'<circle cx="12" cy="12" r="6"/>')+'</svg></i><span>'+esc(evT(e))+'</span><em>'+esc(rangeD(e))+'</em></button>';});}catch(err){}}
+ if(q.length>=2)h+='<button type="button" data-geo="1" class="geo"><i class="ev" style="background:#FCE3DD">📍</i><span>'+esc(GEOL())+' “'+esc($('#q').value.trim())+'”</span></button>';
  box2.innerHTML=h||'<button type="button" disabled><span>'+esc(t('srchNone'))+'</span></button>';box2.hidden=false;
 }
 function GEOL(){return lang==='ko'?'지도에서 주소·장소 찾기':lang==='ja'?'地図で住所・場所を探す':(lang==='zh'||lang==='tw')?'在地图上查找地址/地点':'Find address / place on map';}
@@ -2448,8 +2451,8 @@ function geoGo(){
  }).catch(function(){toast(lang==='ko'?'주소 검색에 실패했어요. 잠시 후 다시 시도해 주세요':'Address search failed. Please try again.');});
 }
 $('#q').addEventListener('input',searchRun);
-$('#searchF').addEventListener('submit',function(e){e.preventDefault();var f=$('#sres button[data-i]');if(f)f.click();else geoGo();});
-$('#sres').addEventListener('click',function(e){if(e.target.closest('button[data-geo]')){geoGo();return;}var b=e.target.closest('button[data-i]');if(!b)return;var i=+b.getAttribute('data-i');$('#sres').hidden=true;goSec('sec-map');setTimeout(function(){selectItem(i,14);},reduce?0:350);});
+$('#searchF').addEventListener('submit',function(e){e.preventDefault();var f=$('#sres button[data-i]')||$('#sres button[data-ev]');if(f)f.click();else geoGo();});
+$('#sres').addEventListener('click',function(e){if(e.target.closest('button[data-geo]')){geoGo();return;}var eb=e.target.closest('button[data-ev]');if(eb){var ev=NOWEV[eb.getAttribute('data-ev')];$('#sres').hidden=true;if(ev)nowFly(ev.la,ev.lo,ev);return;}var b=e.target.closest('button[data-i]');if(!b)return;var i=+b.getAttribute('data-i');$('#sres').hidden=true;goSec('sec-map');setTimeout(function(){selectItem(i,14);},reduce?0:350);});
 document.addEventListener('click',function(e){if(!e.target.closest('#searchF'))$('#sres').hidden=true;});
 
 /* community board */
