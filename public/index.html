@@ -1431,6 +1431,7 @@ var LMK=[[126.9770,37.5796,'gate',['경복궁','Gyeongbokgung','景福宮','景�
 [126.7710,33.5280,9.5,'만장굴','Manjanggul Cave','万丈窟','万丈窟'],
 [126.4250,33.2370,9.2,'중문 주상절리','Jusangjeolli Cliff','中文 柱状節理','中文 柱状节理'],
 [127.1025,37.5126,11.0,'롯데월드타워','Lotte World Tower','ロッテワールドタワー','乐天世界大厦'],
+[127.0979,37.5113,11.0,'롯데월드 어드벤처','Lotte World Adventure','ロッテワールド・アドベンチャー','乐天世界冒险乐园'],
 [127.0095,37.5667,11.0,'동대문디자인플라자(DDP)','Dongdaemun Design Plaza','東大門デザインプラザ','东大门设计广场'],
 [126.9998,37.5700,11.2,'광장시장','Gwangjang Market','広蔵市場','广藏市场'],
 [126.9835,37.5826,11.2,'북촌한옥마을','Bukchon Hanok Village','北村韓屋村','北村韩屋村'],
@@ -2409,7 +2410,9 @@ function searchRun(){
  {for(var s=0;s<ITEMS.length&&out.length<(sk?8:4);s++){var si=ITEMS[s];if(si.cat!=='school')continue;var sa=((si.ko||'')+' '+(si.en||'')).toLowerCase();if(sa.indexOf(q)>=0||(q.length>=2&&/학교|대학|university|college|campus|school/.test(q)))out.push(s);}}
  var pk=/공원|park|국립|도립|national|provincial|公園|公园/i.test(q);
  if(pk){for(var s2=0;s2<ITEMS.length&&out.length<8;s2++){var pi=ITEMS[s2];if(pi.cat!=='park'||out.indexOf(s2)>=0)continue;var pa=((pi.ko||'')+' '+(pi.en||'')).toLowerCase();if(pa.indexOf(q)>=0||q.length<=3||/^(공원|park|국립공원|도립공원|national park|national|provincial)/.test(q))out.push(s2);}}
- for(var i=0;i<ITEMS.length&&out.length<8;i++){if(out.indexOf(i)>=0)continue;var it=ITEMS[i],a=((it.p?pick(it.p.n):'')+' '+(it.ko||'')+' '+(it.en||'')+' '+regName(it.reg)).toLowerCase();if(it.p){a+=' '+it.p.n.join(' ').toLowerCase();}if(a.indexOf(q)>=0)out.push(i);}
+ var pre=out.length,CR={sight:0,food:1,park:2,school:2,stay:3};
+ for(var i=0;i<ITEMS.length&&out.length<pre+120;i++){if(out.indexOf(i)>=0)continue;var it=ITEMS[i],a=((it.p?pick(it.p.n):'')+' '+(it.ko||'')+' '+(it.en||'')+' '+regName(it.reg)).toLowerCase();if(it.p){a+=' '+it.p.n.join(' ').toLowerCase();}if(a.indexOf(q)>=0)out.push(i);}
+ {var head=out.slice(0,pre),rest=out.slice(pre).map(function(v,ix){return [v,ix];}).sort(function(a,b){var ca=CR[ITEMS[a[0]].cat],cb=CR[ITEMS[b[0]].cat];ca=ca===undefined?9:ca;cb=cb===undefined?9:cb;return ca-cb||a[1]-b[1];}).map(function(x){return x[0];});out=head.concat(rest).slice(0,8);}
  var h='';out.forEach(function(i){var it=ITEMS[i];var im=itImg(it);h+='<button type="button" data-i="'+i+'"><i class="sp" style="--c:var(--c-'+it.cat+')'+(im?';--im:url(&quot;'+esc(im)+'&quot;)':'')+'"></i><span>'+esc(itName(it))+'</span><em>'+esc(regName(it.reg))+'</em></button>';});
  if(q.length>=2){var qn=q.replace(/\s/g,''),evn=0;try{nowAll().forEach(function(e){if(evn>=5)return;var hay=((e.t||'')+' '+(e.te||'')+' '+(evT(e)||'')+' '+((e.tags||[]).join(' '))+' '+(e.who||'')).toLowerCase().replace(/\s/g,'');if(hay.indexOf(qn)<0)return;evn++;var key=String(e.id||e.t);NOWEV[key]=e;var gl=KG[e.k]||'';h+='<button type="button" data-ev="'+esc(key)+'" class="evr k-'+esc(e.k)+'"><i class="ev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(gl||'<circle cx="12" cy="12" r="6"/>')+'</svg></i><span>'+esc(evT(e))+'</span><em>'+esc(rangeD(e))+'</em></button>';});}catch(err){}}
  if(q.length>=2)h+='<button type="button" data-geo="1" class="geo"><i class="ev" style="background:#FCE3DD">📍</i><span>'+esc(GEOL())+' “'+esc($('#q').value.trim())+'”</span></button>';
