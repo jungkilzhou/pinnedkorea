@@ -352,6 +352,8 @@ function oliveYoungDays(env) {
   return out;
 }
 // Seoul Open Data (열린데이터광장) culturalEventInfo. Needs the SEOUL_KEY secret.
+// Events removed on request (not weekly-event material). Matched against each event's source URL.
+const EV_HIDE = ['cultcode=159462'];
 async function refreshSeoul(env) {
   if (!env.SEOUL_KEY) return { ok: false, why: 'no SEOUL_KEY', ev: [] };
   const d = new Date(Date.now() + 9 * 3600e3), today = d.toISOString().slice(0, 10).replace(/-/g, ''), out = [];
@@ -693,6 +695,7 @@ export default {
         const k = await rk.json().catch(() => null);
         if (k && k.ev) base = { upd: String(k.upd) > String(base.upd || '') ? k.upd : base.upd, ev: (base.ev || []).concat(k.ev) };
       }
+      base = { upd: base.upd, ev: (base.ev || []).filter((x) => !EV_HIDE.some((h) => String(x.src || '').includes(h))) };
       return new Response(JSON.stringify(base), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     }
     if (url.pathname === '/api/events-refresh' && req.method === 'POST' && env.REFRESH_TOKEN && req.headers.get('x-token') === env.REFRESH_TOKEN) {
