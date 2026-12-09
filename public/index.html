@@ -2396,9 +2396,13 @@ var geoMk=null;
 function geoGo(){
  var q=$('#q').value.trim();if(!q)return;$('#sres').hidden=true;
  toast(lang==='ko'?'주소를 찾는 중…':'Searching address…');
- fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=kr&accept-language='+encodeURIComponent(lang==='tw'?'zh-TW':lang)+'&q='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(j){
-  if(!j||!j.length){toast(lang==='ko'?'주소를 찾지 못했어요. 시·구·도로명까지 넣어 보세요':'Address not found. Try adding city and street.');return;}
-  var g=j[0],la=+g.lat,lo=+g.lon;
+ fetch('/api/geocode?q='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(k){
+  if(k&&k.ok&&!k.none)return {lat:k.lat,lon:k.lon,display_name:k.name};
+  if(k&&k.ok&&k.none)return null;
+  return fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=kr&accept-language='+encodeURIComponent(lang==='tw'?'zh-TW':lang)+'&q='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(j){return j&&j[0]?j[0]:null;});
+ }).then(function(g){
+  if(!g){toast(lang==='ko'?'주소를 찾지 못했어요. 시·구·도로명까지 넣어 보세요':'Address not found. Try adding city and street.');return;}
+  var la=+g.lat,lo=+g.lon;
   if(sel!==null)closeSheet();
   goSec('sec-map');
   setTimeout(function(){

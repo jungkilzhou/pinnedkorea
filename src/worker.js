@@ -568,6 +568,24 @@ export default {
         return new Response(JSON.stringify({ ok: true, items: out }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=86400' } });
       } catch (err) { return json({ ok: false, reason: 'fail' }, 502); }
     }
+    if (url.pathname === '/api/geocode') {
+      const q = (url.searchParams.get('q') || '').trim().slice(0, 120);
+      if (q.length < 2) return json({ error: 'bad' }, 400);
+      if (!env.KAKAO_KEY) return json({ ok: false, reason: 'nokey' });
+      try {
+        const H = { headers: { Authorization: 'KakaoAK ' + env.KAKAO_KEY }, cf: { cacheTtl: 86400, cacheEverything: true } };
+        let r = await fetch('https://dapi.kakao.com/v2/local/search/address.json?size=1&query=' + encodeURIComponent(q), H);
+        if (!r.ok) return json({ ok: false, reason: 'upstream' }, 502);
+        let d = ((await r.json()).documents || [])[0], name = '';
+        if (d) name = (d.road_address && d.road_address.address_name) || d.address_name || q;
+        if (!d) {
+          r = await fetch('https://dapi.kakao.com/v2/local/search/keyword.json?size=1&query=' + encodeURIComponent(q), H);
+          if (r.ok) { d = ((await r.json()).documents || [])[0]; if (d) name = d.place_name + ' · ' + (d.road_address_name || d.address_name || ''); }
+        }
+        if (!d) return json({ ok: true, none: true });
+        return json({ ok: true, lat: +d.y, lon: +d.x, name });
+      } catch (err) { return json({ ok: false, reason: 'fail' }, 502); }
+    }
     if (url.pathname === '/api/near') {
       const lat = parseFloat(url.searchParams.get('lat')), lon = parseFloat(url.searchParams.get('lon')), k = url.searchParams.get('k') || '', lg = url.searchParams.get('l') || 'ko';
       const Q = { cs: ['c', 'CS2'], subway: ['c', 'SW8'], cafe: ['c', 'CE7'], wc: ['k', '화장실'], taxi: ['k', '택시승강장'], bus: ['k', '버스정류장'] }[k];
