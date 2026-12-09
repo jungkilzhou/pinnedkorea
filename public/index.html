@@ -133,7 +133,7 @@ html[lang="vi"] #lang{max-width:98px;font-size:13px}html[lang="vi"] .wm{letter-s
 .sheet.pk .x{position:absolute;right:8px;top:8px;z-index:2}
 .about{white-space:pre-line}
 @media (min-width:900px){
- .sheet{left:12px;right:auto;top:56px;bottom:12px;width:350px;max-height:none}
+ .sheet{left:12px;right:auto;top:56px;bottom:auto;width:350px;max-height:calc(100% - 68px)}
  .sheet.pk{bottom:auto}
 }
 .medot{position:absolute;left:0;top:0;z-index:20;width:20px;height:20px;border-radius:50%;background:#2C5BD4;border:3px solid #fff;box-shadow:0 0 0 8px rgba(44,91,212,.22),0 2px 8px rgba(24,50,53,.35);display:none;pointer-events:none;animation:mep 2.4s ease-out infinite}
@@ -496,7 +496,7 @@ html.pg-lock,html.pg-lock body{overflow:hidden}
  .top{padding:7px 0 8px}
 }
 @media (max-width:820px){
- .mapbox{margin:0 14px;height:clamp(560px,82vh,820px)}
+ .mapbox{margin:0 22px;height:clamp(640px,94vh,940px)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -1296,7 +1296,7 @@ function initMap(){
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
   map.on('load',function(){var at=document.querySelector('.maplibregl-ctrl-attrib');if(at)at.classList.remove('maplibregl-compact-show');Z0=map.getZoom();map.setMinZoom(Z0-0.6);map.setMaxBounds([[119,28],[137,43]]);addOverlays(geo);mapOK=true;applyMapLang();applyMe();render();});
-  map.on('move',render);map.on('zoom',lmUpdate);map.on('load',lmInit);if(map.loaded())lmInit();map.on('moveend',storeTick);
+  map.on('move',render);map.on('move',placeSheet);map.on('zoom',lmUpdate);map.on('load',lmInit);if(map.loaded())lmInit();map.on('moveend',storeTick);
   map.on('click',function(){if(sel!==null)closeSheet();});
  }).catch(fail);
 }
@@ -1648,7 +1648,7 @@ function renderSheet(keepScroll){
  if(!expanded){
   h+='<div class="peek" role="button" tabindex="0" data-act="expand"><span class="pkph"'+(sim?' style="background-image:url(&quot;'+sim+'&quot;)"':'')+'></span><div class="pkb"><div class="sh-top" style="margin:0"><span class="tag" style="--c:'+col+'"><i></i>'+esc(catName(it.cat))+'</span><span class="reg">'+esc(regName(it.reg))+'</span></div><h3>'+esc(itNameL(it))+'</h3><p class="pk1">'+esc(oneLine(it))+'</p></div></div>';
   h+=(canVisit(it)?'<button class="mppk" type="button" data-act="visit" aria-pressed="'+!!visited[vkey(it)]+'" aria-label="My Pin">📌</button>':'')+'<button class="x" type="button" data-act="close" aria-label="'+esc(t('close'))+'">&times;</button><div class="pks">'+snsRow(tagOf(it),true)+'</div>'+rt+'<button class="more" type="button" data-act="expand">'+esc(t('moreD'))+' ▾</button>';
-  sheet.innerHTML=h;sheet.hidden=false;return;
+  sheet.innerHTML=h;sheet.hidden=false;placeSheet();return;
  }
  var near=nearby(sel),isV=!!visited[vkey(it)];
  h+='<div class="sh-top"><span class="tag" style="--c:'+col+'"><i></i>'+esc(catName(it.cat))+'</span><span class="reg">'+esc(regName(it.reg))+'</span><button class="x" type="button" data-act="close" aria-label="'+esc(t('close'))+'">&times;</button></div>';
@@ -1674,13 +1674,21 @@ function renderSheet(keepScroll){
  h+='<div class="box"><h4>'+esc(t('snsWatch'))+(p&&p.film?' <span class="tagx">'+esc(t('planned'))+'</span>':'')+'</h4>'+snsRow(tagOf(it),true)+'<p class="dim" style="margin-top:8px">'+esc(t('snsNote2'))+'</p></div>';
  if(!p&&it.cat!=='school'&&it.cat!=='park')h+='<p class="dim">'+esc(pk2(S.srcNote))+'</p>';
  h+=links+'<button class="more" type="button" data-act="collapse">'+esc(t('lessD'))+' ▴</button>';
- sheet.innerHTML=h;sheet.hidden=false;if(keepScroll)sheet.scrollTop=st;wkLoad(it);
+ sheet.innerHTML=h;sheet.hidden=false;if(keepScroll)sheet.scrollTop=st;wkLoad(it);placeSheet();
+}
+function placeSheet(){
+ if(!sheet||sheet.hidden)return;
+ if(!map||W<900||sel===null||!ITEMS[sel]){sheet.style.left=sheet.style.top=sheet.style.right=sheet.style.bottom='';return;}
+ var it=ITEMS[sel],q=sxy(it.lon,it.lat),sw=350,sh=Math.min(sheet.offsetHeight||420,H-70),gap=34;
+ var l=q[0]+gap;if(l+sw>W-12)l=q[0]-gap-sw;l=Math.max(12,Math.min(l,W-sw-12));
+ var tp=Math.max(56,Math.min(q[1]-sh*0.45,H-sh-12));
+ sheet.style.right='auto';sheet.style.bottom='auto';sheet.style.left=l+'px';sheet.style.top=tp+'px';
 }
 function selectItem(i,zmin){
  var it=ITEMS[i];if(!it)return;
  if(!active[it.cat]){active[it.cat]=true;renderLegend();}
  sel=i;expanded=false;renderSheet();sheet.scrollTop=0;
- if(map){var z=Math.max(map.getZoom(),zmin||12.5);map.easeTo({center:[it.lon,it.lat],zoom:z,pitch:Math.max(map.getPitch(),48),offset:W>=900?[175,0]:[0,-H*0.14],duration:reduce?0:700});}
+ if(map){var z=Math.max(map.getZoom(),zmin||12.5);map.easeTo({center:[it.lon,it.lat],zoom:z,pitch:Math.max(map.getPitch(),48),offset:W>=900?[-140,0]:[0,-H*0.14],duration:reduce?0:700});}
  else render();
 }
 function closeSheet(){sel=null;sheet.hidden=true;render();}
