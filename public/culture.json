@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-08T23:10:54+09:00",
+ "upd": "2026-12-09T23:11:10+09:00",
  "ev": [
   {
    "id": "c2",
@@ -1496,6 +1496,44 @@
    ],
    "src": "https://letter.wepick.kr/post/26916",
    "st": "Wepick"
+  },
+  {
+   "id": "c80",
+   "k": "kpop",
+   "t": "2027 씨엔블루 라이브 에바뛰콘 KEEP DREAMIN’, KEEP RUNNIN’",
+   "s": "20270220",
+   "e": "20270221",
+   "r": "seoul",
+   "la": 37.5189,
+   "lo": 127.1269,
+   "v": "KSPO DOME(올림픽공원) · 데뷔 후 첫 KSPO 공연",
+   "tags": [
+    "CNBLUE",
+    "에바뛰콘"
+   ],
+   "who": "CNBLUE",
+   "src": "https://www.wikitree.co.kr/articles/1174212",
+   "st": "위키트리",
+   "te": "2027 CNBLUE LIVE KEEP DREAMIN, KEEP RUNNIN",
+   "ve": "KSPO DOME, Olympic Park · first KSPO Dome show"
+  },
+  {
+   "id": "c81",
+   "k": "kpop",
+   "t": "프레야 스카이 첫 내한 콘서트 Stars Align Tour",
+   "s": "20270220",
+   "e": "20270220",
+   "r": "seoul",
+   "v": "명화라이브홀 · 오후 7시",
+   "tags": [
+    "FreyaSkye",
+    "StarsAlign"
+   ],
+   "who": "Freya Skye",
+   "src": "https://sports.khan.co.kr/en/article/202609212018007/",
+   "st": "경향신문 스포츠",
+   "te": "Freya Skye first Korea concert, Stars Align Tour",
+   "ve": "Myeonghwa Live Hall · 7 PM"
   }
  ]
 }
