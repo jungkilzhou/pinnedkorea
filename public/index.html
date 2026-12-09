@@ -94,6 +94,11 @@ html[lang="vi"] #lang{max-width:98px;font-size:13px}html[lang="vi"] .wm{letter-s
 .sres i.gp::before{background:#E8503A;border-color:#E8503A;content:"";}
 .sres i.gp::after{border-top-color:#E8503A}
 .sres button.geo span{color:#2C5BD4}
+.geocard{position:absolute;left:12px;right:12px;top:54px;z-index:12;background:rgba(255,254,250,.98);border:1px solid var(--line);border-radius:16px;padding:14px 44px 14px 14px;box-shadow:0 8px 28px rgba(24,50,53,.22)}
+@media (min-width:900px){.geocard{left:50%;right:auto;width:420px;transform:translateX(-50%)}}
+.gct{font-weight:750;font-size:15px;line-height:1.4;margin-bottom:10px;color:var(--fg)}
+.gca{width:100%;min-height:46px;border:0;border-radius:12px;background:#E8503A;color:#fff;font-weight:800;font-size:15px}
+.gcx{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-size:20px;line-height:1}
 .geopin{width:30px;height:38px;cursor:pointer}.geopin svg{display:block;filter:drop-shadow(0 2px 3px rgba(24,50,53,.4))}
 .sres em{font-style:normal;color:var(--muted);font-size:12.5px}
 .micro{color:#869492;font-size:12px;margin:10px 0 0}
@@ -1310,6 +1315,20 @@ function initMap(){
 var ITEMS=[],MX=[],MY=[],pIdx={},catCount={},regC={},regV={},loadState='loading';
 function addItem(it){ITEMS.push(it);MX.push(mx(it.lon));MY.push(my(it.lat));}
 P.forEach(function(p,i){pIdx[p.id]=i;addItem({cat:p.cat,lat:p.lat,lon:p.lon,reg:p.reg,p:p});});
+var CUS=[];try{CUS=JSON.parse(localStorage.getItem('pk-custom')||'[]')||[];}catch(e){CUS=[];}
+function saveCus(){try{localStorage.setItem('pk-custom',JSON.stringify(CUS));}catch(e){}}
+function nearReg(la,lo){var b=null,bd=1e9;REG.forEach(function(r){var d=(r.lat-la)*(r.lat-la)+((r.lon-lo)*Math.cos(la*Math.PI/180))*((r.lon-lo)*Math.cos(la*Math.PI/180));if(d<bd){bd=d;b=r.k;}});return b||'seoul';}
+function addCus(c){addItem({cat:'sight',lat:c.la,lon:c.lo,reg:(typeof STR!=='undefined'&&STR[String(c.n).split(' ')[0]])||nearReg(c.la,c.lo),ko:c.n,en:c.n,addr:c.n,cid:'u'+c.id,custom:1});}
+CUS.forEach(addCus);
+function cusAddFromGeo(name,la,lo){
+ var id=Date.now().toString(36),c={id:id,n:name,la:la,lo:lo};
+ for(var i=0;i<CUS.length;i++){if(CUS[i].n===name&&Math.abs(CUS[i].la-la)<1e-5){id=CUS[i].id;c=null;break;}}
+ if(c){CUS.push(c);saveCus();addCus(c);}
+ var key='tu'+id;visited[key]=1;saveV();if(geoMk){geoMk.remove();geoMk=null;}
+ refreshSaved();pinSyncPlace(key);var ix=itemByKey(key);if(ix>=0)selectItem(ix,16);
+ toast(lang==='ko'?'내 핀으로 추가했어요':'Added to your pins');
+}
+function cusRemove(it){var id=String(it.cid).slice(1);CUS=CUS.filter(function(c){return c.id!==id;});saveCus();var ix=ITEMS.indexOf(it);if(ix>=0){ITEMS.splice(ix,1);MX.splice(ix,1);MY.splice(ix,1);}}
 var IMGB='https://tong.visitkorea.or.kr/cms/resource/';
 function itImg(it){var q=it.p?it.p.img:it.img;return q?IMGB+q:null;}
 function vkey(it){return it.p?it.p.id:'t'+it.cid;}
@@ -1708,7 +1727,7 @@ sheet.addEventListener('click',function(e){var el=e.target.closest('[data-act]')
  else if(a==='taxi')openTaxi(sel);
  else if(a==='expand'){expanded=true;renderSheet();sheet.scrollTop=0;}
  else if(a==='collapse'){expanded=false;renderSheet();}
- else if(a==='visit'){var key=vkey(ITEMS[sel]);if(visited[key])delete visited[key];else visited[key]=1;saveV();pinSyncPlace(key);refreshSaved();}
+ else if(a==='visit'){var cit=ITEMS[sel],key=vkey(cit);if(visited[key])delete visited[key];else visited[key]=1;saveV();pinSyncPlace(key);if(cit.custom&&!visited[key]){closeSheet();cusRemove(cit);}refreshSaved();}
  else if(a==='rate')rateSet(el.getAttribute('data-id'),+el.getAttribute('data-s'));
  else if(a==='go')selectItem(+el.getAttribute('data-i'),14);});
 
@@ -2393,6 +2412,17 @@ function searchRun(){
 }
 function GEOL(){return lang==='ko'?'지도에서 주소·장소 찾기':lang==='ja'?'地図で住所・場所を探す':(lang==='zh'||lang==='tw')?'在地图上查找地址/地点':'Find address / place on map';}
 var geoMk=null;
+function geoCard(name,la,lo){
+ var old=document.getElementById('geocard');if(old)old.remove();
+ var c=document.createElement('div');c.id='geocard';c.className='geocard';
+ var tx=document.createElement('div');tx.className='gct';tx.textContent=name;
+ var ab=document.createElement('button');ab.type='button';ab.className='gca';ab.textContent=(lang==='ko'?'📍 내 핀으로 추가':'📍 Add to my pins');
+ ab.addEventListener('click',function(){c.remove();cusAddFromGeo(name,la,lo);});
+ var x=document.createElement('button');x.type='button';x.className='gcx';x.setAttribute('aria-label','close');x.textContent='×';
+ x.addEventListener('click',function(){c.remove();if(geoMk){geoMk.remove();geoMk=null;}});
+ c.appendChild(x);c.appendChild(tx);c.appendChild(ab);$('#mapbox').appendChild(c);
+}
+
 function geoGo(){
  var q=$('#q').value.trim();if(!q)return;$('#sres').hidden=true;
  toast(lang==='ko'?'주소를 찾는 중…':'Searching address…');
@@ -2409,8 +2439,8 @@ function geoGo(){
    if(!map)return;
    if(geoMk)geoMk.remove();
    var el=document.createElement('div');el.className='geopin';el.innerHTML='<svg viewBox="0 0 28 36" width="30" height="38"><path d="M14 1C7 1 2 6.300 2 13c0 9 12 22 12 22s12-13 12-22C26 6.300 21 1 14 1z" fill="#E8503A" stroke="#fff" stroke-width="2"/><circle cx="14" cy="13" r="4.500" fill="#fff"/></svg>';
-   var pop=new maplibregl.Popup({offset:[0,-34],closeButton:true,maxWidth:'260px'}).setText(g.display_name);
-   geoMk=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([lo,la]).setPopup(pop).addTo(map);pop.addTo(map);
+   geoCard(g.display_name,la,lo);
+   geoMk=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([lo,la]).addTo(map);
    follow=false;map.flyTo({center:[lo,la],zoom:16,pitch:Math.max(map.getPitch(),40),duration:reduce?0:1400});
   },reduce?0:350);
  }).catch(function(){toast(lang==='ko'?'주소 검색에 실패했어요. 잠시 후 다시 시도해 주세요':'Address search failed. Please try again.');});
