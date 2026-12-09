@@ -2075,8 +2075,10 @@ function defWx(){var d=new Date(Date.now()+10*864e5);return d.getFullYear()+'-'+
 NOW.wx.date=defWx();
 function loadRank(){fetch('/api/rank').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch('/rank.json').then(function(r){return r.json();});}).then(function(j){if(j&&j.top){RK.top=j.top;RK.from=j.from;RK.to=j.to;RK.ok=true;var el=document.getElementById('sec-ctry');if(el)el.innerHTML=ctryHTML();}}).catch(function(){});}
 function loadNow(){loadRank();
- fetch('/culture.json').then(function(r){return r.json();}).then(function(j){NOW.cul=(j.ev||[]).map(function(x){return x;});if(j.upd&&String(j.upd)>String(NOW.upd||''))NOW.upd=j.upd;renderNow();}).catch(function(){});
- fetch('/api/events').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch('/events.json').then(function(r){return r.json();});}).then(function(j){if(j.upd&&String(j.upd)>String(NOW.upd||''))NOW.upd=j.upd;NOW.kto=(j.ev||[]).map(function(x){x.k=x.k||'fest';x.v=x.v||x.a;x.src=x.src||'https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_6.jsp?cid='+x.id;x.st=x.st||'VisitKorea';return x;});renderNow();}).catch(function(){});
+function evDays(x){var a=String(x.s||''),b=String(x.e||'');if(a.length<8||b.length<8)return 0;return (Date.UTC(+b.slice(0,4),+b.slice(4,6)-1,+b.slice(6,8))-Date.UTC(+a.slice(0,4),+a.slice(4,6)-1,+a.slice(6,8)))/864e5;}
+function evShort(x){return evDays(x)<=30;}
+ fetch('/culture.json').then(function(r){return r.json();}).then(function(j){NOW.cul=(j.ev||[]).filter(evShort);if(j.upd&&String(j.upd)>String(NOW.upd||''))NOW.upd=j.upd;renderNow();}).catch(function(){});
+ fetch('/api/events').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch('/events.json').then(function(r){return r.json();});}).then(function(j){if(j.upd&&String(j.upd)>String(NOW.upd||''))NOW.upd=j.upd;NOW.kto=(j.ev||[]).filter(evShort).map(function(x){x.k=x.k||'fest';x.v=x.v||x.a;x.src=x.src||'https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_6.jsp?cid='+x.id;x.st=x.st||'VisitKorea';return x;});renderNow();}).catch(function(){});
 }
 /* condition filters */
 var COND={tax:false,hal:false,pet:false,acc:false};

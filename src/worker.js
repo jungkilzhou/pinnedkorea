@@ -353,6 +353,8 @@ function oliveYoungDays(env) {
 }
 // Seoul Open Data (열린데이터광장) culturalEventInfo. Needs the SEOUL_KEY secret.
 // Events removed on request (not weekly-event material). Matched against each event's source URL.
+// Events running longer than 30 days are standing exhibitions/programs, not weekly-event material.
+const evDays = (x) => { const p = (v) => Date.UTC(+String(v).slice(0, 4), +String(v).slice(4, 6) - 1, +String(v).slice(6, 8)); return x.s && x.e ? (p(x.e) - p(x.s)) / 864e5 : 0; };
 const EV_HIDE = ['cultcode=159462'];
 async function refreshSeoul(env) {
   if (!env.SEOUL_KEY) return { ok: false, why: 'no SEOUL_KEY', ev: [] };
@@ -695,7 +697,7 @@ export default {
         const k = await rk.json().catch(() => null);
         if (k && k.ev) base = { upd: String(k.upd) > String(base.upd || '') ? k.upd : base.upd, ev: (base.ev || []).concat(k.ev) };
       }
-      base = { upd: base.upd, ev: (base.ev || []).filter((x) => !EV_HIDE.some((h) => String(x.src || '').includes(h))) };
+      base = { upd: base.upd, ev: (base.ev || []).filter((x) => !EV_HIDE.some((h) => String(x.src || '').includes(h)) && evDays(x) <= 30) };
       return new Response(JSON.stringify(base), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     }
     if (url.pathname === '/api/events-refresh' && req.method === 'POST' && env.REFRESH_TOKEN && req.headers.get('x-token') === env.REFRESH_TOKEN) {
