@@ -533,6 +533,8 @@ html.pg-lock,html.pg-lock body{overflow:hidden}
  .menudd svg{flex:none;color:var(--muted)}
  footer{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))!important}
 }
+.mhelp{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:200;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 40px rgba(24,50,53,.3);padding:16px}
+.mhelp[hidden]{display:none}.mh-t{font-size:18px;display:block;margin-bottom:6px}.mhelp p{margin:0 0 12px;font-size:15px;line-height:1.6}.mh-b{display:flex;gap:8px}.mh-b button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:800;font-size:15px}.mh-b .mh-r{background:var(--accent);color:#fff;border:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .nwh{font-size:19px;font-weight:800;margin:20px 0 10px}
@@ -2658,10 +2660,19 @@ function listenSR(side){
  r.lang=IL(sideL(side))[2];r.interimResults=true;r.continuous=false;
  r.onresult=function(e){var s2='';for(var i=0;i<e.results.length;i++){s2+=e.results[i][0].transcript;}fin=s2;live.textContent=s2;
   clearTimeout(recT);recT=setTimeout(function(){try{r.stop();}catch(x){stopMic();}},1800);};
- r.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed')toast(pk2(S.micDenied));};
+ r.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed')micFail({name:'NotAllowedError'});};
  r.onend=function(){clearTimeout(recT);clearTimeout(recMax);var had=fin.trim();rec=null;recSide=null;setMic(null);live.textContent='';if(had)addMsg(side,had);};
  try{r.start();setMic(side);live.textContent='…';recMax=setTimeout(function(){try{r.stop();}catch(x){stopMic();}},12000);}catch(e){stopMic();}
 }
+
+var micHelpTry=null;
+function micFail(e){var n=e&&e.name||'';var ko=lang==='ko',h='';
+ var ttl=n==='NotFoundError'?(ko?'마이크를 찾을 수 없어요':'No microphone found'):n==='NotReadableError'?(ko?'다른 앱이 마이크를 쓰고 있어요':'Microphone is in use by another app'):(ko?'마이크가 차단되어 있어요':'Microphone is blocked');
+ var body=(n==='NotFoundError'||n==='NotReadableError')?(ko?'다른 통화·녹음 앱을 닫고 다시 눌러 주세요.':'Close other call or recording apps and try again.'):
+  (ko?'<b>아이폰</b><br>① 설정 → 개인정보 보호 및 보안 → 마이크 → <b>Safari</b> 켜기<br>② Safari 주소창 왼쪽 <b>aA</b> → 웹 사이트 설정 → 마이크 → <b>허용</b><br><b>안드로이드(크롬)</b><br>주소창 왼쪽 자물쇠 → 권한 → 마이크 → <b>허용</b>':
+  '<b>iPhone</b><br>1) Settings → Privacy &amp; Security → Microphone → turn on <b>Safari</b><br>2) Safari address bar <b>aA</b> → Website Settings → Microphone → <b>Allow</b><br><b>Android (Chrome)</b><br>Lock icon → Permissions → Microphone → <b>Allow</b>');
+ var el=document.getElementById('micHelp');if(!el){el=document.createElement('div');el.id='micHelp';el.className='mhelp';document.body.appendChild(el);el.addEventListener('click',function(ev){if(ev.target.closest('.mh-x')){el.hidden=true;}else if(ev.target.closest('.mh-r')){el.hidden=true;try{navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop();});toast(lang==='ko'?'마이크가 켜졌어요. 다시 눌러 말해 보세요.':'Microphone is on. Tap to speak.');}).catch(function(e2){micFail(e2);});}catch(x){}}});}
+ el.innerHTML='<div class="mh-in"><b class="mh-t">'+ttl+'</b><p>'+body+'</p><div class="mh-b"><button type="button" class="mh-r">'+(ko?'다시 시도':'Try again')+'</button><button type="button" class="mh-x">'+(ko?'닫기':'Close')+'</button></div></div>';el.hidden=false;}
 function canRec(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);}
 /* records the voice, auto-stops on silence, and sends it to Whisper (/api/stt) for punctuation + better pronunciation handling */
 function listen(side){
@@ -2693,7 +2704,7 @@ function listen(side){
    if(rms>thr){heard=heard||now;lastV=now;}
    if(heard&&now-lastV>1500){st.fin=true;st.stop();}
    else if(!heard&&now-t0>7000){st.cancel=true;st.stop();live.textContent='';toast(pk2(S.ipNone));}},100);
- }).catch(function(e){if(mrec===st)mrec=null;setMic(null);live.textContent='';toast(pk2(S.micDenied));});
+ }).catch(function(e){if(mrec===st)mrec=null;setMic(null);live.textContent='';micFail(e);});
 }
 document.addEventListener('visibilitychange',function(){if(document.hidden){stopMic();try{window.speechSynthesis.cancel();}catch(e){}}});
 window.addEventListener('pagehide',function(){stopMic();try{window.speechSynthesis.cancel();}catch(e){}});
@@ -2721,7 +2732,7 @@ $('#ctaInt').addEventListener('click',gotoInterp);
 /* ask for mic permission as soon as the interpreter comes into view (browsers cannot grant it silently), so "tap to speak" works at once */
 var micPrimed=false;
 function micPrime(){if(micPrimed||!canRec()||mrec)return;micPrimed=true;
- var go=function(){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop();});}).catch(function(){toast(pk2(S.micDenied));});};
+ var go=function(){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop();});}).catch(function(e){micFail(e);});};
  try{if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'microphone'}).then(function(r){if(r.state==='granted')return;go();}).catch(go);}else go();}catch(e){go();}}
 (function(){var el=$('#sec-interp');if(!el)return;if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)micPrime();});},{threshold:.4}).observe(el);}
  document.addEventListener('click',function(e){if(e.target.closest('#ctaInt,#zint,#menuDd [data-t="sec-interp"],#tabs [data-t="sec-interp"]'))micPrime();});})();
