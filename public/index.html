@@ -2718,6 +2718,13 @@ function applyInterp(){
  $('#ctaInt').lastChild.textContent=t('ipCta');$('#zint').setAttribute('aria-label',t('ipT'));$('#zint').title=t('ipT');
  renderLog();}
 $('#ctaInt').addEventListener('click',gotoInterp);
+/* ask for mic permission as soon as the interpreter comes into view (browsers cannot grant it silently), so "tap to speak" works at once */
+var micPrimed=false;
+function micPrime(){if(micPrimed||!canRec()||mrec)return;micPrimed=true;
+ var go=function(){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop();});}).catch(function(){toast(pk2(S.micDenied));});};
+ try{if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'microphone'}).then(function(r){if(r.state==='granted')return;go();}).catch(go);}else go();}catch(e){go();}}
+(function(){var el=$('#sec-interp');if(!el)return;if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)micPrime();});},{threshold:.4}).observe(el);}
+ document.addEventListener('click',function(e){if(e.target.closest('#ctaInt,#zint,#menuDd [data-t="sec-interp"],#tabs [data-t="sec-interp"]'))micPrime();});})();
 
 /* language */
 function applyLang(){if(typeof qfHTML==='function'){qfHTML();var qb=$('#qfres');if(qb&&!qb.hidden){qb.hidden=true;qfCur=-1;}}
