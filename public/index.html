@@ -1635,8 +1635,13 @@ sb.addEventListener('click',function(){v0.muted=!v0.muted;if(!v0.muted){v0.volum
 var v=document.getElementById('vid');if(v){try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}else{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}}catch(e){}}})();
 var QFI=['wc','cafe','store','metro','bus','car'],QFC=['wc','cafe','cs','subway','bus','taxi'],qfCur=-1;
 var QFWC='<circle cx="7" cy="4.500" r="1.600"/><path d="M5 9.500h4l.8 5H8.600V21H7.400v-6.500H4.200zM15 9.500h5l1.500 7h-2V21h-2v-4.500h-2z"/><circle cx="17.500" cy="4.500" r="1.600"/>';
-function qfHTML(){if(!IC.wc)IC.wc=QFWC;if(!IC.cafe)IC.cafe='<path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 9h2.500a2.500 2.500 0 0 1 0 5H15.500"/><path d="M8 3v2M12 3v2"/>';$('#qfH').textContent=pk2s(S.qfT);$('#qfL').textContent=pk2s(S.qfLd);var h='';QFC.forEach(function(c,i){h+='<button type="button" data-q="'+i+'" aria-pressed="'+(qfCur===i)+'">'+ico(QFI[i],18)+esc(pk2s(S.qfK[i]))+'</button>';});h+=mpBtn();$('#qf').innerHTML=h;}
+function qfSync(){try{qfHead();if(qfCur>=0){var c=qfCur;qfCur=-1;qfRun(c);}}catch(e){}}
+var QPT=['선택한 핀 주변 빨리 찾기','Find near your pin','選んだピンの近くをすぐ探す','快速查找所选标记附近','快速查找所選標記附近','Buscar cerca del pin elegido','Tìm gần ghim đã chọn','หาใกล้หมุดที่เลือก','Cari dekat pin terpilih','In der Nähe des gewählten Pins','Près de l’épingle choisie'],QPL0=['지도에서 장소의 핀을 먼저 고르세요. 그다음 아이콘을 누르면 그 핀 가까운 곳이 나와요.','Pick a pin on the map first, then tap an icon to see what is close to it.','まず地図でピンを選び、アイコンをタップすると近くの場所が出ます。','先在地图上选一个标记，再点图标即可查看附近。','先在地圖上選一個標記，再點圖示即可查看附近。','Elige un pin en el mapa y toca un icono para ver lo más cercano.','Chọn một ghim trên bản đồ rồi chạm biểu tượng để xem nơi gần đó.','เลือกหมุดบนแผนที่ก่อน แล้วแตะไอคอนเพื่อดูสถานที่ใกล้เคียง','Pilih pin di peta, lalu ketuk ikon untuk melihat yang terdekat.','Wähle zuerst einen Pin auf der Karte, dann tippe ein Symbol.','Choisissez d’abord une épingle sur la carte, puis touchez une icône.'],QPL1=['아이콘을 누르면 이 핀에서 가까운 곳과 가는 방법이 나와요.','Tap an icon to see the closest spots to this pin and how to get there.','アイコンをタップすると、このピンの近くと行き方が出ます。','点图标即可查看此标记附近及路线。','點圖示即可查看此標記附近及路線。','Toca un icono para ver lo más cercano a este pin y cómo llegar.','Chạm biểu tượng để xem nơi gần ghim này và cách đi.','แตะไอคอนเพื่อดูสถานที่ใกล้หมุดนี้และวิธีไป','Ketuk ikon untuk melihat yang terdekat dari pin ini dan cara ke sana.','Tippe ein Symbol: nächste Orte zu diesem Pin und Wegbeschreibung.','Touchez une icône pour voir les lieux proches de cette épingle.'],QPB=['“%” 기준 가까운 곳','Closest to “%”','「%」の近く','“%”附近','「%」附近','Más cerca de «%»','Gần “%”','ใกล้ “%”','Terdekat dari “%”','Nahe „%“','Près de « % »'];
+function qfPin(){var i=(sel!==null?sel:(typeof keep!=='undefined'?keep:null));return (i!==null&&ITEMS[i])?ITEMS[i]:null;}
+function qfHead(){var pn=qfPin();$('#qfH').textContent=pk2s(QPT);$('#qfL').textContent=pn?'“'+itName(pn)+'” · '+pk2s(QPL1):pk2s(QPL0);}
+function qfHTML(){if(!IC.wc)IC.wc=QFWC;if(!IC.cafe)IC.cafe='<path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 9h2.500a2.500 2.500 0 0 1 0 5H15.500"/><path d="M8 3v2M12 3v2"/>';qfHead();var h='';QFC.forEach(function(c,i){h+='<button type="button" data-q="'+i+'" aria-pressed="'+(qfCur===i)+'">'+ico(QFI[i],18)+esc(pk2s(S.qfK[i]))+'</button>';});h+=mpBtn();$('#qf').innerHTML=h;}
 function qfBase(cb){
+ var pn=qfPin();if(pn&&pn.lat!==undefined){cb(pn.lat,pn.lon,'pin');return;}
  if(me){cb(me.lat,me.lon,true);return;}
  var c=map?map.getCenter():{lat:37.5665,lng:126.978},done=false;
  function fb(){if(done)return;done=true;cb(c.lat,c.lng,false);}
@@ -1647,13 +1652,13 @@ function qfBase(cb){
 function qfRun(i){
  var box=$('#qfres');if(qfCur===i){qfCur=-1;box.hidden=true;qfHTML();return;}
  qfCur=i;qfHTML();box.innerHTML='<p class="dim">'+esc(pk2s(S.qfLoc))+'</p>';box.hidden=false;
- if(QFC[i]==='bus'){var bq=encodeURIComponent('버스정류장');box.innerHTML='<p class="dim" style="margin:6px 0 0">'+esc(pk2s(['버스정류장은 지도 앱에서 바로 찾아 드려요','Open a map app to find nearby bus stops','バス停は地図アプリで探せます','在地图应用中查找附近公交站','在地圖應用中查找附近公車站','Busca paradas de bus en la app de mapas','Mở ứng dụng bản đồ để tìm các điểm dừng xe buýt gần đó','เปิดแอปแผนที่เพื่อหาป้ายรถเมล์ใกล้เคียง','Buka aplikasi peta untuk mencari halte bus terdekat','Öffne eine Karten-App, um nahe Bushaltestellen zu finden','Ouvrez une application de cartes pour trouver les arrêts de bus proches']))+'</p><div class="qr"><div class="qn"><b>Naver Map</b></div><div class="qa"><a class="qs" target="_blank" rel="noopener" href="https://map.naver.com/p/search/'+bq+'">→</a></div></div><div class="qr"><div class="qn"><b>Kakao Map</b></div><div class="qa"><a class="qs" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/'+bq+'">→</a></div></div>';return;}
+ if(QFC[i]==='bus'){var bpn=qfPin(),bq=encodeURIComponent((bpn&&koNm(bpn)?koNm(bpn).replace(/\(.*?\)|\[.*?\]/g,'').trim()+' ':'')+'버스정류장');box.innerHTML='<p class="dim" style="margin:6px 0 0">'+esc(pk2s(['버스정류장은 지도 앱에서 바로 찾아 드려요','Open a map app to find nearby bus stops','バス停は地図アプリで探せます','在地图应用中查找附近公交站','在地圖應用中查找附近公車站','Busca paradas de bus en la app de mapas','Mở ứng dụng bản đồ để tìm các điểm dừng xe buýt gần đó','เปิดแอปแผนที่เพื่อหาป้ายรถเมล์ใกล้เคียง','Buka aplikasi peta untuk mencari halte bus terdekat','Öffne eine Karten-App, um nahe Bushaltestellen zu finden','Ouvrez une application de cartes pour trouver les arrêts de bus proches']))+'</p><div class="qr"><div class="qn"><b>Naver Map</b></div><div class="qa"><a class="qs" target="_blank" rel="noopener" href="https://map.naver.com/p/search/'+bq+'">→</a></div></div><div class="qr"><div class="qn"><b>Kakao Map</b></div><div class="qa"><a class="qs" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/'+bq+'">→</a></div></div>';return;}
  qfBase(function(la,lo,real){
   fetch('/api/near?k='+QFC[i]+'&l='+lang+'&lat='+la.toFixed(4)+'&lon='+lo.toFixed(4)).then(function(r){return r.json();}).then(function(j){
    if(qfCur!==i)return;
    if(!j||!j.ok){box.innerHTML='<p class="dim">'+esc(j&&j.reason==='nokey'?pk2s(S.stSoon):pk2s(S.qfNone))+'</p>';return;}
    if(!j.items.length){box.innerHTML='<p class="dim">'+esc(pk2s(S.qfNone))+'</p>';return;}
-   var h='<p class="dim" style="margin:6px 0 0">'+esc(pk2s(real?S.qfBase:S.qfMap))+'</p>';
+   var h='<p class="dim" style="margin:6px 0 0">'+esc(real==='pin'?pk2s(QPB).replace('%',itName(qfPin())):pk2s(real?S.qfBase:S.qfMap))+'</p>';
    j.items.slice(0,6).forEach(function(d){var q=encodeURIComponent(d.o||d.n),nu='https://map.naver.com/p/directions/'+lo+','+la+','+encodeURIComponent('Start')+'/'+d.x+','+d.y+','+q+'/-/walk',ku='https://map.kakao.com/link/to/'+q+','+d.y+','+d.x;
     h+='<div class="qr"><div class="qn"><b>'+esc(d.n)+'</b><small>'+esc((d.o&&d.o!==d.n?d.o+' · ':'')+d.a)+'</small></div><span class="qd">'+(d.m<1000?d.m+' m':(d.m/1000).toFixed(1)+' km')+'</span><div class="qa"><button type="button" class="qs" data-x="'+d.x+'" data-y="'+d.y+'" data-n="'+esc(d.n)+'">'+esc(pk2s(S.qfShow))+'</button><a href="'+nu+'" target="_blank" rel="noopener">'+esc(pk2s(S.qfN))+'</a><a href="'+ku+'" target="_blank" rel="noopener">'+esc(pk2s(S.qfK2))+'</a>'+(d.u&&/^https?:\/\/place\.map\.kakao\.com\//.test(d.u)?'<a href="'+d.u+'" target="_blank" rel="noopener">'+esc(pk2s(['영업시간','Hours','営業時間','营业时间','營業時間','Horario','Giờ mở cửa','เวลาทำการ','Jam buka','Öffnungszeiten','Horaires']))+'</a>':'')+(d.p&&/^[0-9+\-\s()]{7,20}$/.test(d.p)?'<a class="qtel" href="tel:'+d.p.replace(/[^0-9+]/g,'')+'">'+esc(pk2s(['전화','Call','電話','拨打','撥打','Llamar','Gọi','โทร','Telepon','Anrufen','Appeler']))+' '+esc(d.p)+'</a>':'')+'</div></div>';});
    box.innerHTML=h;
@@ -1752,11 +1757,11 @@ function placeSheet(){
 function selectItem(i,zmin){
  var it=ITEMS[i];if(!it)return;
  if(!active[it.cat]){active[it.cat]=true;renderLegend();}
- sel=i;keep=null;expanded=false;renderSheet();sheet.scrollTop=0;if(W<900)setTimeout(function(){try{sheet.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}catch(e){}},reduce?0:760);
+ sel=i;keep=null;qfSync();expanded=false;renderSheet();sheet.scrollTop=0;if(W<900)setTimeout(function(){try{sheet.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});}catch(e){}},reduce?0:760);
  if(map){var z=Math.max(map.getZoom(),zmin||12.5);map.easeTo({center:[it.lon,it.lat],zoom:z,pitch:Math.max(map.getPitch(),48),offset:W>=900?[-140,0]:[0,0],duration:reduce?0:700});}
  else render();
 }
-var keep=null;function closeSheet(){if(sel!==null)keep=sel;sel=null;sheet.hidden=true;render();}
+var keep=null;function closeSheet(){if(sel!==null)keep=sel;sel=null;sheet.hidden=true;render();qfSync();}
 sheet.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el)return;var a=el.getAttribute('data-act');
  if(a==='close')closeSheet();
  else if(a==='loc')locate();
