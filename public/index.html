@@ -2673,6 +2673,11 @@ function micFail(e){var n=e&&e.name||'';var ko=lang==='ko',h='';
   '<b>iPhone Chrome</b><br>1) iPhone Settings → Apps → <b>Chrome</b> → turn <b>Microphone</b> on (or Settings → Privacy &amp; Security → Microphone → Chrome)<br>2) In Chrome: ⋯ → Settings → Content Settings → Microphone → <b>Ask</b><br>3) Reload this page and tap <b>Allow</b><br><b>iPhone Safari</b><br>Settings → Safari → Microphone → Allow, or <b>aA</b> → Website Settings<br><b>Android</b><br>Lock icon → Permissions → Microphone → Allow');
  var el=document.getElementById('micHelp');if(!el){el=document.createElement('div');el.id='micHelp';el.className='mhelp';document.body.appendChild(el);el.addEventListener('click',function(ev){if(ev.target.closest('.mh-x')){el.hidden=true;}else if(ev.target.closest('.mh-r')){el.hidden=true;try{navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop();});toast(lang==='ko'?'마이크가 켜졌어요. 다시 눌러 말해 보세요.':'Microphone is on. Tap to speak.');}).catch(function(e2){micFail(e2);});}catch(x){}}});}
  el.innerHTML='<div class="mh-in"><b class="mh-t">'+ttl+'</b><p>'+body+'</p><div class="mh-b"><button type="button" class="mh-r">'+(ko?'다시 시도':'Try again')+'</button><button type="button" class="mh-x">'+(ko?'닫기':'Close')+'</button></div></div>';el.hidden=false;}
+var MS=null;
+function micOff(){if(MS)MS.getTracks().forEach(function(t){t.enabled=false;});}
+function micRelease(){if(MS){MS.getTracks().forEach(function(t){try{t.stop();}catch(e){}});MS=null;}}
+function getMic(){if(MS){var tk=MS.getAudioTracks()[0];if(tk&&tk.readyState==='live'){MS.getTracks().forEach(function(t){t.enabled=true;});return Promise.resolve(MS);}MS=null;}
+ return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(st){MS=st;return st;});}
 function canRec(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);}
 /* records the voice, auto-stops on silence, and sends it to Whisper (/api/stt) for punctuation + better pronunciation handling */
 function listen(side){
@@ -2680,15 +2685,15 @@ function listen(side){
  if(mrec){var same=mrec.side===side;if(same&&mrec.go){mrec.fin=true;try{mrec.stop();}catch(e){}return;}stopMic();if(same)return;}
  try{window.speechSynthesis.cancel();}catch(e){}
  var live=$('#ilive'),st={side:side,go:false,fin:false,cancel:false,stop:null};mrec=st;setMic(side);live.textContent=pk2(S.ipWait);
- navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(stream){
-  if(mrec!==st){stream.getTracks().forEach(function(t){t.stop();});return;}
+ getMic().then(function(stream){
+  if(mrec!==st){micOff();return;}
   var mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].filter(function(x){return MediaRecorder.isTypeSupported(x);})[0]||'';
-  var mr;try{mr=new MediaRecorder(stream,mt?{mimeType:mt}:{});}catch(e){stream.getTracks().forEach(function(t){t.stop();});stopMic();return listenSR(side);}
+  var mr;try{mr=new MediaRecorder(stream,mt?{mimeType:mt}:{});}catch(e){micOff();stopMic();return listenSR(side);}
   var ch=[],ac=null,an=null,buf=null,tm=0,t0=Date.now(),heard=0,lastV=0,floor=0,n=0;
   st.stop=function(){try{if(mr.state!=='inactive')mr.stop();}catch(e){}};
   try{var AC=window.AudioContext||window.webkitAudioContext;ac=new AC();var src=ac.createMediaStreamSource(stream);an=ac.createAnalyser();an.fftSize=1024;src.connect(an);buf=new Uint8Array(an.fftSize);}catch(e){}
   mr.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data);};
-  mr.onstop=function(){clearInterval(tm);stream.getTracks().forEach(function(t){t.stop();});try{ac&&ac.close();}catch(e){}
+  mr.onstop=function(){clearInterval(tm);micOff();try{ac&&ac.close();}catch(e){}
    if(mrec===st)mrec=null;setMic(null);
    if(st.cancel||!ch.length){if(!st.cancel)live.textContent='';return;}
    var blob=new Blob(ch,{type:mr.mimeType||mt||'audio/webm'});
@@ -2706,8 +2711,8 @@ function listen(side){
    else if(!heard&&now-t0>7000){st.cancel=true;st.stop();live.textContent='';toast(pk2(S.ipNone));}},100);
  }).catch(function(e){if(mrec===st)mrec=null;setMic(null);live.textContent='';micFail(e);});
 }
-document.addEventListener('visibilitychange',function(){if(document.hidden){stopMic();try{window.speechSynthesis.cancel();}catch(e){}}});
-window.addEventListener('pagehide',function(){stopMic();try{window.speechSynthesis.cancel();}catch(e){}});
+document.addEventListener('visibilitychange',function(){if(document.hidden){stopMic();micRelease();try{window.speechSynthesis.cancel();}catch(e){}}});
+window.addEventListener('pagehide',function(){stopMic();micRelease();try{window.speechSynthesis.cancel();}catch(e){}});
 $('#micM').addEventListener('click',function(){listen('M');});
 $('#micO').addEventListener('click',function(){listen('O');});
 ['M','O'].forEach(function(s){$('#itext'+s).addEventListener('submit',function(e){e.preventDefault();var v=$('#iin'+s).value.trim();if(!v)return;$('#iin'+s).value='';addMsg(s,v);});});
@@ -2732,7 +2737,7 @@ $('#ctaInt').addEventListener('click',gotoInterp);
 /* ask for mic permission as soon as the interpreter comes into view (browsers cannot grant it silently), so "tap to speak" works at once */
 var micPrimed=false;
 function micPrime(){if(micPrimed||!canRec()||mrec)return;micPrimed=true;
- var go=function(){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop();});}).catch(function(e){micFail(e);});};
+ var go=function(){getMic().then(function(){micOff();}).catch(function(e){micFail(e);});};
  try{if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'microphone'}).then(function(r){if(r.state==='granted')return;go();}).catch(go);}else go();}catch(e){go();}}
 (function(){var el=$('#sec-interp');if(!el)return;if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)micPrime();});},{threshold:.4}).observe(el);}
  document.addEventListener('click',function(e){if(e.target.closest('#ctaInt,#zint,#menuDd [data-t="sec-interp"],#tabs [data-t="sec-interp"]'))micPrime();});})();
