@@ -508,7 +508,7 @@ html.pg-lock,html.pg-lock body{overflow:hidden}
  .top{padding:7px 0 8px}
 }
 @media (max-width:820px){
- .mapbox{margin:0 22px;height:clamp(640px,94vh,940px)}
+ .mapbox{margin:0 12px;height:clamp(380px,calc(100vh - 200px),640px);height:clamp(380px,calc(100svh - 196px),640px)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -1315,6 +1315,13 @@ function initMap(){
 
 /* items: featured samples first, then the official tourism listings */
 var ITEMS=[],MX=[],MY=[],pIdx={},catCount={},regC={},regV={},loadState='loading';
+function buildDept(){
+ var BR={'롯데백화점':'Lotte Department Store','신세계백화점':'Shinsegae Department Store','현대백화점':'Hyundai Department Store','갤러리아백화점':'Galleria Department Store','AK플라자':'AK Plaza','롯데아울렛':'Lotte Outlets','롯데마트':'Lotte Mart'},G={},re=/(롯데백화점|신세계백화점|현대백화점|갤러리아백화점|AK플라자|롯데아울렛|롯데마트)\s*([가-힣A-Za-z0-9]+점)(?:\s|$)/;
+ for(var i=0;i<ITEMS.length;i++){var it=ITEMS[i];if(it.cat!=='shop'||!it.ko)continue;var m=re.exec(it.ko);if(!m)continue;var k=m[1]+'|'+m[2],g=G[k];if(!g)g=G[k]={b:m[1],br:m[2],la:[],lo:[],r:{},en:'',ad:it.addr||''};g.la.push(it.lat);g.lo.push(it.lon);g.r[it.reg]=(g.r[it.reg]||0)+1;if(!g.en){var me=/^.*(?:Department Store|Outlets?)\s+(.+?)\s+Branch/i.exec(it.en||'');if(me)g.en=me[1];}}
+ Object.keys(G).forEach(function(k){var g=G[k];if(g.la.length<2)return;var med=function(a){a=a.slice().sort(function(x,y){return x-y;});return a[a.length>>1];};var rg='seoul',mx2=0;for(var r in g.r)if(g.r[r]>mx2){mx2=g.r[r];rg=r;}
+  var main=g.br==='본점'&&(g.b==='롯데백화점'||g.b==='신세계백화점'),en=(BR[g.b]||g.b)+' '+(g.en||g.br)+(g.en&&g.en.toLowerCase().indexOf('branch')<0?' Branch':'');
+  addItem({lon:med(g.lo),lat:med(g.la),cat:'shop',ko:g.b+' '+g.br+(main?' (명동)':''),en:en+(main?' (Myeongdong)':''),addr:(g.ad||'')+(main?' 명동 Myeongdong 소공동':''),reg:rg,cid:'d'+k,dept:1});});
+}
 function addItem(it){ITEMS.push(it);MX.push(mx(it.lon));MY.push(my(it.lat));}
 P.forEach(function(p,i){pIdx[p.id]=i;addItem({cat:p.cat,lat:p.lat,lon:p.lon,reg:p.reg,p:p});});
 var CUS=[];try{CUS=JSON.parse(localStorage.getItem('pk-custom')||'[]')||[];}catch(e){CUS=[];}
@@ -1720,7 +1727,7 @@ function selectItem(i,zmin){
  var it=ITEMS[i];if(!it)return;
  if(!active[it.cat]){active[it.cat]=true;renderLegend();}
  sel=i;expanded=false;renderSheet();sheet.scrollTop=0;
- if(map){var z=Math.max(map.getZoom(),zmin||12.5);map.easeTo({center:[it.lon,it.lat],zoom:z,pitch:Math.max(map.getPitch(),48),offset:W>=900?[-140,0]:[0,-H*0.14],duration:reduce?0:700});}
+ if(map){var z=Math.max(map.getZoom(),zmin||12.5);map.easeTo({center:[it.lon,it.lat],zoom:z,pitch:Math.max(map.getPitch(),48),offset:W>=900?[-140,0]:[0,-H*0.2],duration:reduce?0:700});}
  else render();
 }
 function closeSheet(){sel=null;sheet.hidden=true;render();}
@@ -2410,9 +2417,9 @@ function searchRun(){
  {for(var s=0;s<ITEMS.length&&out.length<(sk?8:4);s++){var si=ITEMS[s];if(si.cat!=='school')continue;var sa=((si.ko||'')+' '+(si.en||'')).toLowerCase();if(sa.indexOf(q)>=0||(q.length>=2&&/학교|대학|university|college|campus|school/.test(q)))out.push(s);}}
  var pk=/공원|park|국립|도립|national|provincial|公園|公园/i.test(q);
  if(pk){for(var s2=0;s2<ITEMS.length&&out.length<8;s2++){var pi=ITEMS[s2];if(pi.cat!=='park'||out.indexOf(s2)>=0)continue;var pa=((pi.ko||'')+' '+(pi.en||'')).toLowerCase();if(pa.indexOf(q)>=0||q.length<=3||/^(공원|park|국립공원|도립공원|national park|national|provincial)/.test(q))out.push(s2);}}
- var pre=out.length,CR={sight:0,food:1,park:2,school:2,stay:3};
- for(var i=0;i<ITEMS.length&&out.length<pre+120;i++){if(out.indexOf(i)>=0)continue;var it=ITEMS[i],a=((it.p?pick(it.p.n):'')+' '+(it.ko||'')+' '+(it.en||'')+' '+regName(it.reg)).toLowerCase();if(it.p){a+=' '+it.p.n.join(' ').toLowerCase();}if(a.indexOf(q)>=0)out.push(i);}
- {var head=out.slice(0,pre),rest=out.slice(pre).map(function(v,ix){return [v,ix];}).sort(function(a,b){var ca=CR[ITEMS[a[0]].cat],cb=CR[ITEMS[b[0]].cat];ca=ca===undefined?9:ca;cb=cb===undefined?9:cb;return ca-cb||a[1]-b[1];}).map(function(x){return x[0];});out=head.concat(rest).slice(0,8);}
+ var pre=out.length,CR={sight:0,food:1,park:2,school:2,stay:3},toks=q.split(/\s+/).filter(Boolean),RK={};REG.forEach(function(r,ix){RK[r.k]=ix;});
+ for(var i=0;i<ITEMS.length&&out.length<pre+8000;i++){if(out.indexOf(i)>=0)continue;var it=ITEMS[i],a=((it.p?pick(it.p.n):'')+' '+(it.ko||'')+' '+(it.en||'')+' '+(it.addr||'')+' '+regName(it.reg)).toLowerCase();if(it.p){a+=' '+it.p.n.join(' ').toLowerCase();}var ok=true;for(var ti=0;ti<toks.length;ti++){if(a.indexOf(toks[ti])<0){ok=false;break;}}if(ok)out.push(i);}
+ {var head=out.slice(0,pre),rest=out.slice(pre).map(function(v,ix){return [v,ix];}).sort(function(a,b){var A=ITEMS[a[0]],B=ITEMS[b[0]],ca=A.dept?-1:CR[A.cat],cb=B.dept?-1:CR[B.cat];ca=ca===undefined?9:ca;cb=cb===undefined?9:cb;if(ca!==cb)return ca-cb;var ra=RK[A.reg],rb=RK[B.reg];ra=ra===undefined?99:ra;rb=rb===undefined?99:rb;return ra-rb||a[1]-b[1];}).map(function(x){return x[0];});out=head.concat(rest).slice(0,8);}
  var h='';out.forEach(function(i){var it=ITEMS[i];var im=itImg(it);h+='<button type="button" data-i="'+i+'"><i class="sp" style="--c:var(--c-'+it.cat+')'+(im?';--im:url(&quot;'+esc(im)+'&quot;)':'')+'"></i><span>'+esc(itName(it))+'</span><em>'+esc(regName(it.reg))+'</em></button>';});
  if(q.length>=2){var qn=q.replace(/\s/g,''),evn=0;try{nowAll().forEach(function(e){if(evn>=5)return;var hay=((e.t||'')+' '+(e.te||'')+' '+(evT(e)||'')+' '+((e.tags||[]).join(' '))+' '+(e.who||'')).toLowerCase().replace(/\s/g,'');if(hay.indexOf(qn)<0)return;evn++;var key=String(e.id||e.t);NOWEV[key]=e;var gl=KG[e.k]||'';h+='<button type="button" data-ev="'+esc(key)+'" class="evr k-'+esc(e.k)+'"><i class="ev"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(gl||'<circle cx="12" cy="12" r="6"/>')+'</svg></i><span>'+esc(evT(e))+'</span><em>'+esc(rangeD(e))+'</em></button>';});}catch(err){}}
  if(q.length>=2)h+='<button type="button" data-geo="1" class="geo"><i class="ev" style="background:#FCE3DD">📍</i><span>'+esc(GEOL())+' “'+esc($('#q').value.trim())+'”</span></button>';
@@ -2699,7 +2706,7 @@ layout();
 initMap();
 startWatch();
 fetch('tour.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
- var R=j.regs,C=j.cats;j.d.forEach(function(r){addItem({lon:r[0],lat:r[1],cat:C[r[2]],ko:r[3],en:r[4],addr:r[5],reg:R[r[6]],cid:r[7],img:r[8]});});
+ var R=j.regs,C=j.cats;j.d.forEach(function(r){addItem({lon:r[0],lat:r[1],cat:C[r[2]],ko:r[3],en:r[4],addr:r[5],reg:R[r[6]],cid:r[7],img:r[8]});});buildDept();
  var F=j.feat||{};Object.keys(F).forEach(function(id){if(pIdx[id]!==undefined)ITEMS[pIdx[id]].p.img=F[id];});renderSections();loadNow();
  fetch('details.json').then(function(r){return r.ok?r.json():null;}).then(function(d){DET=d;if(sel!==null)renderSheet(true);}).catch(function(){});
  loadState='ok';computeCache();renderChip();renderLegend();updateRegLabels();render();
