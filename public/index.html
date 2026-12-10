@@ -580,6 +580,7 @@ button.hka{background:none;font-family:inherit;cursor:pointer}.hksoc{display:fle
 .pz{flex:0 0 76%;max-width:300px;aspect-ratio:4/5;scroll-snap-align:start;border-radius:22px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:14px;background-size:cover;background-position:center;background-color:#333;background-image:linear-gradient(150deg,var(--g1),var(--g2))}
 @media(min-width:720px){.pz{flex-basis:260px}}
 .pz.k-kpop{--g1:#FF4F9A;--g2:#7A3CFF}.pz.k-award{--g1:#6C4BFF;--g2:#1FA2FF}.pz.k-fest{--g1:#1FBF8F;--g2:#0E6E8C}.pz.k-fanmeet{--g1:#FF7A8A;--g2:#FFB86B}.pz.k-popup{--g1:#FF9F1C;--g2:#FF4E50}.pz.k-film{--g1:#1B2A4A;--g2:#B3243B}.pz.k-beauty{--g1:#38C976;--g2:#B5E655;color:#0F2B1A}
+.nwg.sm .pz{flex:0 0 150px;max-width:150px;padding:9px;border-radius:16px}.nwg.sm .pzb h3{font-size:15px;-webkit-line-clamp:3}.nwg.sm .pzb p{font-size:10.5px}.nwg.sm .pzd{font-size:10.5px;padding:3px 7px}.nwg.sm .pzk{font-size:10px;padding:2px 7px}.nwg.sm .pzsrc,.nwg.sm .pztk{display:none}.nwg.sm .nwgo{font-size:12px;min-height:30px;padding:5px 10px}.nwg.sm .mpb{transform:scale(.8);transform-origin:left center}
 .pz.k-beauty .pzb p,.pz.k-beauty .pzsrc{color:#0F2B1A}
 .pz::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 85% 0%,rgba(255,255,255,.28),transparent 60%);pointer-events:none}
 .pzs{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -1950,7 +1951,8 @@ function ymd(d){return d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate());}
 function ymdD(s){return new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));}
 function fmtD(s){try{return ymdD(s).toLocaleDateString(lang==='tw'?'zh-TW':lang==='zh'?'zh-CN':lang,{month:'short',day:'numeric'});}catch(e){return s;}}
 function rangeD(e){return e.s===e.e?fmtD(e.s):fmtD(e.s)+' – '+fmtD(e.e);}
-function nowAll(){var cs={},nm=function(t){return String(t||'').toLowerCase().replace(/[^0-9a-z\uac00-\ud7a3]/g,'');},cn=NOW.cul.map(function(c){return nm(c.t);});NOW.cul.forEach(function(c){if(c.k==='beauty')cs[c.s]=1;});return NOW.cul.concat(NOW.kto.filter(function(x){if(x.k==='beauty'&&cs[x.s])return false;if(x.st==='KOPIS'){var k=nm(x.t);if(k.length>=3&&cn.some(function(c){return c.length>=3&&(c.indexOf(k)>=0||k.indexOf(c)>=0);}))return false;}return true;}));}
+var FEAT=[{id:'ft-seoul-lantern-2026',k:'fest',t:'서울빛초롱축제',te:'Seoul Lantern Festival',s:'20261211',e:'20270131',r:'seoul',la:37.5693,lo:126.9779,v:'청계광장~삼일교 · 18:00~23:00 · 무료',ve:'Cheonggye Plaza to Samil Bridge · 18:00-23:00 · Free',src:'https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=1095732',st:'한국관광공사'}];
+function nowAll(){var cs={},nm=function(t){return String(t||'').toLowerCase().replace(/[^0-9a-z\uac00-\ud7a3]/g,'');},cn=NOW.cul.map(function(c){return nm(c.t);});NOW.cul.forEach(function(c){if(c.k==='beauty')cs[c.s]=1;});var fe=FEAT.filter(function(f){return !NOW.kto.concat(NOW.cul).some(function(x){return /빛초롱|lantern festival/i.test(String(x.t)+' '+String(x.te||''));});});return fe.concat(NOW.cul).concat(NOW.kto.filter(function(x){if(x.k==='beauty'&&cs[x.s])return false;if(x.st==='KOPIS'){var k=nm(x.t);if(k.length>=3&&cn.some(function(c){return c.length>=3&&(c.indexOf(k)>=0||k.indexOf(c)>=0);}))return false;}return true;}));}
 function hasKo(x){return /[가-힣]/.test(x||'');}
 function ue(t){return String(t==null?'':t).replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#0?39;/g,"'");}
 function evT(e){return ue(evT0(e));}
@@ -2035,9 +2037,6 @@ function nowFilterList(){
 }
 function nowHTML(){
  var today=ymd(new Date()),h='<h2 class="h2">'+esc(pk2s(P.nT))+'</h2><p class="lead">'+esc(pk2s(P.nL))+'</p><p class="updb"><i></i>'+esc(updLabel(NOW.upd))+' <span>\u00b7 '+esc(pk2s(P.nite))+'</span></p>';
- var rc=NOW.cul.filter(function(e){var d=(ymdD(today)-ymdD(e.e))/864e5;return d>0&&d<=21;});
- rc.sort(function(a,b){return nowRk(a)-nowRk(b);});
- if(rc.length){h+='<h3 class="nwh">'+esc(pk2s(P.rcT))+'</h3><div class="nwg">';rc.forEach(function(e){h+=nowCard(e,true);});h+='</div><p class="nwnote">'+esc(pk2s(P.rcN))+'</p>';}
  h+='<div class="nwf" id="nwCat">';['all','kpop','fanmeet','award','film','popup','beauty','fest'].forEach(function(c){h+='<button type="button" data-c="'+c+'" aria-pressed="'+(NOW.cat===c)+'">'+esc(pk2s(P[c]))+'</button>';});h+='</div>';
  var L0=nowAll().filter(function(e){return e.e>=today&&(NOW.cat==='all'||e.k===NOW.cat);}),ms={};L0.forEach(function(e){var m=e.s<today?today.slice(0,6):e.s.slice(0,6);ms[m]=1;});
  var mk=Object.keys(ms).sort();if(NOW.mon&&!ms[NOW.mon])NOW.mon=null;
@@ -2045,12 +2044,16 @@ function nowHTML(){
  h+='<label class="nwreg"><select id="nwReg"><option value="all">'+esc(pk2s(P.rAll))+'</option>';REG.forEach(function(r){h+='<option value="'+r.k+'"'+(NOW.reg===r.k?' selected':'')+'>'+esc(regName(r.k))+'</option>';});h+='</select></label>';
  var L=nowFilterList();if(NOW.mon)L=L.filter(function(e){return (e.s<today?today.slice(0,6):e.s.slice(0,6))===NOW.mon;});
  L.sort(function(a,b){return nowRk(a)-nowRk(b);});
- h+='<div class="nwg">'+(L.length?L.slice(0,40).map(function(e){return nowCard(e,false);}).join(''):'<p class="nwp">'+esc(pk2s(NOW.cat==='popup'||NOW.cat==='film'?P.popL:P.none))+'</p>')+'</div>'+((NOW.cat==='popup'||NOW.cat==='film')?'<div class="nwlk">'+(NOW.cat==='popup'?'<a href="https://popga.co.kr" target="_blank" rel="noopener">POPGA \u2192</a><a href="https://www.seongsudonggorilla.com" target="_blank" rel="noopener">\uc131\uc218\ub3d9\uace0\ub9b4\ub77c \u2192</a>':'<a href="https://www.cgv.co.kr" target="_blank" rel="noopener">CGV \u2192</a><a href="https://www.megabox.co.kr" target="_blank" rel="noopener">MEGABOX \u2192</a>')+'</div>':'')+'<p class="nwnote">'+esc(pk2s(P.warn))+' </p>'+(NOW.kto.some(function(x){return x.st==='KOPIS';})?'<p class="nwnote">\ucd9c\ucc98: (\uc7ac)\uc608\uc220\uacbd\uc601\uc9c0\uc6d0\uc13c\ud130 \uacf5\uc5f0\uc608\uc220\ud1b5\ud569\uc804\uc0b0\ub9dd(www.kopis.or.kr)</p>':'');
+ var gridH;
+ if(L.length&&NOW.cat==='all'){var LF=L.filter(function(e){return e.k==='fest';}),LO=L.filter(function(e){return e.k!=='fest';});
+  gridH=(LF.length?'<div class="nwg" data-sp="0.028">'+LF.slice(0,30).map(function(e){return nowCard(e,false);}).join('')+'</div>':'')+(LO.length?'<div class="nwg sm" data-sp="0.05" data-iv="2700">'+LO.slice(0,50).map(function(e){return nowCard(e,false);}).join('')+'</div>':'');}
+ else gridH='<div class="nwg">'+(L.length?L.slice(0,40).map(function(e){return nowCard(e,false);}).join(''):'<p class="nwp">'+esc(pk2s(NOW.cat==='popup'||NOW.cat==='film'?P.popL:P.none))+'</p>')+'</div>';
+ h+=gridH+((NOW.cat==='popup'||NOW.cat==='film')?'<div class="nwlk">'+(NOW.cat==='popup'?'<a href="https://popga.co.kr" target="_blank" rel="noopener">POPGA \u2192</a><a href="https://www.seongsudonggorilla.com" target="_blank" rel="noopener">\uc131\uc218\ub3d9\uace0\ub9b4\ub77c \u2192</a>':'<a href="https://www.cgv.co.kr" target="_blank" rel="noopener">CGV \u2192</a><a href="https://www.megabox.co.kr" target="_blank" rel="noopener">MEGABOX \u2192</a>')+'</div>':'')+'<p class="nwnote">'+esc(pk2s(P.warn))+' </p>'+(NOW.kto.some(function(x){return x.st==='KOPIS';})?'<p class="nwnote">\ucd9c\ucc98: (\uc7ac)\uc608\uc220\uacbd\uc601\uc9c0\uc6d0\uc13c\ud130 \uacf5\uc5f0\uc608\uc220\ud1b5\ud569\uc804\uc0b0\ub9dd(www.kopis.or.kr)</p>':'');
  h+='<div class="nwcols"><div id="wxBox">'+wxHTML()+'</div><button type="button" class="gvcard" id="guideBtn"><span class="gvc-i">'+ico('plane',34)+'</span><b>'+esc(pk2s(GL[0]))+'</b><span>'+esc(pk2s(GL[1]))+'</span><em>'+esc(pk2s(GL[2]))+' \u2192</em></button></div>';
  return h;
 }
 /* random order: a new shuffle on every page load, stable while filtering */
-var NOWRK={};function nowRk(e){var k=e.id||e.t;return NOWRK[k]!==undefined?NOWRK[k]:(NOWRK[k]=Math.random());}
+var NOWRK={};function nowRk(e){var k=e.id||e.t;if(/^ft-/.test(String(k))||/빛초롱|seoul lantern festival/i.test(String(e.t)))return -1;return NOWRK[k]!==undefined?NOWRK[k]:(NOWRK[k]=Math.random());}
 /* auto-slide right to left, loop; pauses on hover/focus/touch; off for reduced-motion */
 var NOWTOUCH=0;['pointerdown','touchstart','wheel','keydown'].forEach(function(t){document.addEventListener(t,function(){NOWTOUCH=Date.now();},{passive:true,capture:true});});
 var COARSE=window.matchMedia&&matchMedia('(hover:none)').matches;
@@ -2064,7 +2067,7 @@ if(COARSE){var NF=0,NLAST=0;
    var r=g.getBoundingClientRect();if(r.bottom<0||r.top>(window.innerHeight||800))continue;
    if(!g.getAttribute('data-cl')){g.setAttribute('data-cl','1');g.style.scrollSnapType='none';g.style.scrollBehavior='auto';var n0=g.children.length;g._w=g.scrollWidth;Array.prototype.slice.call(g.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');g.appendChild(k);});g._half=g.children[n0].offsetLeft-g.children[0].offsetLeft;g.scrollLeft=Math.floor(Math.random()*g._w*0.6);}
    g._p=(g._p===undefined||Math.abs(g._p-g.scrollLeft)>3)?g.scrollLeft:g._p;
-   g._p+=0.028*dt;if(g._p>=g._half)g._p-=g._half;
+   g._p+=(+g.getAttribute('data-sp')||0.028)*dt;if(g._p>=g._half)g._p-=g._half;
    g.scrollLeft=g._p;
   }}
  requestAnimationFrame(nowDrift);}
@@ -2075,11 +2078,11 @@ setInterval(function(){
   if(g.scrollWidth<=g.clientWidth+8||g.matches(':hover')||g.contains(document.activeElement))continue;
   var r=g.getBoundingClientRect();if(r.bottom<0||r.top>(window.innerHeight||800))continue;
   var c=g.children[0];if(!c||!c.offsetWidth)continue;
-  var step=c.offsetWidth+12;
+  var iv=+g.getAttribute('data-iv')||4200;if(Date.now()-(g._t||0)<iv-200)continue;g._t=Date.now();var step=c.offsetWidth+12;
   if(g.scrollLeft+g.clientWidth>=g.scrollWidth-6)g.scrollTo({left:0,behavior:'smooth'});
   else g.scrollBy({left:step,behavior:'smooth'});
  }
-},4200);
+},1300);
 function renderNow(){var el=$('#sec-now');if(!el)return;el.innerHTML=nowHTML();applyTr2();applyTr();}
 function nowFly(la,lo,ev){goSec('sec-map');setTimeout(function(){try{if(NOW.mk)NOW.mk.remove();var d=document.createElement('div');if(ev){d.className='nwpin';var ven=(lang==='ko'?(ev.v||ev.a):(ev.ve||ev.v||ev.a))||regName(ev.r);d.innerHTML='<div class="nwb"><b>'+esc(evT(ev))+'</b><span>'+esc(rangeD(ev))+'</span><span>'+esc(ven)+'</span><button type="button" class="mpb mpbw" data-mpe="'+esc(String(ev.id||ev.t))+'" aria-pressed="'+!!pev[String(ev.id||ev.t)]+'" aria-label="My Pin">📌 My Pin</button></div><i></i>';}else d.className='nwmk';NOW.mk=new maplibregl.Marker({element:d,anchor:ev?'bottom':'center'}).setLngLat([lo,la]).addTo(map);map.flyTo({center:[lo,la],zoom:14.5,pitch:PITCH0,duration:reduce?0:1600});}catch(e){}},reduce?0:380);}
 document.addEventListener('click',function(e){
@@ -2096,7 +2099,7 @@ NOW.wx.date=defWx();
 function loadRank(){fetch('/api/rank').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch('/rank.json').then(function(r){return r.json();});}).then(function(j){if(j&&j.top){RK.top=j.top;RK.from=j.from;RK.to=j.to;RK.ok=true;var el=document.getElementById('sec-ctry');if(el)el.innerHTML=ctryHTML();}}).catch(function(){});}
 function loadNow(){loadRank();
 function evDays(x){var a=String(x.s||''),b=String(x.e||'');if(a.length<8||b.length<8)return 0;return (Date.UTC(+b.slice(0,4),+b.slice(4,6)-1,+b.slice(6,8))-Date.UTC(+a.slice(0,4),+a.slice(4,6)-1,+a.slice(6,8)))/864e5;}
-function evShort(x){return evDays(x)<=30;}
+function evShort(x){var d=evDays(x);return d<=30||((x.k||'fest')==='fest'&&d<=70);}
  fetch('/culture.json').then(function(r){return r.json();}).then(function(j){NOW.cul=(j.ev||[]).filter(evShort);if(j.upd&&String(j.upd)>String(NOW.upd||''))NOW.upd=j.upd;renderNow();}).catch(function(){});
  fetch('/api/events').then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return fetch('/events.json').then(function(r){return r.json();});}).then(function(j){if(j.upd&&String(j.upd)>String(NOW.upd||''))NOW.upd=j.upd;NOW.kto=(j.ev||[]).filter(evShort).map(function(x){x.k=x.k||'fest';x.v=x.v||x.a;x.src=x.src||'https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_6.jsp?cid='+x.id;x.st=x.st||'VisitKorea';return x;});renderNow();}).catch(function(){});
 }

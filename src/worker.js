@@ -697,7 +697,7 @@ export default {
         const k = await rk.json().catch(() => null);
         if (k && k.ev) base = { upd: String(k.upd) > String(base.upd || '') ? k.upd : base.upd, ev: (base.ev || []).concat(k.ev) };
       }
-      base = { upd: base.upd, ev: (base.ev || []).filter((x) => !EV_HIDE.some((h) => String(x.src || '').includes(h)) && evDays(x) <= 30) };
+      base = { upd: base.upd, ev: (base.ev || []).filter((x) => !EV_HIDE.some((h) => String(x.src || '').includes(h)) && (evDays(x) <= 30 || ((x.k || 'fest') === 'fest' && evDays(x) <= 70))) };
       return new Response(JSON.stringify(base), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     }
     if (url.pathname === '/api/events-refresh' && req.method === 'POST' && env.REFRESH_TOKEN && req.headers.get('x-token') === env.REFRESH_TOKEN) {
