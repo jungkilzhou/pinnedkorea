@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-09T23:11:10+09:00",
+ "upd": "2026-12-11T23:00:00+09:00",
  "ev": [
   {
    "id": "c2",
@@ -1534,6 +1534,40 @@
    "st": "경향신문 스포츠",
    "te": "Freya Skye first Korea concert, Stars Align Tour",
    "ve": "Myeonghwa Live Hall · 7 PM"
+  },
+  {
+   "id": "c82",
+   "k": "popup",
+   "t": "화이트 보물트리 전시 (성수)",
+   "s": "20261121",
+   "e": "20270124",
+   "r": "seoul",
+   "v": "T 팩토리 성수 마당 · 성수동",
+   "tags": [
+    "성수팝업",
+    "보물트리"
+   ],
+   "te": "White Treasure Tree Exhibition (Seongsu)",
+   "ve": "T Factory Seongsu courtyard, Seongsu-dong",
+   "src": "https://letter.wepick.kr/post/26916",
+   "st": "위픽 뉴스레터"
+  },
+  {
+   "id": "c83",
+   "k": "popup",
+   "t": "슬라라 팝업 : 슬라임 붕어빵 포차 (성수)",
+   "s": "20261120",
+   "e": "20261231",
+   "r": "seoul",
+   "v": "연무장길 27 · 성수동",
+   "tags": [
+    "성수팝업",
+    "슬라라"
+   ],
+   "te": "Slara Pop-up: Slime Bungeoppang Pocha (Seongsu)",
+   "ve": "27 Yeonmujang-gil, Seongsu-dong",
+   "src": "https://letter.wepick.kr/post/26916",
+   "st": "위픽 뉴스레터"
   }
  ]
 }
