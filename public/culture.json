@@ -1,1573 +1,1590 @@
 {
- "upd": "2026-12-11T23:00:00+09:00",
- "ev": [
-  {
-   "id": "c2",
-   "k": "kpop",
-   "t": "원더라이벳 2026",
-   "s": "20261120",
-   "e": "20261122",
-   "r": "gyeonggi",
-   "la": 37.6689,
-   "lo": 126.7459,
-   "v": "킨텍스 2관",
-   "tags": [
-    "WONDERLIVET",
-    "원더라이벳"
-   ],
-   "who": "J-POP & music festival",
-   "src": "https://sports.khan.co.kr/en/article/202608252147007",
-   "st": "Kyunghyang",
-   "te": "WONDERLIVET 2026",
-   "ve": "KINTEX Exhibition Hall 2"
-  },
-  {
-   "id": "c3",
-   "k": "kpop",
-   "t": "엔믹스 월드투어 파이널",
-   "s": "20261127",
-   "e": "20261129",
-   "r": "incheon",
-   "la": 37.4426,
-   "lo": 126.4533,
-   "v": "인스파이어 아레나",
-   "tags": [
-    "NMIXX",
-    "엔믹스콘서트"
-   ],
-   "who": "NMIXX",
-   "src": "https://kpopofficial.com/schedule/south-korea/",
-   "st": "kpopofficial.com",
-   "te": "NMIXX 1st World Tour Finale",
-   "ve": "Inspire Arena, Incheon"
-  },
-  {
-   "id": "c4",
-   "k": "kpop",
-   "t": "데이식스 스페셜 콘서트 The Present",
-   "s": "20261218",
-   "e": "20261220",
-   "r": "seoul",
-   "la": 37.5189,
-   "lo": 127.1269,
-   "v": "KSPO 돔 · 올림픽공원",
-   "tags": [
-    "DAY6",
-    "데이식스콘서트"
-   ],
-   "who": "DAY6",
-   "src": "https://sports.khan.co.kr/en/article/202611120000007",
-   "st": "Kyunghyang",
-   "te": "DAY6 Special Concert 'The Present'",
-   "ve": "KSPO DOME, Olympic Park",
-   "i": "https://images.khan.co.kr/article/2026/11/11/news-p.v1.20261111.4b668c0de7994e9ebe4b5233304a7f2c_P1.jpg"
-  },
-  {
-   "id": "c5",
-   "k": "award",
-   "t": "2026 SBS 가요대전 (30주년)",
-   "s": "20261224",
-   "e": "20261225",
-   "r": "gyeonggi",
-   "la": 37.6689,
-   "lo": 126.7459,
-   "v": "킨텍스 일산",
-   "tags": [
-    "SBS가요대전",
-    "가요대전"
-   ],
-   "who": "Year-end music festival",
-   "src": "https://ent.sbs.co.kr/news/article.do?article_id=E10010322730",
-   "st": "SBS 공식",
-   "te": "2026 SBS Gayo Daejeon (30th)",
-   "ve": "KINTEX, Ilsan"
-  },
-  {
-   "id": "c6",
-   "k": "kpop",
-   "t": "에이티즈 월드투어 ZERO TO ALL",
-   "s": "20270122",
-   "e": "20270124",
-   "r": "incheon",
-   "la": 37.4426,
-   "lo": 126.4533,
-   "v": "네이버 아레나 인스파이어",
-   "tags": [
-    "ATEEZ",
-    "에이티즈콘서트"
-   ],
-   "who": "ATEEZ",
-   "src": "https://kpopofficial.com/schedule/south-korea/",
-   "st": "kpopofficial.com",
-   "te": "ATEEZ World Tour 'ZERO TO ALL'",
-   "ve": "NAVER ARENA at INSPIRE"
-  },
-  {
-   "id": "c7",
-   "k": "fanmeet",
-   "t": "송강 팬미팅 PLAY, SONG KANG in SEOUL",
-   "s": "20261205",
-   "e": "20261205",
-   "r": "seoul",
-   "la": 37.5116,
-   "lo": 127.059,
-   "v": "코엑스 아티움 우리은행홀 · 오후 6시",
-   "tags": [
-    "송강팬미팅",
-    "송강"
-   ],
-   "src": "https://www.topstarnews.net/news/articleView.html?idxno=16246333",
-   "st": "TopStarNews",
-   "te": "Song Kang Fan Meeting 'PLAY, SONG KANG in SEOUL'",
-   "ve": "COEX Artium, Woori Bank Hall · 6 PM",
-   "i": "https://cdn.topstarnews.net/news/photo/202610/16246333_2054398_1715_crop.jpg"
-  },
-  {
-   "id": "c8",
-   "k": "fanmeet",
-   "t": "신혜선 팬미팅 [써니 인사이드]",
-   "s": "20261212",
-   "e": "20261212",
-   "r": "seoul",
-   "la": 37.6068,
-   "lo": 127.0417,
-   "v": "동덕여대 백주년기념관 · 오후 2시·6시",
-   "tags": [
-    "신혜선팬미팅",
-    "신혜선"
-   ],
-   "src": "https://isplus.com/article/view/isp202611090197",
-   "st": "일간스포츠",
-   "te": "Shin Hye-sun Fan Meeting [SUNNY INSIDE]",
-   "ve": "Dongduk Women's Univ. Centennial Hall · 2 PM & 6 PM",
-   "i": "https://isplus.com/data/isp/image/2026/11/09/isp20261109000200.800x.0.jpg"
-  },
-  {
-   "id": "c9",
-   "k": "beauty",
-   "t": "올영데이",
-   "s": "20261125",
-   "e": "20261127",
-   "r": "seoul",
-   "la": 37.5636,
-   "lo": 126.9853,
-   "v": "전국 올리브영 · 명동 매장 추천",
-   "tags": [
-    "올영데이",
-    "올리브영"
-   ],
-   "src": "https://benefitshub.co.kr/oliveyoung-sale/",
-   "st": "혜택창고 (매월 25~27일 기준)",
-   "te": "Olive Young Day",
-   "ve": "Olive Young stores nationwide · try Myeongdong"
-  },
-  {
-   "id": "c10",
-   "k": "beauty",
-   "t": "연말 올영세일",
-   "s": "20261130",
-   "e": "20261206",
-   "r": "seoul",
-   "la": 37.5636,
-   "lo": 126.9853,
-   "v": "전국 올리브영 · 공식 일정 미발표(추정)",
-   "tags": [
-    "올영세일",
-    "올리브영"
-   ],
-   "src": "https://benefitshub.co.kr/oliveyoung-sale/",
-   "st": "혜택창고 (예정)",
-   "te": "Olive Young Year-End Sale",
-   "ve": "Olive Young stores · official dates not announced (estimate)"
-  },
-  {
-   "id": "c11",
-   "k": "beauty",
-   "t": "올영데이 (12월)",
-   "s": "20261225",
-   "e": "20261227",
-   "r": "seoul",
-   "la": 37.5636,
-   "lo": 126.9853,
-   "v": "전국 올리브영 · 매월 25~27일 기준",
-   "tags": [
-    "올영데이",
-    "올리브영"
-   ],
-   "src": "https://benefitshub.co.kr/oliveyoung-sale/",
-   "st": "혜택창고 (추정)",
-   "te": "Olive Young Day (Dec)",
-   "ve": "Olive Young stores · usually 25th–27th"
-  },
-  {
-   "id": "c12",
-   "k": "kpop",
-   "t": "지드래곤 앵콜 콘서트",
-   "te": "G-DRAGON Encore Concert",
-   "s": "20261212",
-   "e": "20261214",
-   "r": "seoul",
-   "la": 37.4982,
-   "lo": 126.8671,
-   "v": "고척스카이돔",
-   "ve": "Gocheok Sky Dome",
-   "tags": [
-    "GDRAGON",
-    "지드래곤콘서트"
-   ],
-   "src": "https://www.koreaherald.com/article/10611650",
-   "st": "Korea Herald"
-  },
-  {
-   "id": "c13",
-   "k": "film",
-   "t": "제47회 청룡영화상",
-   "s": "20261125",
-   "e": "20261125",
-   "r": "seoul",
-   "la": 37.5283,
-   "lo": 126.916,
-   "v": "KBS홀(여의도)",
-   "tags": [
-    "청룡영화상",
-    "BlueDragonAwards"
-   ],
-   "src": "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
-   "st": "Soompi",
-   "te": "47th Blue Dragon Film Awards",
-   "ve": "KBS Hall, Yeouido",
-   "i": "https://0.soompi.io/wp-content/uploads/2026/10/29164609/awards-.jpg"
-  },
-  {
-   "id": "c14",
-   "k": "award",
-   "t": "2026 KBS 가요대축제",
-   "s": "20261218",
-   "e": "20261218",
-   "r": "seoul",
-   "la": 37.5638,
-   "lo": 126.833,
-   "v": "KBS 아레나 · 오후 7시",
-   "tags": [
-    "KBS가요대축제",
-    "KBSSongFestival"
-   ],
-   "src": "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
-   "st": "Soompi",
-   "te": "2026 KBS Song Festival",
-   "ve": "KBS Arena · 7 PM",
-   "i": "https://0.soompi.io/wp-content/uploads/2026/10/29164609/awards-.jpg"
-  },
-  {
-   "id": "c15",
-   "k": "award",
-   "t": "2026 APAN 스타 어워즈",
-   "s": "20261223",
-   "e": "20261223",
-   "r": "seoul",
-   "v": "상명아트센터 계당홀",
-   "tags": [
-    "APAN스타어워즈",
-    "APANStarAwards"
-   ],
-   "src": "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
-   "st": "Soompi",
-   "te": "2026 APAN Star Awards",
-   "ve": "Sangmyung Art Center Gyedang Hall",
-   "i": "https://0.soompi.io/wp-content/uploads/2026/10/29164609/awards-.jpg"
-  },
-  {
-   "id": "c16",
-   "k": "kpop",
-   "t": "규현 콘서트 CONTINUE",
-   "s": "20261218",
-   "e": "20261220",
-   "r": "seoul",
-   "la": 37.5577,
-   "lo": 127.0069,
-   "v": "장충체육관",
-   "tags": [
-    "규현",
-    "KYUHYUN"
-   ],
-   "who": "Kyuhyun",
-   "src": "https://www.soompi.com/article/1797016wpp",
-   "st": "Soompi",
-   "te": "Kyuhyun CONTINUE Concert",
-   "ve": "Jangchung Arena, Seoul"
-  },
-  {
-   "id": "c17",
-   "k": "kpop",
-   "t": "FLARE U 콘서트 Where U'RE",
-   "s": "20261226",
-   "e": "20261227",
-   "r": "seoul",
-   "la": 37.5577,
-   "lo": 127.0069,
-   "v": "장충체육관",
-   "tags": [
-    "FLAREU"
-   ],
-   "who": "FLARE U",
-   "src": "https://www.soompi.com/article/1797016wpp",
-   "st": "Soompi",
-   "te": "FLARE U Where U'RE",
-   "ve": "Jangchung Arena, Seoul"
-  },
-  {
-   "id": "c18",
-   "k": "fanmeet",
-   "t": "티파니 영 Edge of Calm",
-   "s": "20261227",
-   "e": "20261227",
-   "r": "seoul",
-   "la": 37.5617,
-   "lo": 126.9467,
-   "v": "이화여대 대강당",
-   "tags": [
-    "TiffanyYoung",
-    "티파니영"
-   ],
-   "who": "Tiffany Young",
-   "src": "https://www.soompi.com/article/1797016wpp",
-   "st": "Soompi",
-   "te": "Tiffany Young Edge of Calm",
-   "ve": "Ewha Womans University Auditorium, Seoul"
-  },
-  {
-   "id": "c19",
-   "k": "kpop",
-   "t": "펜타곤 101010",
-   "s": "20261231",
-   "e": "20261231",
-   "r": "seoul",
-   "la": 37.5392,
-   "lo": 127.0017,
-   "v": "블루스퀘어 우리WON뱅킹홀",
-   "tags": [
-    "PENTAGON",
-    "펜타곤"
-   ],
-   "who": "PENTAGON",
-   "src": "https://www.soompi.com/article/1797016wpp",
-   "st": "Soompi",
-   "te": "PENTAGON 101010",
-   "ve": "BLUESQUARE Woori WON Banking Hall, Seoul"
-  },
-  {
-   "id": "c20",
-   "k": "fanmeet",
-   "t": "NEXZ 2ND FAN MEETING <MERRY MERRY NEX2Y!>",
-   "te": "NEXZ 2nd Fan Meeting <MERRY MERRY NEX2Y!>",
-   "s": "20261219",
-   "e": "20261220",
-   "r": "gyeonggi",
-   "la": 37.6689,
-   "lo": 126.7459,
-   "v": "킨텍스 제2전시장 8B홀 (일산)",
-   "ve": "KINTEX Exhibition Center 2, Hall 8B (Ilsan)",
-   "tags": [
-    "NEXZ",
-    "MERRYMERRYNEX2Y"
-   ],
-   "i": "https://images.khan.co.kr/article/2026/11/12/news-p.v1.20261112.9457a7ee23224bd4a7df8defd37f1b7e_P1.jpg",
-   "src": "https://sports.khan.co.kr/en/article/202611121619007",
-   "st": "Sports Kyunghyang"
-  },
-  {
-   "id": "c21",
-   "k": "fanmeet",
-   "t": "육성재 팬미팅 Five to Seven",
-   "te": "Yook Sung-jae Fan Meeting <Five to Seven>",
-   "s": "20261211",
-   "e": "20261212",
-   "r": "seoul",
-   "la": 37.5626,
-   "lo": 126.9468,
-   "v": "이화여대 대강당 (12/11 19시, 12/12 18시)",
-   "ve": "Ewha Womans Univ. Grand Auditorium (Dec 11 7pm, Dec 12 6pm)",
-   "tags": [
-    "육성재",
-    "FiveToSeven"
-   ],
-   "i": "https://images.khan.co.kr/article/2026/11/04/news-p.v1.20261104.e4dfcc08502a49a5bec9f8ec7adc4e3f_P1.png",
-   "src": "https://sports.khan.co.kr/en/article/202611041614007",
-   "st": "Sports Kyunghyang"
-  },
-  {
-   "id": "c22",
-   "k": "kpop",
-   "t": "2026 패닉 콘서트 PANIC IS COMING, AGAIN",
-   "te": "2026 Panic Concert <PANIC IS COMING, AGAIN>",
-   "s": "20261204",
-   "e": "20261206",
-   "r": "seoul",
-   "la": 37.5963,
-   "lo": 127.0518,
-   "v": "경희대 평화의전당 (금 19:30, 토 17시, 일 16시)",
-   "ve": "Kyung Hee Univ. Peace Hall (Fri 7:30pm, Sat 5pm, Sun 4pm)",
-   "tags": [
-    "패닉콘서트",
-    "PANIC"
-   ],
-   "i": "https://images.khan.co.kr/article/2026/10/12/news-p.v1.20261012.87d5fa8e0373407c839fb66b5007eedb_P1.png",
-   "src": "https://sports.khan.co.kr/en/article/202610121346007",
-   "st": "Sports Kyunghyang"
-  },
-  {
-   "id": "c23",
-   "k": "kpop",
-   "t": "자우림 MIDNIGHT EXPRESS 2026-2027 (서울)",
-   "te": "Jaurim MIDNIGHT EXPRESS 2026-2027 (Seoul)",
-   "s": "20261218",
-   "e": "20261220",
-   "r": "seoul",
-   "la": 37.5206,
-   "lo": 127.1216,
-   "v": "올림픽공원 올림픽홀",
-   "ve": "Olympic Hall, Olympic Park",
-   "tags": [
-    "자우림",
-    "MIDNIGHTEXPRESS"
-   ],
-   "who": "Jaurim",
-   "i": "https://images.khan.co.kr/article/2026/10/24/news-p.v1.20261024.cb82e481e87d4b62bb94d7e109e37d5d_P1.jpeg",
-   "src": "https://sports.khan.co.kr/en/article/202610240351007",
-   "st": "Sports Kyunghyang"
-  },
-  {
-   "id": "c24",
-   "k": "kpop",
-   "t": "요네즈 켄시 내한 콘서트 GHOST",
-   "te": "Kenshi Yonezu Korea Concert GHOST",
-   "s": "20270114",
-   "e": "20270117",
-   "r": "incheon",
-   "la": 37.4426,
-   "lo": 126.4533,
-   "v": "인스파이어 아레나 (1/14 19:30, 1/16·17 19시)",
-   "ve": "Inspire Arena (Jan 14 7:30pm, Jan 16-17 7pm)",
-   "tags": [
-    "요네즈켄시",
-    "KenshiYonezu"
-   ],
-   "who": "Kenshi Yonezu",
-   "i": "https://images.khan.co.kr/article/2026/10/17/news-p.v1.20261017.b4218285963c4f40b309fd79146c8f5c_P1.jpg",
-   "src": "https://sports.khan.co.kr/en/article/202610170100007",
-   "st": "Sports Kyunghyang"
-  },
-  {
-   "id": "c25",
-   "k": "fanmeet",
-   "t": "대니 안 생일 팬미팅 당근마켓",
-   "te": "Danny Ahn Birthday Fan Meeting Denggeun Market",
-   "s": "20261219",
-   "e": "20261220",
-   "r": "seoul",
-   "la": 37.5116,
-   "lo": 127.059,
-   "v": "코엑스 아티움 우리은행홀 (12/19 18시, 12/20 16시)",
-   "ve": "COEX Artium, Woori Bank Hall (Dec 19 6pm, Dec 20 4pm)",
-   "tags": [
-    "대니안",
-    "DannyDay"
-   ],
-   "i": "https://images.khan.co.kr/article/2026/11/17/news-p.v1.20261117.4f5812a37e404260a86bd3cd1bdf7df3_P1.jpg",
-   "src": "https://sports.khan.co.kr/en/article/202611170400007",
-   "st": "Sports Kyunghyang"
-  },
-  {
-   "id": "c26",
-   "k": "fanmeet",
-   "t": "장우혁 30주년 팬미팅 My Universe",
-   "te": "Jang Woo-hyuk 30th Anniversary Fan Meeting My Universe",
-   "s": "20261212",
-   "e": "20261212",
-   "r": "seoul",
-   "la": 37.5617,
-   "lo": 126.9467,
-   "v": "이화여대 삼성홀 (14시·17시)",
-   "ve": "Ewha Womans Univ. Samsung Hall (2pm & 5pm)",
-   "tags": [
-    "장우혁",
-    "MyUniverse"
-   ],
-   "i": "https://images.khan.co.kr/article/2026/11/13/news-p.v1.20261113.d9c7028186d94a35ada0903892cd149e_P1.jpg",
-   "src": "https://sports.khan.co.kr/en/article/202611130937007",
-   "st": "Sports Kyunghyang"
-  },
-  {
-   "id": "c27",
-   "k": "fanmeet",
-   "t": "앤투블 팬콘 W!nter inside",
-   "te": "AND2BLE FAN-CON <W!nter inside>",
-   "s": "20261204",
-   "e": "20261206",
-   "r": "seoul",
-   "la": 37.5906,
-   "lo": 127.032,
-   "v": "고려대 화정체육관",
-   "ve": "Korea Univ. Hwajeong Gymnasium",
-   "tags": [
-    "AND2BLE",
-    "앤투블"
-   ],
-   "i": "https://images.khan.co.kr/article/2026/10/29/news-p.v1.20261029.319b6ebdf73441c1a65476dbcf5fcbe0_P1.png",
-   "src": "https://sports.khan.co.kr/en/article/202610290727007",
-   "st": "Sports Kyunghyang"
-  },
-  {
-   "id": "c28",
-   "k": "fanmeet",
-   "t": "EXO-KASE 팬콘 SILENT CITY 서울",
-   "te": "EXO-KASE Fancon SILENT CITY in Seoul",
-   "s": "20270109",
-   "e": "20270110",
-   "r": "seoul",
-   "la": 37.5906,
-   "lo": 127.032,
-   "v": "고려대 화정체육관",
-   "ve": "Korea Univ. Hwajeong Gymnasium",
-   "tags": [
-    "EXOKASE",
-    "엑소"
-   ],
-   "who": "EXO-KASE",
-   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
-   "st": "Soompi"
-  },
-  {
-   "id": "c29",
-   "k": "kpop",
-   "t": "태연 콘서트 F.L.Y.",
-   "te": "Taeyeon Concert F.L.Y.",
-   "s": "20270115",
-   "e": "20270117",
-   "r": "seoul",
-   "la": 37.5189,
-   "lo": 127.1269,
-   "v": "KSPO 돔 · 예매 12/3 20시",
-   "ve": "KSPO DOME · tickets Dec 3, 8 PM",
-   "tags": [
-    "태연",
-    "TAEYEON"
-   ],
-   "who": "Taeyeon",
-   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
-   "st": "Soompi"
-  },
-  {
-   "id": "c30",
-   "k": "kpop",
-   "t": "KATSEYE 월드투어 THE WILDWORLD TOUR 서울",
-   "te": "KATSEYE THE WILDWORLD TOUR in Seoul",
-   "s": "20270204",
-   "e": "20270204",
-   "r": "seoul",
-   "la": 37.5189,
-   "lo": 127.1269,
-   "v": "KSPO 돔",
-   "ve": "KSPO DOME",
-   "tags": [
-    "KATSEYE"
-   ],
-   "who": "KATSEYE",
-   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
-   "st": "Soompi"
-  },
-  {
-   "id": "c31",
-   "k": "kpop",
-   "t": "2027 에픽하이 콘서트",
-   "s": "20270122",
-   "e": "20270124",
-   "r": "seoul",
-   "la": 37.5189,
-   "lo": 127.1269,
-   "v": "KSPO 돔 · 1/22 20시, 1/23 18시, 1/24 16시",
-   "tags": [
-    "에픽하이",
-    "EPIKHIGH"
-   ],
-   "who": "EPIK HIGH",
-   "src": "https://sports.khan.co.kr/en/article/202609291423007",
-   "st": "Kyunghyang",
-   "te": "2027 EPIK HIGH Concert",
-   "ve": "KSPO DOME · Jan 22 8pm, Jan 23 6pm, Jan 24 4pm",
-   "i": "https://images.khan.co.kr/article/2026/09/29/news-p.v1.20260929.b818d1d0d9d4469eb9099fce5cf17618_P1.jpg"
-  },
-  {
-   "id": "c32",
-   "k": "kpop",
-   "t": "2027 손태진 전국투어 콘서트 Bon Voyage (서울)",
-   "s": "20270109",
-   "e": "20270110",
-   "r": "seoul",
-   "la": 37.5206,
-   "lo": 127.1255,
-   "v": "올림픽홀 · 올림픽공원",
-   "tags": [
-    "손태진",
-    "손태진콘서트"
-   ],
-   "who": "손태진",
-   "src": "https://sports.khan.co.kr/en/article/202611111420007",
-   "st": "Kyunghyang",
-   "te": "2027 Son Tae-jin Nationwide Tour Concert 'Bon Voyage' (Seoul)",
-   "ve": "Olympic Hall, Olympic Park",
-   "i": "https://images.khan.co.kr/article/2026/11/11/news-p.v1.20261111.7e1e2fce9de64195ad1a331ed302786c_P1.png"
-  },
-  {
-   "id": "c33",
-   "k": "fanmeet",
-   "t": "2026 에스파 팬미팅 \"MY 보고 싶다 ae가\"",
-   "s": "20261128",
-   "e": "20261129",
-   "r": "seoul",
-   "la": 37.5906,
-   "lo": 127.0322,
-   "v": "고려대 화정체육관 (성북구)",
-   "tags": [
-    "aespa",
-    "MY보고싶다ae가"
-   ],
-   "who": "aespa",
-   "src": "https://www.specialtimes.co.kr/news/articleView.html?idxno=477245",
-   "st": "스페셜타임즈",
-   "te": "2026 aespa FAN MEETING \"I Miss MY ae\"",
-   "ve": "Korea University Hwajeong Gymnasium (Seongbuk-gu)",
-   "i": "https://images.khan.co.kr/article/2026/10/22/news-p.v1.20261022.f1268aa3822a4298babdcac30dd5ff7a_P1.jpg"
-  },
-  {
-   "id": "c34",
-   "k": "award",
-   "t": "제1회 MBN K-POP 뮤직 어워즈",
-   "s": "20270226",
-   "e": "20270227",
-   "r": "seoul",
-   "la": 37.5195,
-   "lo": 127.1272,
-   "v": "KSPO DOME (올림픽공원)",
-   "tags": [
-    "MBNKPOPMusicAwards"
-   ],
-   "src": "https://v.daum.net/v/UtoI2EQ9OK?f=p",
-   "st": "MBN(다음뉴스)",
-   "te": "1st MBN K-POP Music Awards",
-   "ve": "KSPO DOME (Olympic Park)"
-  },
-  {
-   "id": "c35",
-   "k": "fanmeet",
-   "t": "윤도현 첫 팬미팅 Lobby 55",
-   "s": "20261205",
-   "e": "20261205",
-   "r": "seoul",
-   "la": 37.547,
-   "lo": 126.95,
-   "v": "마포아트센터 아트홀 맥 · 오후 6시",
-   "tags": [
-    "윤도현",
-    "Lobby55"
-   ],
-   "who": "윤도현(YB)",
-   "src": "https://sports.khan.co.kr/en/article/202610121915017",
-   "st": "Sports Kyunghyang",
-   "te": "Yoon Do-hyun Fan Meeting Lobby 55",
-   "ve": "Mapo Art Center Art Hall Mac · 6pm",
-   "i": "https://images.khan.co.kr/article/2026/10/12/news-p.v1.20261012.5a90dff36e174db79e57f1e49b50aca9_P1.jpg"
-  },
-  {
-   "id": "c36",
-   "k": "kpop",
-   "t": "이찬원 콘서트 찬스 감사제",
-   "s": "20261218",
-   "e": "20261220",
-   "r": "gyeonggi",
-   "la": 37.6693,
-   "lo": 126.7459,
-   "v": "킨텍스 제1전시장 5홀 · 일산",
-   "tags": [
-    "이찬원",
-    "찬스감사제"
-   ],
-   "who": "이찬원",
-   "src": "https://sports.khan.co.kr/en/article/202610121027017",
-   "st": "Sports Kyunghyang",
-   "te": "Lee Chan-won Concert Chance Appreciation Festival",
-   "ve": "KINTEX Exhibition Center 1, Hall 5, Ilsan",
-   "i": "https://images.khan.co.kr/article/2026/10/12/news-p.v1.20260202.286dea044b2140ec97cc0453c0633d63_P1.png"
-  },
-  {
-   "id": "c37",
-   "k": "kpop",
-   "t": "김종국 콘서트 EDITION 국룰 (서울)",
-   "s": "20270109",
-   "e": "20270110",
-   "r": "seoul",
-   "la": 37.5407,
-   "lo": 127.0013,
-   "v": "블루스퀘어 우리WON뱅킹홀 (용산)",
-   "tags": [
-    "김종국",
-    "국룰"
-   ],
-   "who": "김종국",
-   "src": "https://sports.khan.co.kr/en/article/202610272053007",
-   "st": "Sports Khan",
-   "te": "Kim Jong-kook EDITION Guk-Rule Concert (Seoul)",
-   "ve": "Blue Square Woori WON Banking Hall (Yongsan)",
-   "i": "https://images.khan.co.kr/article/2026/10/27/news-p.v1.20261027.c965a6bd5a3c4758a7b68e431138e870_P1.jpg"
-  },
-  {
-   "id": "c38",
-   "k": "kpop",
-   "t": "NCT WISH 2nd 콘서트 투어 INTO THE WISH : Face Our WISH (서울)",
-   "s": "20270115",
-   "e": "20270116",
-   "r": "seoul",
-   "la": 37.4982,
-   "lo": 126.8671,
-   "v": "고척스카이돔",
-   "tags": [
-    "NCTWISH",
-    "INTOTHEWISH"
-   ],
-   "who": "NCT WISH",
-   "src": "https://www.soompi.com/article/1876986wpp/nct-wish-announces-stops-for-2nd-concert-tour-into-the-wish-face-our-wish",
-   "st": "Soompi",
-   "te": "NCT WISH 2nd Concert Tour INTO THE WISH : Face Our WISH (Seoul)",
-   "ve": "Gocheok Sky Dome",
-   "i": "https://0.soompi.io/wp-content/uploads/2026/10/11041508/nct-wish-2.-.jpeg"
-  },
-  {
-   "id": "c39",
-   "k": "kpop",
-   "t": "슈퍼주니어-D&E 콘서트 D&ESTIVAL: The 15/15",
-   "te": "Super Junior-D&E Concert D&ESTIVAL: The 15/15",
-   "s": "20270109",
-   "e": "20270110",
-   "r": "incheon",
-   "la": 37.4426,
-   "lo": 126.4533,
-   "v": "네이버 아레나 인스파이어 · 1/9 18시, 1/10 16시",
-   "ve": "NAVER ARENA at INSPIRE · Jan 9 6 PM, Jan 10 4 PM",
-   "tags": [
-    "슈퍼주니어",
-    "SJDnE"
-   ],
-   "who": "Super Junior-D&E",
-   "src": "https://nol.yanolja.com/ticket/products/26016656",
-   "st": "NOL 티켓"
-  },
-  {
-   "id": "c40",
-   "k": "kpop",
-   "t": "스트레이 키즈 RUN IT SEOUL SPECIAL",
-   "te": "Stray Kids RUN IT SEOUL SPECIAL",
-   "s": "20270101",
-   "e": "20270102",
-   "r": "seoul",
-   "la": 37.4982,
-   "lo": 126.8671,
-   "v": "고척스카이돔",
-   "ve": "Gocheok Sky Dome",
-   "tags": [
-    "StrayKids",
-    "스트레이키즈"
-   ],
-   "who": "Stray Kids",
-   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
-   "st": "Soompi"
-  },
-  {
-   "id": "c41",
-   "k": "award",
-   "t": "2026 KBS 연기대상",
-   "te": "2026 KBS Drama Awards",
-   "s": "20261231",
-   "e": "20261231",
-   "r": "seoul",
-   "la": 37.5283,
-   "lo": 126.916,
-   "v": "KBS홀(여의도)",
-   "ve": "KBS Hall, Yeouido",
-   "tags": [
-    "KBS연기대상",
-    "KBSDramaAwards"
-   ],
-   "src": "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
-   "st": "Soompi"
-  },
-  {
-   "id": "c42",
-   "k": "kpop",
-   "t": "2026 성시경 연말 콘서트",
-   "s": "20261231",
-   "e": "20270103",
-   "r": "seoul",
-   "la": 37.5189,
-   "lo": 127.1269,
-   "v": "KSPO 돔 · 올림픽공원",
-   "tags": [
-    "성시경",
-    "성시경콘서트"
-   ],
-   "who": "Sung Si-kyung",
-   "src": "https://nol.yanolja.com/ticket/products/26015783",
-   "st": "NOL 티켓",
-   "te": "Sung Si-kyung Year-End Concert 2026",
-   "ve": "KSPO DOME, Olympic Park"
-  },
-  {
-   "id": "c43",
-   "k": "kpop",
-   "t": "2027 손태진 전국투어 콘서트 Bon Voyage (부산)",
-   "te": "Son Tae-jin 2027 Nationwide Tour 'Bon Voyage' (Busan)",
-   "s": "20270123",
-   "e": "20270124",
-   "r": "busan",
-   "v": "소향씨어터 우리은행홀(해운대) · 1/23 17시, 1/24 15시",
-   "ve": "Sohyang Theater Woori Bank Hall, Haeundae · 1/23 5pm, 1/24 3pm",
-   "tags": [
-    "손태진",
-    "BonVoyage"
-   ],
-   "who": "손태진",
-   "src": "https://nol.yanolja.com/ticket/products/26016685",
-   "st": "NOL티켓"
-  },
-  {
-   "id": "c44",
-   "k": "kpop",
-   "t": "2027 XLOV TOUR <L:(O)v or (X)> 서울",
-   "te": "2027 XLOV TOUR <L:(O)v or (X)> in Seoul",
-   "s": "20270109",
-   "e": "20270110",
-   "r": "seoul",
-   "v": "성신여대 운정그린캠퍼스 대강당(강북) · 1/9 18시, 1/10 16시경",
-   "ve": "Sungshin Women's Univ. Daegang Auditorium, Gangbuk · from 6pm Jan 9",
-   "tags": [
-    "XLOV",
-    "XLOVTOUR"
-   ],
-   "src": "https://nol.yanolja.com/ticket/products/26016164",
-   "st": "NOL티켓"
-  },
-  {
-   "id": "c45",
-   "k": "kpop",
-   "t": "마마무 월드투어 4WARD FINALE in SEOUL (앙코르)",
-   "s": "20270102",
-   "e": "20270103",
-   "r": "seoul",
-   "v": "티켓링크 라이브 아레나(올림픽공원)",
-   "tags": [
-    "MAMAMOO",
-    "4WARD"
-   ],
-   "who": "MAMAMOO",
-   "src": "https://sports.khan.co.kr/en/article/202611051721007",
-   "st": "경향신문 스포츠",
-   "te": "MAMAMOO World Tour '4WARD' FINALE in SEOUL (Encore)",
-   "ve": "Ticketlink Live Arena, Olympic Park"
-  },
-  {
-   "id": "c46",
-   "k": "kpop",
-   "t": "아이브 월드투어 <Show What I Am> 앙코르",
-   "s": "20270129",
-   "e": "20270131",
-   "r": "seoul",
-   "la": 37.5189,
-   "lo": 127.1269,
-   "v": "KSPO DOME(올림픽공원) · 멜론티켓, 일반예매 12/18",
-   "tags": [
-    "IVE",
-    "ShowWhatIAm"
-   ],
-   "who": "IVE",
-   "src": "https://sports.khan.co.kr/en/article/202611202333007",
-   "st": "경향신문 스포츠",
-   "te": "IVE World Tour 'Show What I Am' Encore",
-   "ve": "KSPO DOME, Olympic Park · Melon Ticket, general sale Dec 18"
-  },
-  {
-   "id": "c47",
-   "k": "kpop",
-   "t": "플레이브 KEEP IT MANIC 월드투어 앙코르",
-   "s": "20270122",
-   "e": "20270124",
-   "r": "seoul",
-   "la": 37.4982,
-   "lo": 126.8671,
-   "v": "고척스카이돔 · 1/22 19시, 1/23 18시, 1/24 17시",
-   "tags": [
-    "PLAVE",
-    "KEEPITMANIC"
-   ],
-   "who": "PLAVE",
-   "src": "https://sports.khan.co.kr/en/article/202611191523007",
-   "st": "경향신문 스포츠",
-   "te": "PLAVE World Tour 'KEEP IT MANIC' Encore",
-   "ve": "Gocheok Sky Dome · Jan 22 7pm, Jan 23 6pm, Jan 24 5pm"
-  },
-  {
-   "id": "c48",
-   "k": "kpop",
-   "t": "JX 2027 투어 앙코르 콘서트 <CORE> in BUSAN",
-   "s": "20270101",
-   "e": "20270103",
-   "r": "busan",
-   "la": 35.169,
-   "lo": 129.136,
-   "v": "벡스코 제1전시장 1~2홀",
-   "tags": [
-    "JX",
-    "김재중김준수"
-   ],
-   "who": "김재중 · 김준수",
-   "src": "https://sports.khan.co.kr/en/article/202611201915007",
-   "st": "경향신문 스포츠",
-   "te": "JX 2027 Tour Encore Concert <CORE> in BUSAN",
-   "ve": "BEXCO Exhibition Hall 1, Halls 1-2"
-  },
-  {
-   "id": "c49",
-   "k": "kpop",
-   "t": "악뮤 콘서트 [소문의 낙원] 앙코르",
-   "s": "20270102",
-   "e": "20270103",
-   "r": "gyeonggi",
-   "la": 37.6689,
-   "lo": 126.7459,
-   "v": "킨텍스 제1전시장(고양)",
-   "tags": [
-    "AKMU",
-    "소문의낙원"
-   ],
-   "who": "AKMU",
-   "src": "https://sports.khan.co.kr/en/article/202611051510007",
-   "st": "경향신문 스포츠",
-   "te": "AKMU Concert [Paradise of Rumors] Encore",
-   "ve": "KINTEX Exhibition Hall 1, Goyang"
-  },
-  {
-   "id": "c50",
-   "k": "popup",
-   "t": "HYBE 시즌그리팅 팝업 HOLIDAY HOUSE (서울)",
-   "s": "20261203",
-   "e": "20261213",
-   "r": "seoul",
-   "la": 37.5258,
-   "lo": 126.9285,
-   "v": "더현대 서울 B1 · 네이버 사전예약/현장방문",
-   "tags": [
-    "시즌그리팅",
-    "HOLIDAYHOUSE"
-   ],
-   "who": "SEVENTEEN · TXT · ENHYPEN · LE SSERAFIM · &TEAM · BOYNEXTDOOR · ILLIT",
-   "src": "https://sports.khan.co.kr/en/article/202611281200007",
-   "st": "경향신문 스포츠",
-   "te": "HYBE 2027 Season's Greetings Pop-Up HOLIDAY HOUSE (Seoul)",
-   "ve": "The Hyundai Seoul B1 · Naver reservation / walk-in"
-  },
-  {
-   "id": "c51",
-   "k": "kpop",
-   "t": "아이콘 팬콘서트 FOUREVER HOMECOMING",
-   "te": "iKON Fan Concert FOUREVER HOMECOMING in Seoul",
-   "s": "20270109",
-   "e": "20270110",
-   "r": "seoul",
-   "la": 37.5505,
-   "lo": 127.0735,
-   "v": "세종대 대양홀 · 1/9 17시, 1/10 16시",
-   "ve": "Sejong Univ. Daeyang Hall · Jan 9 5PM, Jan 10 4PM",
-   "tags": [
-    "iKON",
-    "아이콘"
-   ],
-   "i": "https://ticketimage.interpark.com/Play/image/large/26/26017099_p.gif",
-   "src": "https://nol.yanolja.com/ticket/products/26017099",
-   "st": "NOL 티켓(인터파크)"
-  },
-  {
-   "id": "c52",
-   "k": "kpop",
-   "t": "권진아 라이브 투어 THIS WINTER (대구)",
-   "te": "Kwon Jin Ah Live Tour THIS WINTER in Daegu",
-   "s": "20261212",
-   "e": "20261213",
-   "r": "daegu",
-   "v": "엑스코 오디토리움 · 12/12 18시, 12/13 17시",
-   "ve": "EXCO Auditorium · Dec 12 6PM, Dec 13 5PM",
-   "tags": [
-    "권진아"
-   ],
-   "i": "https://ticketimage.interpark.com/Play/image/large/26/26013115_p.gif",
-   "src": "https://nol.yanolja.com/ticket/products/26013115",
-   "st": "NOL 티켓(인터파크)"
-  },
-  {
-   "id": "c53",
-   "k": "kpop",
-   "t": "권진아 라이브 투어 THIS WINTER (부산)",
-   "te": "Kwon Jin Ah Live Tour THIS WINTER in Busan",
-   "s": "20261225",
-   "e": "20261226",
-   "r": "busan",
-   "v": "KBS부산홀 · 12/25 18시, 12/26 17시",
-   "ve": "KBS Busan Hall · Dec 25 6PM, Dec 26 5PM",
-   "tags": [
-    "권진아"
-   ],
-   "i": "https://ticketimage.interpark.com/Play/image/large/26/26013067_p.gif",
-   "src": "https://nol.yanolja.com/ticket/products/26013067",
-   "st": "NOL 티켓(인터파크)"
-  },
-  {
-   "id": "c54",
-   "k": "popup",
-   "t": "샤넬 홀리데이 팝업 (성수)",
-   "te": "Chanel Holiday Pop-up (Seongsu)",
-   "s": "20261121",
-   "e": "20261231",
-   "r": "seoul",
-   "v": "서울 성동구 성수이로7가길 9",
-   "ve": "9 Seongsu-iro 7ga-gil, Seongdong-gu, Seoul",
-   "tags": [
-    "성수팝업"
-   ],
-   "src": "https://letter.wepick.kr/post/26833",
-   "st": "위픽레터"
-  },
-  {
-   "id": "c55",
-   "k": "kpop",
-   "t": "2027 온앤오프 콘서트 CITY OF ONF : DAY and NIGHT",
-   "s": "20270109",
-   "e": "20270110",
-   "r": "seoul",
-   "v": "KBS 아레나 · 일반예매 11/30 20시(티켓링크)",
-   "tags": [
-    "ONF",
-    "온앤오프"
-   ],
-   "who": "ONF",
-   "src": "https://sports.khan.co.kr/en/article/202611200701007",
-   "st": "경향신문 스포츠",
-   "te": "2027 ONF CONCERT [CITY OF ONF : DAY and NIGHT]",
-   "ve": "KBS Arena, Seoul · General sale 11/30 8pm (Ticketlink)"
-  },
-  {
-   "id": "c56",
-   "k": "kpop",
-   "t": "2027 이준호 팬콘서트 Twilight",
-   "s": "20270115",
-   "e": "20270117",
-   "r": "seoul",
-   "la": 37.519,
-   "lo": 127.127,
-   "v": "티켓링크 라이브 아레나(올림픽공원)",
-   "tags": [
-    "이준호",
-    "Twilight"
-   ],
-   "who": "이준호",
-   "src": "https://www.starnewskorea.com/en/star/2026/11/23/2026112308012192043",
-   "st": "스타뉴스",
-   "te": "2027 Lee Jun-ho Fan Concert 'Twilight'",
-   "ve": "Ticketlink Live Arena, Olympic Park"
-  },
-  {
-   "id": "c57",
-   "k": "kpop",
-   "t": "2027 리센느 콘서트 NOTES : BLOOMING IN SEOUL",
-   "s": "20270219",
-   "e": "20270221",
-   "r": "seoul",
-   "la": 37.5206,
-   "lo": 127.1216,
-   "v": "올림픽홀 · 올림픽공원 · 쿠팡플레이 12월 예매",
-   "tags": [
-    "RESCENE",
-    "리센느"
-   ],
-   "who": "RESCENE",
-   "src": "https://sports.khan.co.kr/en/article/202611110910007",
-   "st": "경향신문 스포츠",
-   "te": "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL",
-   "ve": "Olympic Hall, Olympic Park · Tickets on Coupang Play (Dec)"
-  },
-  {
-   "id": "c58",
-   "k": "kpop",
-   "t": "거미 투어 콘서트 2026 LOVE (대구)",
-   "te": "GUMMY Tour Concert 2026 LOVE (Daegu)",
-   "s": "20261219",
-   "e": "20261220",
-   "r": "daegu",
-   "la": 35.9065,
-   "lo": 128.6149,
-   "v": "엑스코 5층 컨벤션홀 · 12/19 18시, 12/20 15시",
-   "ve": "EXCO 5F Convention Hall, Daegu",
-   "tags": [
-    "거미",
-    "GUMMY"
-   ],
-   "who": "GUMMY",
-   "src": "https://nol.yanolja.com/ticket/products/26013380",
-   "st": "NOL 티켓"
-  },
-  {
-   "id": "c59",
-   "k": "kpop",
-   "t": "엠씨더맥스 이수 콘서트 겨울나기 (대구)",
-   "te": "MC THE MAX Lee Soo Concert Winter (Daegu)",
-   "s": "20261219",
-   "e": "20261219",
-   "r": "daegu",
-   "la": 35.9065,
-   "lo": 128.6149,
-   "v": "엑스코 동관 · 오후 6시",
-   "ve": "EXCO East Hall, Daegu",
-   "tags": [
-    "엠씨더맥스",
-    "이수"
-   ],
-   "who": "MC THE MAX 이수",
-   "src": "https://nol.yanolja.com/ticket/products/26015063",
-   "st": "NOL 티켓"
-  },
-  {
-   "id": "c60",
-   "k": "kpop",
-   "t": "V.O.S 전국투어 제2회 동창회 (대전)",
-   "te": "V.O.S Tour 2nd Reunion (Daejeon)",
-   "s": "20261224",
-   "e": "20261224",
-   "r": "daejeon",
-   "v": "대전 우송예술회관 · 오후 7시 30분",
-   "ve": "Woosong Arts Center, Daejeon",
-   "tags": [
-    "V.O.S"
-   ],
-   "who": "V.O.S",
-   "src": "https://nol.yanolja.com/ticket/products/26016534",
-   "st": "NOL 티켓"
-  },
-  {
-   "id": "c61",
-   "k": "kpop",
-   "t": "데이브레이크·루시·산보 연말콘서트 WINTER CITY",
-   "te": "Daybreak·LUCY·SANBO Winter Concert WINTER CITY",
-   "s": "20261212",
-   "e": "20261213",
-   "r": "gyeonggi",
-   "la": 37.402,
-   "lo": 127.1095,
-   "v": "성남아트센터 오페라하우스 · 12/12 18시, 12/13 17시",
-   "ve": "Seongnam Arts Center Opera House",
-   "tags": [
-    "데이브레이크",
-    "루시",
-    "산보"
-   ],
-   "who": "Daybreak · LUCY · SANBO",
-   "src": "https://nol.yanolja.com/ticket/products/26015467",
-   "st": "NOL 티켓"
-  },
-  {
-   "id": "c62",
-   "k": "popup",
-   "t": "2026 올리브영 어워즈 팝업 (성수)",
-   "te": "Olive Young Awards 2026 Pop-up (Seongsu)",
-   "s": "20261129",
-   "e": "20261228",
-   "r": "seoul",
-   "v": "올리브영N 성수 · 연무장7길 13",
-   "ve": "Olive Young N Seongsu",
-   "tags": [
-    "올리브영",
-    "어워즈"
-   ],
-   "who": "Olive Young",
-   "src": "https://letter.wepick.kr/post/26916",
-   "st": "위픽 성수 팝업"
-  },
-  {
-   "id": "c63",
-   "k": "popup",
-   "t": "토리든 팝업 (성수) · 코르티스 포토존",
-   "te": "Torriden Pop-up (Seongsu) with CORTIS photozone",
-   "s": "20261129",
-   "e": "20261230",
-   "r": "seoul",
-   "v": "올리브영 뷰티 맨션 성수 · 성수이로 108",
-   "ve": "Olive Young Beauty Mansion Seongsu",
-   "tags": [
-    "토리든",
-    "CORTIS"
-   ],
-   "who": "Torriden · CORTIS",
-   "src": "https://letter.wepick.kr/post/26916",
-   "st": "위픽 성수 팝업"
-  },
-  {
-   "id": "c64",
-   "k": "kpop",
-   "t": "2027 짙은 겨울 콘서트 〈겨울이 짙어질 때〉 (서울)",
-   "te": "2027 Deep Winter Concert <When Winter Deepens> (Seoul)",
-   "s": "20270130",
-   "e": "20270131",
-   "r": "seoul",
-   "v": "홍대 구름아래소극장 · 토 17시, 일 16시",
-   "ve": "Cloud Under Theater, Hongdae · Sat 5pm, Sun 4pm",
-   "tags": [
-    "짙은겨울콘서트",
-    "홍대공연"
-   ],
-   "i": "https://ticketimage.interpark.com/Play/image/large/26/26017054_p.gif",
-   "src": "https://nol.yanolja.com/ticket/products/26017054",
-   "st": "NOL 티켓"
-  },
-  {
-   "id": "c65",
-   "k": "kpop",
-   "t": "2027 무명전설 전국투어 콘서트 (서울 앵콜)",
-   "te": "2027 Mumyeong Legend Nationwide Tour (Seoul Encore)",
-   "s": "20270220",
-   "e": "20270221",
-   "r": "seoul",
-   "la": 37.5906,
-   "lo": 127.032,
-   "v": "고려대 화정체육관 · 2/20 13시·18시, 2/21 13시",
-   "ve": "Korea Univ. Hwajeong Gymnasium · Feb 20 1pm & 6pm, Feb 21 1pm",
-   "tags": [
-    "무명전설",
-    "무명전설콘서트"
-   ],
-   "i": "https://ticketimage.interpark.com/Play/image/large/26/26017346_p.gif",
-   "src": "https://nol.yanolja.com/ticket/products/26017346",
-   "st": "NOL 티켓"
-  },
-  {
-   "id": "c66",
-   "k": "popup",
-   "t": "베리시 X 헬로키티 팝업 (성수)",
-   "te": "Berrisom x Hello Kitty Pop-up (Seongsu)",
-   "s": "20261201",
-   "e": "20261231",
-   "r": "seoul",
-   "v": "베리시 성수 플래그십 스토어 · 연무장길 36",
-   "ve": "Berrisom Seongsu Flagship, Yeonmujang-gil 36",
-   "tags": [
-    "성수팝업",
-    "헬로키티"
-   ],
-   "src": "https://letter.wepick.kr/post/26916",
-   "st": "위픽레터"
-  },
-  {
-   "id": "c67",
-   "k": "popup",
-   "t": "온그리디언츠 팝업 (성수)",
-   "te": "Ongredients Pop-up (Seongsu)",
-   "s": "20261113",
-   "e": "20270210",
-   "r": "seoul",
-   "v": "LECT 성수 · 연무장길 65",
-   "ve": "LECT Seongsu, Yeonmujang-gil 65",
-   "tags": [
-    "성수팝업",
-    "온그리디언츠"
-   ],
-   "src": "https://letter.wepick.kr/post/26916",
-   "st": "위픽레터"
-  },
-  {
-   "id": "c68",
-   "k": "kpop",
-   "t": "마룬 5 내한 콘서트 Maroon 5 Asia 2027 in Seoul",
-   "te": "Maroon 5 Asia 2027 in Seoul",
-   "s": "20270127",
-   "e": "20270127",
-   "r": "gyeonggi",
-   "la": 37.6689,
-   "lo": 126.7459,
-   "v": "킨텍스 1관",
-   "ve": "KINTEX Exhibition Hall 1",
-   "tags": [
-    "Maroon5",
-    "마룬5내한"
-   ],
-   "src": "https://view.asiae.co.kr/en/article/2026080509451414608",
-   "st": "Asia Economy"
-  },
-  {
-   "id": "c69",
-   "k": "kpop",
-   "t": "에반 팬라이브 EVERLASTING (인천)",
-   "te": "EVAN FAN LIVE EVERLASTING (Incheon)",
-   "s": "20270130",
-   "e": "20270131",
-   "r": "incheon",
-   "la": 37.4426,
-   "lo": 126.4533,
-   "v": "인스파이어 아레나(네이버 아레나)",
-   "ve": "Naver Arena at Inspire",
-   "tags": [
-    "EVAN",
-    "EVERLASTING"
-   ],
-   "src": "https://sports.khan.co.kr/en/article/202612020222007",
-   "st": "Sports Kyunghyang"
-  },
-  {
-   "id": "c70",
-   "k": "kpop",
-   "t": "슈퍼주니어-83z 콘서트 1983 (부산)",
-   "te": "Super Junior-83z 1983 (Busan)",
-   "s": "20270123",
-   "e": "20270124",
-   "r": "busan",
-   "v": "KBS부산홀",
-   "ve": "KBS Busan Hall",
-   "tags": [
-    "SuperJunior",
-    "83z"
-   ],
-   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
-   "st": "Soompi"
-  },
-  {
-   "id": "c71",
-   "k": "kpop",
-   "t": "JxJ 콘서트 JOURNEY INTO [DREAMING] (부산)",
-   "te": "JxJ JOURNEY INTO [DREAMING] (Busan)",
-   "s": "20270130",
-   "e": "20270131",
-   "r": "busan",
-   "v": "벡스코",
-   "ve": "BEXCO",
-   "tags": [
-    "JxJ"
-   ],
-   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
-   "st": "Soompi"
-  },
-  {
-   "id": "c72",
-   "k": "kpop",
-   "t": "남우현 콘서트 EVER GREEN (대구)",
-   "te": "Nam Woo Hyun EVER GREEN (Daegu)",
-   "s": "20270109",
-   "e": "20270110",
-   "r": "daegu",
-   "v": "천마아트센터 그랜드홀",
-   "ve": "Chunma Arts Center Grand Hall",
-   "tags": [
-    "남우현",
-    "EVERGREEN"
-   ],
-   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
-   "st": "Soompi"
-  },
-  {
-   "id": "c73",
-   "k": "kpop",
-   "t": "제로베이스원 INTO THE V 서울 (장소 미공개)",
-   "te": "ZEROBASEONE INTO THE V Seoul",
-   "s": "20270205",
-   "e": "20270207",
-   "r": "seoul",
-   "v": "서울 · 장소 예정",
-   "ve": "Seoul · venue TBA",
-   "tags": [
-    "ZB1",
-    "제로베이스원"
-   ],
-   "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
-   "st": "Soompi"
-  },
-  {
-   "id": "c74",
-   "k": "popup",
-   "t": "퀘린 홀리데이 팝업 (성수)",
-   "te": "Querin Holiday Popup (Seongsu)",
-   "s": "20261201",
-   "e": "20270117",
-   "r": "seoul",
-   "v": "성수 태너리",
-   "ve": "Tannery, Seongsu",
-   "tags": [
-    "성수팝업",
-    "퀘린"
-   ],
-   "src": "https://letter.wepick.kr/post/26916",
-   "st": "위픽레터"
-  },
-  {
-   "id": "c75",
-   "k": "popup",
-   "t": "SEED VAULT 26 팝업 (성수)",
-   "te": "2026 Memory Vault: SEED VAULT 26 (Seongsu)",
-   "s": "20261121",
-   "e": "20270124",
-   "r": "seoul",
-   "v": "성수 티팩토리",
-   "ve": "T Factory Seongsu",
-   "tags": [
-    "성수팝업",
-    "SEEDVAULT"
-   ],
-   "src": "https://letter.wepick.kr/post/26916",
-   "st": "위픽레터"
-  },
-  {
-   "id": "c76",
-   "k": "popup",
-   "t": "루브레브 팝업 (성수)",
-   "te": "Lubrev Popup (Seongsu)",
-   "s": "20261120",
-   "e": "20270228",
-   "r": "seoul",
-   "v": "성수 연무장17길",
-   "ve": "Yeonmujang 17-gil, Seongsu",
-   "tags": [
-    "성수팝업",
-    "루브레브"
-   ],
-   "src": "https://letter.wepick.kr/post/26916",
-   "st": "위픽레터"
-  },
-  {
-   "id": "c77",
-   "k": "kpop",
-   "t": "투에이엠 연말 단독 콘서트 \"Again, Today\"",
-   "te": "2AM Year-End Concert \"Again, Today\"",
-   "s": "20261226",
-   "e": "20261227",
-   "r": "seoul",
-   "la": 37.5925,
-   "lo": 127.0165,
-   "v": "성신여대 운정그린캠퍼스 대강당 (26일 18시·27일 17시)",
-   "ve": "Sungshin Women's Univ. Unjeong Green Campus Grand Auditorium (Dec 26 6pm, Dec 27 5pm)",
-   "tags": [
-    "2AM",
-    "투에이엠"
-   ],
-   "who": "2AM",
-   "src": "https://sports.khan.co.kr/en/article/202611170218007",
-   "st": "Kyunghyang"
-  },
-  {
-   "id": "c78",
-   "k": "popup",
-   "t": "페이블 팝업: UNFINISHED FABLE (성수)",
-   "te": "Fable Pop-up: UNFINISHED FABLE (Seongsu)",
-   "s": "20261201",
-   "e": "20261228",
-   "r": "seoul",
-   "v": "성수 LCDC Seoul 1F",
-   "ve": "LCDC Seoul 1F, Seongsu",
-   "tags": [
-    "성수팝업",
-    "팝업스토어"
-   ],
-   "src": "https://letter.wepick.kr/post/26916",
-   "st": "Wepick"
-  },
-  {
-   "id": "c79",
-   "k": "popup",
-   "t": "오에프알 서울 X 더바넷 홀리데이 팝업 (성수)",
-   "te": "0fr. Seoul X The Barnet Holiday Pop-up (Seongsu)",
-   "s": "20261203",
-   "e": "20261217",
-   "r": "seoul",
-   "v": "성수 더바넷 성수 (연무장길 29-1)",
-   "ve": "The Barnet Seongsu, Seongsu",
-   "tags": [
-    "성수팝업",
-    "팝업스토어"
-   ],
-   "src": "https://letter.wepick.kr/post/26916",
-   "st": "Wepick"
-  },
-  {
-   "id": "c80",
-   "k": "kpop",
-   "t": "2027 씨엔블루 라이브 에바뛰콘 KEEP DREAMIN’, KEEP RUNNIN’",
-   "s": "20270220",
-   "e": "20270221",
-   "r": "seoul",
-   "la": 37.5189,
-   "lo": 127.1269,
-   "v": "KSPO DOME(올림픽공원) · 데뷔 후 첫 KSPO 공연",
-   "tags": [
-    "CNBLUE",
-    "에바뛰콘"
-   ],
-   "who": "CNBLUE",
-   "src": "https://www.wikitree.co.kr/articles/1174212",
-   "st": "위키트리",
-   "te": "2027 CNBLUE LIVE KEEP DREAMIN, KEEP RUNNIN",
-   "ve": "KSPO DOME, Olympic Park · first KSPO Dome show"
-  },
-  {
-   "id": "c81",
-   "k": "kpop",
-   "t": "프레야 스카이 첫 내한 콘서트 Stars Align Tour",
-   "s": "20270220",
-   "e": "20270220",
-   "r": "seoul",
-   "v": "명화라이브홀 · 오후 7시",
-   "tags": [
-    "FreyaSkye",
-    "StarsAlign"
-   ],
-   "who": "Freya Skye",
-   "src": "https://sports.khan.co.kr/en/article/202609212018007/",
-   "st": "경향신문 스포츠",
-   "te": "Freya Skye first Korea concert, Stars Align Tour",
-   "ve": "Myeonghwa Live Hall · 7 PM"
-  },
-  {
-   "id": "c82",
-   "k": "popup",
-   "t": "화이트 보물트리 전시 (성수)",
-   "s": "20261121",
-   "e": "20270124",
-   "r": "seoul",
-   "v": "T 팩토리 성수 마당 · 성수동",
-   "tags": [
-    "성수팝업",
-    "보물트리"
-   ],
-   "te": "White Treasure Tree Exhibition (Seongsu)",
-   "ve": "T Factory Seongsu courtyard, Seongsu-dong",
-   "src": "https://letter.wepick.kr/post/26916",
-   "st": "위픽 뉴스레터"
-  },
-  {
-   "id": "c83",
-   "k": "popup",
-   "t": "슬라라 팝업 : 슬라임 붕어빵 포차 (성수)",
-   "s": "20261120",
-   "e": "20261231",
-   "r": "seoul",
-   "v": "연무장길 27 · 성수동",
-   "tags": [
-    "성수팝업",
-    "슬라라"
-   ],
-   "te": "Slara Pop-up: Slime Bungeoppang Pocha (Seongsu)",
-   "ve": "27 Yeonmujang-gil, Seongsu-dong",
-   "src": "https://letter.wepick.kr/post/26916",
-   "st": "위픽 뉴스레터"
-  }
- ]
+  "upd": "2026-12-12T23:30:00+09:00",
+  "ev": [
+    {
+      "id": "c2",
+      "k": "kpop",
+      "t": "원더라이벳 2026",
+      "s": "20261120",
+      "e": "20261122",
+      "r": "gyeonggi",
+      "la": 37.6689,
+      "lo": 126.7459,
+      "v": "킨텍스 2관",
+      "tags": [
+        "WONDERLIVET",
+        "원더라이벳"
+      ],
+      "who": "J-POP & music festival",
+      "src": "https://sports.khan.co.kr/en/article/202608252147007",
+      "st": "Kyunghyang",
+      "te": "WONDERLIVET 2026",
+      "ve": "KINTEX Exhibition Hall 2"
+    },
+    {
+      "id": "c3",
+      "k": "kpop",
+      "t": "엔믹스 월드투어 파이널",
+      "s": "20261127",
+      "e": "20261129",
+      "r": "incheon",
+      "la": 37.4426,
+      "lo": 126.4533,
+      "v": "인스파이어 아레나",
+      "tags": [
+        "NMIXX",
+        "엔믹스콘서트"
+      ],
+      "who": "NMIXX",
+      "src": "https://kpopofficial.com/schedule/south-korea/",
+      "st": "kpopofficial.com",
+      "te": "NMIXX 1st World Tour Finale",
+      "ve": "Inspire Arena, Incheon"
+    },
+    {
+      "id": "c4",
+      "k": "kpop",
+      "t": "데이식스 스페셜 콘서트 The Present",
+      "s": "20261218",
+      "e": "20261220",
+      "r": "seoul",
+      "la": 37.5189,
+      "lo": 127.1269,
+      "v": "KSPO 돔 · 올림픽공원",
+      "tags": [
+        "DAY6",
+        "데이식스콘서트"
+      ],
+      "who": "DAY6",
+      "src": "https://sports.khan.co.kr/en/article/202611120000007",
+      "st": "Kyunghyang",
+      "te": "DAY6 Special Concert 'The Present'",
+      "ve": "KSPO DOME, Olympic Park",
+      "i": "https://images.khan.co.kr/article/2026/11/11/news-p.v1.20261111.4b668c0de7994e9ebe4b5233304a7f2c_P1.jpg"
+    },
+    {
+      "id": "c5",
+      "k": "award",
+      "t": "2026 SBS 가요대전 (30주년)",
+      "s": "20261224",
+      "e": "20261225",
+      "r": "gyeonggi",
+      "la": 37.6689,
+      "lo": 126.7459,
+      "v": "킨텍스 일산",
+      "tags": [
+        "SBS가요대전",
+        "가요대전"
+      ],
+      "who": "Year-end music festival",
+      "src": "https://ent.sbs.co.kr/news/article.do?article_id=E10010322730",
+      "st": "SBS 공식",
+      "te": "2026 SBS Gayo Daejeon (30th)",
+      "ve": "KINTEX, Ilsan"
+    },
+    {
+      "id": "c6",
+      "k": "kpop",
+      "t": "에이티즈 월드투어 ZERO TO ALL",
+      "s": "20270122",
+      "e": "20270124",
+      "r": "incheon",
+      "la": 37.4426,
+      "lo": 126.4533,
+      "v": "네이버 아레나 인스파이어",
+      "tags": [
+        "ATEEZ",
+        "에이티즈콘서트"
+      ],
+      "who": "ATEEZ",
+      "src": "https://kpopofficial.com/schedule/south-korea/",
+      "st": "kpopofficial.com",
+      "te": "ATEEZ World Tour 'ZERO TO ALL'",
+      "ve": "NAVER ARENA at INSPIRE"
+    },
+    {
+      "id": "c7",
+      "k": "fanmeet",
+      "t": "송강 팬미팅 PLAY, SONG KANG in SEOUL",
+      "s": "20261205",
+      "e": "20261205",
+      "r": "seoul",
+      "la": 37.5116,
+      "lo": 127.059,
+      "v": "코엑스 아티움 우리은행홀 · 오후 6시",
+      "tags": [
+        "송강팬미팅",
+        "송강"
+      ],
+      "src": "https://www.topstarnews.net/news/articleView.html?idxno=16246333",
+      "st": "TopStarNews",
+      "te": "Song Kang Fan Meeting 'PLAY, SONG KANG in SEOUL'",
+      "ve": "COEX Artium, Woori Bank Hall · 6 PM",
+      "i": "https://cdn.topstarnews.net/news/photo/202610/16246333_2054398_1715_crop.jpg"
+    },
+    {
+      "id": "c8",
+      "k": "fanmeet",
+      "t": "신혜선 팬미팅 [써니 인사이드]",
+      "s": "20261212",
+      "e": "20261212",
+      "r": "seoul",
+      "la": 37.6068,
+      "lo": 127.0417,
+      "v": "동덕여대 백주년기념관 · 오후 2시·6시",
+      "tags": [
+        "신혜선팬미팅",
+        "신혜선"
+      ],
+      "src": "https://isplus.com/article/view/isp202611090197",
+      "st": "일간스포츠",
+      "te": "Shin Hye-sun Fan Meeting [SUNNY INSIDE]",
+      "ve": "Dongduk Women's Univ. Centennial Hall · 2 PM & 6 PM",
+      "i": "https://isplus.com/data/isp/image/2026/11/09/isp20261109000200.800x.0.jpg"
+    },
+    {
+      "id": "c9",
+      "k": "beauty",
+      "t": "올영데이",
+      "s": "20261125",
+      "e": "20261127",
+      "r": "seoul",
+      "la": 37.5636,
+      "lo": 126.9853,
+      "v": "전국 올리브영 · 명동 매장 추천",
+      "tags": [
+        "올영데이",
+        "올리브영"
+      ],
+      "src": "https://benefitshub.co.kr/oliveyoung-sale/",
+      "st": "혜택창고 (매월 25~27일 기준)",
+      "te": "Olive Young Day",
+      "ve": "Olive Young stores nationwide · try Myeongdong"
+    },
+    {
+      "id": "c10",
+      "k": "beauty",
+      "t": "연말 올영세일",
+      "s": "20261130",
+      "e": "20261206",
+      "r": "seoul",
+      "la": 37.5636,
+      "lo": 126.9853,
+      "v": "전국 올리브영 · 공식 일정 미발표(추정)",
+      "tags": [
+        "올영세일",
+        "올리브영"
+      ],
+      "src": "https://benefitshub.co.kr/oliveyoung-sale/",
+      "st": "혜택창고 (예정)",
+      "te": "Olive Young Year-End Sale",
+      "ve": "Olive Young stores · official dates not announced (estimate)"
+    },
+    {
+      "id": "c11",
+      "k": "beauty",
+      "t": "올영데이 (12월)",
+      "s": "20261225",
+      "e": "20261227",
+      "r": "seoul",
+      "la": 37.5636,
+      "lo": 126.9853,
+      "v": "전국 올리브영 · 매월 25~27일 기준",
+      "tags": [
+        "올영데이",
+        "올리브영"
+      ],
+      "src": "https://benefitshub.co.kr/oliveyoung-sale/",
+      "st": "혜택창고 (추정)",
+      "te": "Olive Young Day (Dec)",
+      "ve": "Olive Young stores · usually 25th–27th"
+    },
+    {
+      "id": "c12",
+      "k": "kpop",
+      "t": "지드래곤 앵콜 콘서트",
+      "te": "G-DRAGON Encore Concert",
+      "s": "20261212",
+      "e": "20261214",
+      "r": "seoul",
+      "la": 37.4982,
+      "lo": 126.8671,
+      "v": "고척스카이돔",
+      "ve": "Gocheok Sky Dome",
+      "tags": [
+        "GDRAGON",
+        "지드래곤콘서트"
+      ],
+      "src": "https://www.koreaherald.com/article/10611650",
+      "st": "Korea Herald"
+    },
+    {
+      "id": "c13",
+      "k": "film",
+      "t": "제47회 청룡영화상",
+      "s": "20261125",
+      "e": "20261125",
+      "r": "seoul",
+      "la": 37.5283,
+      "lo": 126.916,
+      "v": "KBS홀(여의도)",
+      "tags": [
+        "청룡영화상",
+        "BlueDragonAwards"
+      ],
+      "src": "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
+      "st": "Soompi",
+      "te": "47th Blue Dragon Film Awards",
+      "ve": "KBS Hall, Yeouido",
+      "i": "https://0.soompi.io/wp-content/uploads/2026/10/29164609/awards-.jpg"
+    },
+    {
+      "id": "c14",
+      "k": "award",
+      "t": "2026 KBS 가요대축제",
+      "s": "20261218",
+      "e": "20261218",
+      "r": "seoul",
+      "la": 37.5638,
+      "lo": 126.833,
+      "v": "KBS 아레나 · 오후 7시",
+      "tags": [
+        "KBS가요대축제",
+        "KBSSongFestival"
+      ],
+      "src": "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
+      "st": "Soompi",
+      "te": "2026 KBS Song Festival",
+      "ve": "KBS Arena · 7 PM",
+      "i": "https://0.soompi.io/wp-content/uploads/2026/10/29164609/awards-.jpg"
+    },
+    {
+      "id": "c15",
+      "k": "award",
+      "t": "2026 APAN 스타 어워즈",
+      "s": "20261223",
+      "e": "20261223",
+      "r": "seoul",
+      "v": "상명아트센터 계당홀",
+      "tags": [
+        "APAN스타어워즈",
+        "APANStarAwards"
+      ],
+      "src": "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
+      "st": "Soompi",
+      "te": "2026 APAN Star Awards",
+      "ve": "Sangmyung Art Center Gyedang Hall",
+      "i": "https://0.soompi.io/wp-content/uploads/2026/10/29164609/awards-.jpg"
+    },
+    {
+      "id": "c16",
+      "k": "kpop",
+      "t": "규현 콘서트 CONTINUE",
+      "s": "20261218",
+      "e": "20261220",
+      "r": "seoul",
+      "la": 37.5577,
+      "lo": 127.0069,
+      "v": "장충체육관",
+      "tags": [
+        "규현",
+        "KYUHYUN"
+      ],
+      "who": "Kyuhyun",
+      "src": "https://www.soompi.com/article/1797016wpp",
+      "st": "Soompi",
+      "te": "Kyuhyun CONTINUE Concert",
+      "ve": "Jangchung Arena, Seoul"
+    },
+    {
+      "id": "c17",
+      "k": "kpop",
+      "t": "FLARE U 콘서트 Where U'RE",
+      "s": "20261226",
+      "e": "20261227",
+      "r": "seoul",
+      "la": 37.5577,
+      "lo": 127.0069,
+      "v": "장충체육관",
+      "tags": [
+        "FLAREU"
+      ],
+      "who": "FLARE U",
+      "src": "https://www.soompi.com/article/1797016wpp",
+      "st": "Soompi",
+      "te": "FLARE U Where U'RE",
+      "ve": "Jangchung Arena, Seoul"
+    },
+    {
+      "id": "c18",
+      "k": "fanmeet",
+      "t": "티파니 영 Edge of Calm",
+      "s": "20261227",
+      "e": "20261227",
+      "r": "seoul",
+      "la": 37.5617,
+      "lo": 126.9467,
+      "v": "이화여대 대강당",
+      "tags": [
+        "TiffanyYoung",
+        "티파니영"
+      ],
+      "who": "Tiffany Young",
+      "src": "https://www.soompi.com/article/1797016wpp",
+      "st": "Soompi",
+      "te": "Tiffany Young Edge of Calm",
+      "ve": "Ewha Womans University Auditorium, Seoul"
+    },
+    {
+      "id": "c19",
+      "k": "kpop",
+      "t": "펜타곤 101010",
+      "s": "20261231",
+      "e": "20261231",
+      "r": "seoul",
+      "la": 37.5392,
+      "lo": 127.0017,
+      "v": "블루스퀘어 우리WON뱅킹홀",
+      "tags": [
+        "PENTAGON",
+        "펜타곤"
+      ],
+      "who": "PENTAGON",
+      "src": "https://www.soompi.com/article/1797016wpp",
+      "st": "Soompi",
+      "te": "PENTAGON 101010",
+      "ve": "BLUESQUARE Woori WON Banking Hall, Seoul"
+    },
+    {
+      "id": "c20",
+      "k": "fanmeet",
+      "t": "NEXZ 2ND FAN MEETING <MERRY MERRY NEX2Y!>",
+      "te": "NEXZ 2nd Fan Meeting <MERRY MERRY NEX2Y!>",
+      "s": "20261219",
+      "e": "20261220",
+      "r": "gyeonggi",
+      "la": 37.6689,
+      "lo": 126.7459,
+      "v": "킨텍스 제2전시장 8B홀 (일산)",
+      "ve": "KINTEX Exhibition Center 2, Hall 8B (Ilsan)",
+      "tags": [
+        "NEXZ",
+        "MERRYMERRYNEX2Y"
+      ],
+      "i": "https://images.khan.co.kr/article/2026/11/12/news-p.v1.20261112.9457a7ee23224bd4a7df8defd37f1b7e_P1.jpg",
+      "src": "https://sports.khan.co.kr/en/article/202611121619007",
+      "st": "Sports Kyunghyang"
+    },
+    {
+      "id": "c21",
+      "k": "fanmeet",
+      "t": "육성재 팬미팅 Five to Seven",
+      "te": "Yook Sung-jae Fan Meeting <Five to Seven>",
+      "s": "20261211",
+      "e": "20261212",
+      "r": "seoul",
+      "la": 37.5626,
+      "lo": 126.9468,
+      "v": "이화여대 대강당 (12/11 19시, 12/12 18시)",
+      "ve": "Ewha Womans Univ. Grand Auditorium (Dec 11 7pm, Dec 12 6pm)",
+      "tags": [
+        "육성재",
+        "FiveToSeven"
+      ],
+      "i": "https://images.khan.co.kr/article/2026/11/04/news-p.v1.20261104.e4dfcc08502a49a5bec9f8ec7adc4e3f_P1.png",
+      "src": "https://sports.khan.co.kr/en/article/202611041614007",
+      "st": "Sports Kyunghyang"
+    },
+    {
+      "id": "c22",
+      "k": "kpop",
+      "t": "2026 패닉 콘서트 PANIC IS COMING, AGAIN",
+      "te": "2026 Panic Concert <PANIC IS COMING, AGAIN>",
+      "s": "20261204",
+      "e": "20261206",
+      "r": "seoul",
+      "la": 37.5963,
+      "lo": 127.0518,
+      "v": "경희대 평화의전당 (금 19:30, 토 17시, 일 16시)",
+      "ve": "Kyung Hee Univ. Peace Hall (Fri 7:30pm, Sat 5pm, Sun 4pm)",
+      "tags": [
+        "패닉콘서트",
+        "PANIC"
+      ],
+      "i": "https://images.khan.co.kr/article/2026/10/12/news-p.v1.20261012.87d5fa8e0373407c839fb66b5007eedb_P1.png",
+      "src": "https://sports.khan.co.kr/en/article/202610121346007",
+      "st": "Sports Kyunghyang"
+    },
+    {
+      "id": "c23",
+      "k": "kpop",
+      "t": "자우림 MIDNIGHT EXPRESS 2026-2027 (서울)",
+      "te": "Jaurim MIDNIGHT EXPRESS 2026-2027 (Seoul)",
+      "s": "20261218",
+      "e": "20261220",
+      "r": "seoul",
+      "la": 37.5206,
+      "lo": 127.1216,
+      "v": "올림픽공원 올림픽홀",
+      "ve": "Olympic Hall, Olympic Park",
+      "tags": [
+        "자우림",
+        "MIDNIGHTEXPRESS"
+      ],
+      "who": "Jaurim",
+      "i": "https://images.khan.co.kr/article/2026/10/24/news-p.v1.20261024.cb82e481e87d4b62bb94d7e109e37d5d_P1.jpeg",
+      "src": "https://sports.khan.co.kr/en/article/202610240351007",
+      "st": "Sports Kyunghyang"
+    },
+    {
+      "id": "c24",
+      "k": "kpop",
+      "t": "요네즈 켄시 내한 콘서트 GHOST",
+      "te": "Kenshi Yonezu Korea Concert GHOST",
+      "s": "20270114",
+      "e": "20270117",
+      "r": "incheon",
+      "la": 37.4426,
+      "lo": 126.4533,
+      "v": "인스파이어 아레나 (1/14 19:30, 1/16·17 19시)",
+      "ve": "Inspire Arena (Jan 14 7:30pm, Jan 16-17 7pm)",
+      "tags": [
+        "요네즈켄시",
+        "KenshiYonezu"
+      ],
+      "who": "Kenshi Yonezu",
+      "i": "https://images.khan.co.kr/article/2026/10/17/news-p.v1.20261017.b4218285963c4f40b309fd79146c8f5c_P1.jpg",
+      "src": "https://sports.khan.co.kr/en/article/202610170100007",
+      "st": "Sports Kyunghyang"
+    },
+    {
+      "id": "c25",
+      "k": "fanmeet",
+      "t": "대니 안 생일 팬미팅 당근마켓",
+      "te": "Danny Ahn Birthday Fan Meeting Denggeun Market",
+      "s": "20261219",
+      "e": "20261220",
+      "r": "seoul",
+      "la": 37.5116,
+      "lo": 127.059,
+      "v": "코엑스 아티움 우리은행홀 (12/19 18시, 12/20 16시)",
+      "ve": "COEX Artium, Woori Bank Hall (Dec 19 6pm, Dec 20 4pm)",
+      "tags": [
+        "대니안",
+        "DannyDay"
+      ],
+      "i": "https://images.khan.co.kr/article/2026/11/17/news-p.v1.20261117.4f5812a37e404260a86bd3cd1bdf7df3_P1.jpg",
+      "src": "https://sports.khan.co.kr/en/article/202611170400007",
+      "st": "Sports Kyunghyang"
+    },
+    {
+      "id": "c26",
+      "k": "fanmeet",
+      "t": "장우혁 30주년 팬미팅 My Universe",
+      "te": "Jang Woo-hyuk 30th Anniversary Fan Meeting My Universe",
+      "s": "20261212",
+      "e": "20261212",
+      "r": "seoul",
+      "la": 37.5617,
+      "lo": 126.9467,
+      "v": "이화여대 삼성홀 (14시·17시)",
+      "ve": "Ewha Womans Univ. Samsung Hall (2pm & 5pm)",
+      "tags": [
+        "장우혁",
+        "MyUniverse"
+      ],
+      "i": "https://images.khan.co.kr/article/2026/11/13/news-p.v1.20261113.d9c7028186d94a35ada0903892cd149e_P1.jpg",
+      "src": "https://sports.khan.co.kr/en/article/202611130937007",
+      "st": "Sports Kyunghyang"
+    },
+    {
+      "id": "c27",
+      "k": "fanmeet",
+      "t": "앤투블 팬콘 W!nter inside",
+      "te": "AND2BLE FAN-CON <W!nter inside>",
+      "s": "20261204",
+      "e": "20261206",
+      "r": "seoul",
+      "la": 37.5906,
+      "lo": 127.032,
+      "v": "고려대 화정체육관",
+      "ve": "Korea Univ. Hwajeong Gymnasium",
+      "tags": [
+        "AND2BLE",
+        "앤투블"
+      ],
+      "i": "https://images.khan.co.kr/article/2026/10/29/news-p.v1.20261029.319b6ebdf73441c1a65476dbcf5fcbe0_P1.png",
+      "src": "https://sports.khan.co.kr/en/article/202610290727007",
+      "st": "Sports Kyunghyang"
+    },
+    {
+      "id": "c28",
+      "k": "fanmeet",
+      "t": "EXO-KASE 팬콘 SILENT CITY 서울",
+      "te": "EXO-KASE Fancon SILENT CITY in Seoul",
+      "s": "20270109",
+      "e": "20270110",
+      "r": "seoul",
+      "la": 37.5906,
+      "lo": 127.032,
+      "v": "고려대 화정체육관",
+      "ve": "Korea Univ. Hwajeong Gymnasium",
+      "tags": [
+        "EXOKASE",
+        "엑소"
+      ],
+      "who": "EXO-KASE",
+      "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+      "st": "Soompi"
+    },
+    {
+      "id": "c29",
+      "k": "kpop",
+      "t": "태연 콘서트 F.L.Y.",
+      "te": "Taeyeon Concert F.L.Y.",
+      "s": "20270115",
+      "e": "20270117",
+      "r": "seoul",
+      "la": 37.5189,
+      "lo": 127.1269,
+      "v": "KSPO 돔 · 예매 12/3 20시",
+      "ve": "KSPO DOME · tickets Dec 3, 8 PM",
+      "tags": [
+        "태연",
+        "TAEYEON"
+      ],
+      "who": "Taeyeon",
+      "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+      "st": "Soompi"
+    },
+    {
+      "id": "c30",
+      "k": "kpop",
+      "t": "KATSEYE 월드투어 THE WILDWORLD TOUR 서울",
+      "te": "KATSEYE THE WILDWORLD TOUR in Seoul",
+      "s": "20270204",
+      "e": "20270204",
+      "r": "seoul",
+      "la": 37.5189,
+      "lo": 127.1269,
+      "v": "KSPO 돔",
+      "ve": "KSPO DOME",
+      "tags": [
+        "KATSEYE"
+      ],
+      "who": "KATSEYE",
+      "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+      "st": "Soompi"
+    },
+    {
+      "id": "c31",
+      "k": "kpop",
+      "t": "2027 에픽하이 콘서트",
+      "s": "20270122",
+      "e": "20270124",
+      "r": "seoul",
+      "la": 37.5189,
+      "lo": 127.1269,
+      "v": "KSPO 돔 · 1/22 20시, 1/23 18시, 1/24 16시",
+      "tags": [
+        "에픽하이",
+        "EPIKHIGH"
+      ],
+      "who": "EPIK HIGH",
+      "src": "https://sports.khan.co.kr/en/article/202609291423007",
+      "st": "Kyunghyang",
+      "te": "2027 EPIK HIGH Concert",
+      "ve": "KSPO DOME · Jan 22 8pm, Jan 23 6pm, Jan 24 4pm",
+      "i": "https://images.khan.co.kr/article/2026/09/29/news-p.v1.20260929.b818d1d0d9d4469eb9099fce5cf17618_P1.jpg"
+    },
+    {
+      "id": "c32",
+      "k": "kpop",
+      "t": "2027 손태진 전국투어 콘서트 Bon Voyage (서울)",
+      "s": "20270109",
+      "e": "20270110",
+      "r": "seoul",
+      "la": 37.5206,
+      "lo": 127.1255,
+      "v": "올림픽홀 · 올림픽공원",
+      "tags": [
+        "손태진",
+        "손태진콘서트"
+      ],
+      "who": "손태진",
+      "src": "https://sports.khan.co.kr/en/article/202611111420007",
+      "st": "Kyunghyang",
+      "te": "2027 Son Tae-jin Nationwide Tour Concert 'Bon Voyage' (Seoul)",
+      "ve": "Olympic Hall, Olympic Park",
+      "i": "https://images.khan.co.kr/article/2026/11/11/news-p.v1.20261111.7e1e2fce9de64195ad1a331ed302786c_P1.png"
+    },
+    {
+      "id": "c33",
+      "k": "fanmeet",
+      "t": "2026 에스파 팬미팅 \"MY 보고 싶다 ae가\"",
+      "s": "20261128",
+      "e": "20261129",
+      "r": "seoul",
+      "la": 37.5906,
+      "lo": 127.0322,
+      "v": "고려대 화정체육관 (성북구)",
+      "tags": [
+        "aespa",
+        "MY보고싶다ae가"
+      ],
+      "who": "aespa",
+      "src": "https://www.specialtimes.co.kr/news/articleView.html?idxno=477245",
+      "st": "스페셜타임즈",
+      "te": "2026 aespa FAN MEETING \"I Miss MY ae\"",
+      "ve": "Korea University Hwajeong Gymnasium (Seongbuk-gu)",
+      "i": "https://images.khan.co.kr/article/2026/10/22/news-p.v1.20261022.f1268aa3822a4298babdcac30dd5ff7a_P1.jpg"
+    },
+    {
+      "id": "c34",
+      "k": "award",
+      "t": "제1회 MBN K-POP 뮤직 어워즈",
+      "s": "20270226",
+      "e": "20270227",
+      "r": "seoul",
+      "la": 37.5195,
+      "lo": 127.1272,
+      "v": "KSPO DOME (올림픽공원)",
+      "tags": [
+        "MBNKPOPMusicAwards"
+      ],
+      "src": "https://v.daum.net/v/UtoI2EQ9OK?f=p",
+      "st": "MBN(다음뉴스)",
+      "te": "1st MBN K-POP Music Awards",
+      "ve": "KSPO DOME (Olympic Park)"
+    },
+    {
+      "id": "c35",
+      "k": "fanmeet",
+      "t": "윤도현 첫 팬미팅 Lobby 55",
+      "s": "20261205",
+      "e": "20261205",
+      "r": "seoul",
+      "la": 37.547,
+      "lo": 126.95,
+      "v": "마포아트센터 아트홀 맥 · 오후 6시",
+      "tags": [
+        "윤도현",
+        "Lobby55"
+      ],
+      "who": "윤도현(YB)",
+      "src": "https://sports.khan.co.kr/en/article/202610121915017",
+      "st": "Sports Kyunghyang",
+      "te": "Yoon Do-hyun Fan Meeting Lobby 55",
+      "ve": "Mapo Art Center Art Hall Mac · 6pm",
+      "i": "https://images.khan.co.kr/article/2026/10/12/news-p.v1.20261012.5a90dff36e174db79e57f1e49b50aca9_P1.jpg"
+    },
+    {
+      "id": "c36",
+      "k": "kpop",
+      "t": "이찬원 콘서트 찬스 감사제",
+      "s": "20261218",
+      "e": "20261220",
+      "r": "gyeonggi",
+      "la": 37.6693,
+      "lo": 126.7459,
+      "v": "킨텍스 제1전시장 5홀 · 일산",
+      "tags": [
+        "이찬원",
+        "찬스감사제"
+      ],
+      "who": "이찬원",
+      "src": "https://sports.khan.co.kr/en/article/202610121027017",
+      "st": "Sports Kyunghyang",
+      "te": "Lee Chan-won Concert Chance Appreciation Festival",
+      "ve": "KINTEX Exhibition Center 1, Hall 5, Ilsan",
+      "i": "https://images.khan.co.kr/article/2026/10/12/news-p.v1.20260202.286dea044b2140ec97cc0453c0633d63_P1.png"
+    },
+    {
+      "id": "c37",
+      "k": "kpop",
+      "t": "김종국 콘서트 EDITION 국룰 (서울)",
+      "s": "20270109",
+      "e": "20270110",
+      "r": "seoul",
+      "la": 37.5407,
+      "lo": 127.0013,
+      "v": "블루스퀘어 우리WON뱅킹홀 (용산)",
+      "tags": [
+        "김종국",
+        "국룰"
+      ],
+      "who": "김종국",
+      "src": "https://sports.khan.co.kr/en/article/202610272053007",
+      "st": "Sports Khan",
+      "te": "Kim Jong-kook EDITION Guk-Rule Concert (Seoul)",
+      "ve": "Blue Square Woori WON Banking Hall (Yongsan)",
+      "i": "https://images.khan.co.kr/article/2026/10/27/news-p.v1.20261027.c965a6bd5a3c4758a7b68e431138e870_P1.jpg"
+    },
+    {
+      "id": "c38",
+      "k": "kpop",
+      "t": "NCT WISH 2nd 콘서트 투어 INTO THE WISH : Face Our WISH (서울)",
+      "s": "20270115",
+      "e": "20270116",
+      "r": "seoul",
+      "la": 37.4982,
+      "lo": 126.8671,
+      "v": "고척스카이돔",
+      "tags": [
+        "NCTWISH",
+        "INTOTHEWISH"
+      ],
+      "who": "NCT WISH",
+      "src": "https://www.soompi.com/article/1876986wpp/nct-wish-announces-stops-for-2nd-concert-tour-into-the-wish-face-our-wish",
+      "st": "Soompi",
+      "te": "NCT WISH 2nd Concert Tour INTO THE WISH : Face Our WISH (Seoul)",
+      "ve": "Gocheok Sky Dome",
+      "i": "https://0.soompi.io/wp-content/uploads/2026/10/11041508/nct-wish-2.-.jpeg"
+    },
+    {
+      "id": "c39",
+      "k": "kpop",
+      "t": "슈퍼주니어-D&E 콘서트 D&ESTIVAL: The 15/15",
+      "te": "Super Junior-D&E Concert D&ESTIVAL: The 15/15",
+      "s": "20270109",
+      "e": "20270110",
+      "r": "incheon",
+      "la": 37.4426,
+      "lo": 126.4533,
+      "v": "네이버 아레나 인스파이어 · 1/9 18시, 1/10 16시",
+      "ve": "NAVER ARENA at INSPIRE · Jan 9 6 PM, Jan 10 4 PM",
+      "tags": [
+        "슈퍼주니어",
+        "SJDnE"
+      ],
+      "who": "Super Junior-D&E",
+      "src": "https://nol.yanolja.com/ticket/products/26016656",
+      "st": "NOL 티켓"
+    },
+    {
+      "id": "c40",
+      "k": "kpop",
+      "t": "스트레이 키즈 RUN IT SEOUL SPECIAL",
+      "te": "Stray Kids RUN IT SEOUL SPECIAL",
+      "s": "20270101",
+      "e": "20270102",
+      "r": "seoul",
+      "la": 37.4982,
+      "lo": 126.8671,
+      "v": "고척스카이돔",
+      "ve": "Gocheok Sky Dome",
+      "tags": [
+        "StrayKids",
+        "스트레이키즈"
+      ],
+      "who": "Stray Kids",
+      "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+      "st": "Soompi"
+    },
+    {
+      "id": "c41",
+      "k": "award",
+      "t": "2026 KBS 연기대상",
+      "te": "2026 KBS Drama Awards",
+      "s": "20261231",
+      "e": "20261231",
+      "r": "seoul",
+      "la": 37.5283,
+      "lo": 126.916,
+      "v": "KBS홀(여의도)",
+      "ve": "KBS Hall, Yeouido",
+      "tags": [
+        "KBS연기대상",
+        "KBSDramaAwards"
+      ],
+      "src": "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
+      "st": "Soompi"
+    },
+    {
+      "id": "c42",
+      "k": "kpop",
+      "t": "2026 성시경 연말 콘서트",
+      "s": "20261231",
+      "e": "20270103",
+      "r": "seoul",
+      "la": 37.5189,
+      "lo": 127.1269,
+      "v": "KSPO 돔 · 올림픽공원",
+      "tags": [
+        "성시경",
+        "성시경콘서트"
+      ],
+      "who": "Sung Si-kyung",
+      "src": "https://nol.yanolja.com/ticket/products/26015783",
+      "st": "NOL 티켓",
+      "te": "Sung Si-kyung Year-End Concert 2026",
+      "ve": "KSPO DOME, Olympic Park"
+    },
+    {
+      "id": "c43",
+      "k": "kpop",
+      "t": "2027 손태진 전국투어 콘서트 Bon Voyage (부산)",
+      "te": "Son Tae-jin 2027 Nationwide Tour 'Bon Voyage' (Busan)",
+      "s": "20270123",
+      "e": "20270124",
+      "r": "busan",
+      "v": "소향씨어터 우리은행홀(해운대) · 1/23 17시, 1/24 15시",
+      "ve": "Sohyang Theater Woori Bank Hall, Haeundae · 1/23 5pm, 1/24 3pm",
+      "tags": [
+        "손태진",
+        "BonVoyage"
+      ],
+      "who": "손태진",
+      "src": "https://nol.yanolja.com/ticket/products/26016685",
+      "st": "NOL티켓"
+    },
+    {
+      "id": "c44",
+      "k": "kpop",
+      "t": "2027 XLOV TOUR <L:(O)v or (X)> 서울",
+      "te": "2027 XLOV TOUR <L:(O)v or (X)> in Seoul",
+      "s": "20270109",
+      "e": "20270110",
+      "r": "seoul",
+      "v": "성신여대 운정그린캠퍼스 대강당(강북) · 1/9 18시, 1/10 16시경",
+      "ve": "Sungshin Women's Univ. Daegang Auditorium, Gangbuk · from 6pm Jan 9",
+      "tags": [
+        "XLOV",
+        "XLOVTOUR"
+      ],
+      "src": "https://nol.yanolja.com/ticket/products/26016164",
+      "st": "NOL티켓"
+    },
+    {
+      "id": "c45",
+      "k": "kpop",
+      "t": "마마무 월드투어 4WARD FINALE in SEOUL (앙코르)",
+      "s": "20270102",
+      "e": "20270103",
+      "r": "seoul",
+      "v": "티켓링크 라이브 아레나(올림픽공원)",
+      "tags": [
+        "MAMAMOO",
+        "4WARD"
+      ],
+      "who": "MAMAMOO",
+      "src": "https://sports.khan.co.kr/en/article/202611051721007",
+      "st": "경향신문 스포츠",
+      "te": "MAMAMOO World Tour '4WARD' FINALE in SEOUL (Encore)",
+      "ve": "Ticketlink Live Arena, Olympic Park"
+    },
+    {
+      "id": "c46",
+      "k": "kpop",
+      "t": "아이브 월드투어 <Show What I Am> 앙코르",
+      "s": "20270129",
+      "e": "20270131",
+      "r": "seoul",
+      "la": 37.5189,
+      "lo": 127.1269,
+      "v": "KSPO DOME(올림픽공원) · 멜론티켓, 일반예매 12/18",
+      "tags": [
+        "IVE",
+        "ShowWhatIAm"
+      ],
+      "who": "IVE",
+      "src": "https://sports.khan.co.kr/en/article/202611202333007",
+      "st": "경향신문 스포츠",
+      "te": "IVE World Tour 'Show What I Am' Encore",
+      "ve": "KSPO DOME, Olympic Park · Melon Ticket, general sale Dec 18"
+    },
+    {
+      "id": "c47",
+      "k": "kpop",
+      "t": "플레이브 KEEP IT MANIC 월드투어 앙코르",
+      "s": "20270122",
+      "e": "20270124",
+      "r": "seoul",
+      "la": 37.4982,
+      "lo": 126.8671,
+      "v": "고척스카이돔 · 1/22 19시, 1/23 18시, 1/24 17시",
+      "tags": [
+        "PLAVE",
+        "KEEPITMANIC"
+      ],
+      "who": "PLAVE",
+      "src": "https://sports.khan.co.kr/en/article/202611191523007",
+      "st": "경향신문 스포츠",
+      "te": "PLAVE World Tour 'KEEP IT MANIC' Encore",
+      "ve": "Gocheok Sky Dome · Jan 22 7pm, Jan 23 6pm, Jan 24 5pm"
+    },
+    {
+      "id": "c48",
+      "k": "kpop",
+      "t": "JX 2027 투어 앙코르 콘서트 <CORE> in BUSAN",
+      "s": "20270101",
+      "e": "20270103",
+      "r": "busan",
+      "la": 35.169,
+      "lo": 129.136,
+      "v": "벡스코 제1전시장 1~2홀",
+      "tags": [
+        "JX",
+        "김재중김준수"
+      ],
+      "who": "김재중 · 김준수",
+      "src": "https://sports.khan.co.kr/en/article/202611201915007",
+      "st": "경향신문 스포츠",
+      "te": "JX 2027 Tour Encore Concert <CORE> in BUSAN",
+      "ve": "BEXCO Exhibition Hall 1, Halls 1-2"
+    },
+    {
+      "id": "c49",
+      "k": "kpop",
+      "t": "악뮤 콘서트 [소문의 낙원] 앙코르",
+      "s": "20270102",
+      "e": "20270103",
+      "r": "gyeonggi",
+      "la": 37.6689,
+      "lo": 126.7459,
+      "v": "킨텍스 제1전시장(고양)",
+      "tags": [
+        "AKMU",
+        "소문의낙원"
+      ],
+      "who": "AKMU",
+      "src": "https://sports.khan.co.kr/en/article/202611051510007",
+      "st": "경향신문 스포츠",
+      "te": "AKMU Concert [Paradise of Rumors] Encore",
+      "ve": "KINTEX Exhibition Hall 1, Goyang"
+    },
+    {
+      "id": "c50",
+      "k": "popup",
+      "t": "HYBE 시즌그리팅 팝업 HOLIDAY HOUSE (서울)",
+      "s": "20261203",
+      "e": "20261213",
+      "r": "seoul",
+      "la": 37.5258,
+      "lo": 126.9285,
+      "v": "더현대 서울 B1 · 네이버 사전예약/현장방문",
+      "tags": [
+        "시즌그리팅",
+        "HOLIDAYHOUSE"
+      ],
+      "who": "SEVENTEEN · TXT · ENHYPEN · LE SSERAFIM · &TEAM · BOYNEXTDOOR · ILLIT",
+      "src": "https://sports.khan.co.kr/en/article/202611281200007",
+      "st": "경향신문 스포츠",
+      "te": "HYBE 2027 Season's Greetings Pop-Up HOLIDAY HOUSE (Seoul)",
+      "ve": "The Hyundai Seoul B1 · Naver reservation / walk-in"
+    },
+    {
+      "id": "c51",
+      "k": "kpop",
+      "t": "아이콘 팬콘서트 FOUREVER HOMECOMING",
+      "te": "iKON Fan Concert FOUREVER HOMECOMING in Seoul",
+      "s": "20270109",
+      "e": "20270110",
+      "r": "seoul",
+      "la": 37.5505,
+      "lo": 127.0735,
+      "v": "세종대 대양홀 · 1/9 17시, 1/10 16시",
+      "ve": "Sejong Univ. Daeyang Hall · Jan 9 5PM, Jan 10 4PM",
+      "tags": [
+        "iKON",
+        "아이콘"
+      ],
+      "i": "https://ticketimage.interpark.com/Play/image/large/26/26017099_p.gif",
+      "src": "https://nol.yanolja.com/ticket/products/26017099",
+      "st": "NOL 티켓(인터파크)"
+    },
+    {
+      "id": "c52",
+      "k": "kpop",
+      "t": "권진아 라이브 투어 THIS WINTER (대구)",
+      "te": "Kwon Jin Ah Live Tour THIS WINTER in Daegu",
+      "s": "20261212",
+      "e": "20261213",
+      "r": "daegu",
+      "v": "엑스코 오디토리움 · 12/12 18시, 12/13 17시",
+      "ve": "EXCO Auditorium · Dec 12 6PM, Dec 13 5PM",
+      "tags": [
+        "권진아"
+      ],
+      "i": "https://ticketimage.interpark.com/Play/image/large/26/26013115_p.gif",
+      "src": "https://nol.yanolja.com/ticket/products/26013115",
+      "st": "NOL 티켓(인터파크)"
+    },
+    {
+      "id": "c53",
+      "k": "kpop",
+      "t": "권진아 라이브 투어 THIS WINTER (부산)",
+      "te": "Kwon Jin Ah Live Tour THIS WINTER in Busan",
+      "s": "20261225",
+      "e": "20261226",
+      "r": "busan",
+      "v": "KBS부산홀 · 12/25 18시, 12/26 17시",
+      "ve": "KBS Busan Hall · Dec 25 6PM, Dec 26 5PM",
+      "tags": [
+        "권진아"
+      ],
+      "i": "https://ticketimage.interpark.com/Play/image/large/26/26013067_p.gif",
+      "src": "https://nol.yanolja.com/ticket/products/26013067",
+      "st": "NOL 티켓(인터파크)"
+    },
+    {
+      "id": "c54",
+      "k": "popup",
+      "t": "샤넬 홀리데이 팝업 (성수)",
+      "te": "Chanel Holiday Pop-up (Seongsu)",
+      "s": "20261121",
+      "e": "20261231",
+      "r": "seoul",
+      "v": "서울 성동구 성수이로7가길 9",
+      "ve": "9 Seongsu-iro 7ga-gil, Seongdong-gu, Seoul",
+      "tags": [
+        "성수팝업"
+      ],
+      "src": "https://letter.wepick.kr/post/26833",
+      "st": "위픽레터"
+    },
+    {
+      "id": "c55",
+      "k": "kpop",
+      "t": "2027 온앤오프 콘서트 CITY OF ONF : DAY and NIGHT",
+      "s": "20270109",
+      "e": "20270110",
+      "r": "seoul",
+      "v": "KBS 아레나 · 일반예매 11/30 20시(티켓링크)",
+      "tags": [
+        "ONF",
+        "온앤오프"
+      ],
+      "who": "ONF",
+      "src": "https://sports.khan.co.kr/en/article/202611200701007",
+      "st": "경향신문 스포츠",
+      "te": "2027 ONF CONCERT [CITY OF ONF : DAY and NIGHT]",
+      "ve": "KBS Arena, Seoul · General sale 11/30 8pm (Ticketlink)"
+    },
+    {
+      "id": "c56",
+      "k": "kpop",
+      "t": "2027 이준호 팬콘서트 Twilight",
+      "s": "20270115",
+      "e": "20270117",
+      "r": "seoul",
+      "la": 37.519,
+      "lo": 127.127,
+      "v": "티켓링크 라이브 아레나(올림픽공원)",
+      "tags": [
+        "이준호",
+        "Twilight"
+      ],
+      "who": "이준호",
+      "src": "https://www.starnewskorea.com/en/star/2026/11/23/2026112308012192043",
+      "st": "스타뉴스",
+      "te": "2027 Lee Jun-ho Fan Concert 'Twilight'",
+      "ve": "Ticketlink Live Arena, Olympic Park"
+    },
+    {
+      "id": "c57",
+      "k": "kpop",
+      "t": "2027 리센느 콘서트 NOTES : BLOOMING IN SEOUL",
+      "s": "20270219",
+      "e": "20270221",
+      "r": "seoul",
+      "la": 37.5206,
+      "lo": 127.1216,
+      "v": "올림픽홀 · 올림픽공원 · 쿠팡플레이 12월 예매",
+      "tags": [
+        "RESCENE",
+        "리센느"
+      ],
+      "who": "RESCENE",
+      "src": "https://sports.khan.co.kr/en/article/202611110910007",
+      "st": "경향신문 스포츠",
+      "te": "2027 RESCENE CONCERT <NOTES : BLOOMING> IN SEOUL",
+      "ve": "Olympic Hall, Olympic Park · Tickets on Coupang Play (Dec)"
+    },
+    {
+      "id": "c58",
+      "k": "kpop",
+      "t": "거미 투어 콘서트 2026 LOVE (대구)",
+      "te": "GUMMY Tour Concert 2026 LOVE (Daegu)",
+      "s": "20261219",
+      "e": "20261220",
+      "r": "daegu",
+      "la": 35.9065,
+      "lo": 128.6149,
+      "v": "엑스코 5층 컨벤션홀 · 12/19 18시, 12/20 15시",
+      "ve": "EXCO 5F Convention Hall, Daegu",
+      "tags": [
+        "거미",
+        "GUMMY"
+      ],
+      "who": "GUMMY",
+      "src": "https://nol.yanolja.com/ticket/products/26013380",
+      "st": "NOL 티켓"
+    },
+    {
+      "id": "c59",
+      "k": "kpop",
+      "t": "엠씨더맥스 이수 콘서트 겨울나기 (대구)",
+      "te": "MC THE MAX Lee Soo Concert Winter (Daegu)",
+      "s": "20261219",
+      "e": "20261219",
+      "r": "daegu",
+      "la": 35.9065,
+      "lo": 128.6149,
+      "v": "엑스코 동관 · 오후 6시",
+      "ve": "EXCO East Hall, Daegu",
+      "tags": [
+        "엠씨더맥스",
+        "이수"
+      ],
+      "who": "MC THE MAX 이수",
+      "src": "https://nol.yanolja.com/ticket/products/26015063",
+      "st": "NOL 티켓"
+    },
+    {
+      "id": "c60",
+      "k": "kpop",
+      "t": "V.O.S 전국투어 제2회 동창회 (대전)",
+      "te": "V.O.S Tour 2nd Reunion (Daejeon)",
+      "s": "20261224",
+      "e": "20261224",
+      "r": "daejeon",
+      "v": "대전 우송예술회관 · 오후 7시 30분",
+      "ve": "Woosong Arts Center, Daejeon",
+      "tags": [
+        "V.O.S"
+      ],
+      "who": "V.O.S",
+      "src": "https://nol.yanolja.com/ticket/products/26016534",
+      "st": "NOL 티켓"
+    },
+    {
+      "id": "c61",
+      "k": "kpop",
+      "t": "데이브레이크·루시·산보 연말콘서트 WINTER CITY",
+      "te": "Daybreak·LUCY·SANBO Winter Concert WINTER CITY",
+      "s": "20261212",
+      "e": "20261213",
+      "r": "gyeonggi",
+      "la": 37.402,
+      "lo": 127.1095,
+      "v": "성남아트센터 오페라하우스 · 12/12 18시, 12/13 17시",
+      "ve": "Seongnam Arts Center Opera House",
+      "tags": [
+        "데이브레이크",
+        "루시",
+        "산보"
+      ],
+      "who": "Daybreak · LUCY · SANBO",
+      "src": "https://nol.yanolja.com/ticket/products/26015467",
+      "st": "NOL 티켓"
+    },
+    {
+      "id": "c62",
+      "k": "popup",
+      "t": "2026 올리브영 어워즈 팝업 (성수)",
+      "te": "Olive Young Awards 2026 Pop-up (Seongsu)",
+      "s": "20261129",
+      "e": "20261228",
+      "r": "seoul",
+      "v": "올리브영N 성수 · 연무장7길 13",
+      "ve": "Olive Young N Seongsu",
+      "tags": [
+        "올리브영",
+        "어워즈"
+      ],
+      "who": "Olive Young",
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽 성수 팝업"
+    },
+    {
+      "id": "c63",
+      "k": "popup",
+      "t": "토리든 팝업 (성수) · 코르티스 포토존",
+      "te": "Torriden Pop-up (Seongsu) with CORTIS photozone",
+      "s": "20261129",
+      "e": "20261230",
+      "r": "seoul",
+      "v": "올리브영 뷰티 맨션 성수 · 성수이로 108",
+      "ve": "Olive Young Beauty Mansion Seongsu",
+      "tags": [
+        "토리든",
+        "CORTIS"
+      ],
+      "who": "Torriden · CORTIS",
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽 성수 팝업"
+    },
+    {
+      "id": "c64",
+      "k": "kpop",
+      "t": "2027 짙은 겨울 콘서트 〈겨울이 짙어질 때〉 (서울)",
+      "te": "2027 Deep Winter Concert <When Winter Deepens> (Seoul)",
+      "s": "20270130",
+      "e": "20270131",
+      "r": "seoul",
+      "v": "홍대 구름아래소극장 · 토 17시, 일 16시",
+      "ve": "Cloud Under Theater, Hongdae · Sat 5pm, Sun 4pm",
+      "tags": [
+        "짙은겨울콘서트",
+        "홍대공연"
+      ],
+      "i": "https://ticketimage.interpark.com/Play/image/large/26/26017054_p.gif",
+      "src": "https://nol.yanolja.com/ticket/products/26017054",
+      "st": "NOL 티켓"
+    },
+    {
+      "id": "c65",
+      "k": "kpop",
+      "t": "2027 무명전설 전국투어 콘서트 (서울 앵콜)",
+      "te": "2027 Mumyeong Legend Nationwide Tour (Seoul Encore)",
+      "s": "20270220",
+      "e": "20270221",
+      "r": "seoul",
+      "la": 37.5906,
+      "lo": 127.032,
+      "v": "고려대 화정체육관 · 2/20 13시·18시, 2/21 13시",
+      "ve": "Korea Univ. Hwajeong Gymnasium · Feb 20 1pm & 6pm, Feb 21 1pm",
+      "tags": [
+        "무명전설",
+        "무명전설콘서트"
+      ],
+      "i": "https://ticketimage.interpark.com/Play/image/large/26/26017346_p.gif",
+      "src": "https://nol.yanolja.com/ticket/products/26017346",
+      "st": "NOL 티켓"
+    },
+    {
+      "id": "c66",
+      "k": "popup",
+      "t": "베리시 X 헬로키티 팝업 (성수)",
+      "te": "Berrisom x Hello Kitty Pop-up (Seongsu)",
+      "s": "20261201",
+      "e": "20261231",
+      "r": "seoul",
+      "v": "베리시 성수 플래그십 스토어 · 연무장길 36",
+      "ve": "Berrisom Seongsu Flagship, Yeonmujang-gil 36",
+      "tags": [
+        "성수팝업",
+        "헬로키티"
+      ],
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽레터"
+    },
+    {
+      "id": "c67",
+      "k": "popup",
+      "t": "온그리디언츠 팝업 (성수)",
+      "te": "Ongredients Pop-up (Seongsu)",
+      "s": "20261113",
+      "e": "20270210",
+      "r": "seoul",
+      "v": "LECT 성수 · 연무장길 65",
+      "ve": "LECT Seongsu, Yeonmujang-gil 65",
+      "tags": [
+        "성수팝업",
+        "온그리디언츠"
+      ],
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽레터"
+    },
+    {
+      "id": "c68",
+      "k": "kpop",
+      "t": "마룬 5 내한 콘서트 Maroon 5 Asia 2027 in Seoul",
+      "te": "Maroon 5 Asia 2027 in Seoul",
+      "s": "20270127",
+      "e": "20270127",
+      "r": "gyeonggi",
+      "la": 37.6689,
+      "lo": 126.7459,
+      "v": "킨텍스 1관",
+      "ve": "KINTEX Exhibition Hall 1",
+      "tags": [
+        "Maroon5",
+        "마룬5내한"
+      ],
+      "src": "https://view.asiae.co.kr/en/article/2026080509451414608",
+      "st": "Asia Economy"
+    },
+    {
+      "id": "c69",
+      "k": "kpop",
+      "t": "에반 팬라이브 EVERLASTING (인천)",
+      "te": "EVAN FAN LIVE EVERLASTING (Incheon)",
+      "s": "20270130",
+      "e": "20270131",
+      "r": "incheon",
+      "la": 37.4426,
+      "lo": 126.4533,
+      "v": "인스파이어 아레나(네이버 아레나)",
+      "ve": "Naver Arena at Inspire",
+      "tags": [
+        "EVAN",
+        "EVERLASTING"
+      ],
+      "src": "https://sports.khan.co.kr/en/article/202612020222007",
+      "st": "Sports Kyunghyang"
+    },
+    {
+      "id": "c70",
+      "k": "kpop",
+      "t": "슈퍼주니어-83z 콘서트 1983 (부산)",
+      "te": "Super Junior-83z 1983 (Busan)",
+      "s": "20270123",
+      "e": "20270124",
+      "r": "busan",
+      "v": "KBS부산홀",
+      "ve": "KBS Busan Hall",
+      "tags": [
+        "SuperJunior",
+        "83z"
+      ],
+      "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+      "st": "Soompi"
+    },
+    {
+      "id": "c71",
+      "k": "kpop",
+      "t": "JxJ 콘서트 JOURNEY INTO [DREAMING] (부산)",
+      "te": "JxJ JOURNEY INTO [DREAMING] (Busan)",
+      "s": "20270130",
+      "e": "20270131",
+      "r": "busan",
+      "v": "벡스코",
+      "ve": "BEXCO",
+      "tags": [
+        "JxJ"
+      ],
+      "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+      "st": "Soompi"
+    },
+    {
+      "id": "c72",
+      "k": "kpop",
+      "t": "남우현 콘서트 EVER GREEN (대구)",
+      "te": "Nam Woo Hyun EVER GREEN (Daegu)",
+      "s": "20270109",
+      "e": "20270110",
+      "r": "daegu",
+      "v": "천마아트센터 그랜드홀",
+      "ve": "Chunma Arts Center Grand Hall",
+      "tags": [
+        "남우현",
+        "EVERGREEN"
+      ],
+      "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+      "st": "Soompi"
+    },
+    {
+      "id": "c73",
+      "k": "kpop",
+      "t": "제로베이스원 INTO THE V 서울 (장소 미공개)",
+      "te": "ZEROBASEONE INTO THE V Seoul",
+      "s": "20270205",
+      "e": "20270207",
+      "r": "seoul",
+      "v": "서울 · 장소 예정",
+      "ve": "Seoul · venue TBA",
+      "tags": [
+        "ZB1",
+        "제로베이스원"
+      ],
+      "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
+      "st": "Soompi"
+    },
+    {
+      "id": "c74",
+      "k": "popup",
+      "t": "퀘린 홀리데이 팝업 (성수)",
+      "te": "Querin Holiday Popup (Seongsu)",
+      "s": "20261201",
+      "e": "20270117",
+      "r": "seoul",
+      "v": "성수 태너리",
+      "ve": "Tannery, Seongsu",
+      "tags": [
+        "성수팝업",
+        "퀘린"
+      ],
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽레터"
+    },
+    {
+      "id": "c75",
+      "k": "popup",
+      "t": "SEED VAULT 26 팝업 (성수)",
+      "te": "2026 Memory Vault: SEED VAULT 26 (Seongsu)",
+      "s": "20261121",
+      "e": "20270124",
+      "r": "seoul",
+      "v": "성수 티팩토리",
+      "ve": "T Factory Seongsu",
+      "tags": [
+        "성수팝업",
+        "SEEDVAULT"
+      ],
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽레터"
+    },
+    {
+      "id": "c76",
+      "k": "popup",
+      "t": "루브레브 팝업 (성수)",
+      "te": "Lubrev Popup (Seongsu)",
+      "s": "20261120",
+      "e": "20270228",
+      "r": "seoul",
+      "v": "성수 연무장17길",
+      "ve": "Yeonmujang 17-gil, Seongsu",
+      "tags": [
+        "성수팝업",
+        "루브레브"
+      ],
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽레터"
+    },
+    {
+      "id": "c77",
+      "k": "kpop",
+      "t": "투에이엠 연말 단독 콘서트 \"Again, Today\"",
+      "te": "2AM Year-End Concert \"Again, Today\"",
+      "s": "20261226",
+      "e": "20261227",
+      "r": "seoul",
+      "la": 37.5925,
+      "lo": 127.0165,
+      "v": "성신여대 운정그린캠퍼스 대강당 (26일 18시·27일 17시)",
+      "ve": "Sungshin Women's Univ. Unjeong Green Campus Grand Auditorium (Dec 26 6pm, Dec 27 5pm)",
+      "tags": [
+        "2AM",
+        "투에이엠"
+      ],
+      "who": "2AM",
+      "src": "https://sports.khan.co.kr/en/article/202611170218007",
+      "st": "Kyunghyang"
+    },
+    {
+      "id": "c78",
+      "k": "popup",
+      "t": "페이블 팝업: UNFINISHED FABLE (성수)",
+      "te": "Fable Pop-up: UNFINISHED FABLE (Seongsu)",
+      "s": "20261201",
+      "e": "20261228",
+      "r": "seoul",
+      "v": "성수 LCDC Seoul 1F",
+      "ve": "LCDC Seoul 1F, Seongsu",
+      "tags": [
+        "성수팝업",
+        "팝업스토어"
+      ],
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "Wepick"
+    },
+    {
+      "id": "c79",
+      "k": "popup",
+      "t": "오에프알 서울 X 더바넷 홀리데이 팝업 (성수)",
+      "te": "0fr. Seoul X The Barnet Holiday Pop-up (Seongsu)",
+      "s": "20261203",
+      "e": "20261217",
+      "r": "seoul",
+      "v": "성수 더바넷 성수 (연무장길 29-1)",
+      "ve": "The Barnet Seongsu, Seongsu",
+      "tags": [
+        "성수팝업",
+        "팝업스토어"
+      ],
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "Wepick"
+    },
+    {
+      "id": "c80",
+      "k": "kpop",
+      "t": "2027 씨엔블루 라이브 에바뛰콘 KEEP DREAMIN’, KEEP RUNNIN’",
+      "s": "20270220",
+      "e": "20270221",
+      "r": "seoul",
+      "la": 37.5189,
+      "lo": 127.1269,
+      "v": "KSPO DOME(올림픽공원) · 데뷔 후 첫 KSPO 공연",
+      "tags": [
+        "CNBLUE",
+        "에바뛰콘"
+      ],
+      "who": "CNBLUE",
+      "src": "https://www.wikitree.co.kr/articles/1174212",
+      "st": "위키트리",
+      "te": "2027 CNBLUE LIVE KEEP DREAMIN, KEEP RUNNIN",
+      "ve": "KSPO DOME, Olympic Park · first KSPO Dome show"
+    },
+    {
+      "id": "c81",
+      "k": "kpop",
+      "t": "프레야 스카이 첫 내한 콘서트 Stars Align Tour",
+      "s": "20270220",
+      "e": "20270220",
+      "r": "seoul",
+      "v": "명화라이브홀 · 오후 7시",
+      "tags": [
+        "FreyaSkye",
+        "StarsAlign"
+      ],
+      "who": "Freya Skye",
+      "src": "https://sports.khan.co.kr/en/article/202609212018007/",
+      "st": "경향신문 스포츠",
+      "te": "Freya Skye first Korea concert, Stars Align Tour",
+      "ve": "Myeonghwa Live Hall · 7 PM"
+    },
+    {
+      "id": "c82",
+      "k": "popup",
+      "t": "화이트 보물트리 전시 (성수)",
+      "s": "20261121",
+      "e": "20270124",
+      "r": "seoul",
+      "v": "T 팩토리 성수 마당 · 성수동",
+      "tags": [
+        "성수팝업",
+        "보물트리"
+      ],
+      "te": "White Treasure Tree Exhibition (Seongsu)",
+      "ve": "T Factory Seongsu courtyard, Seongsu-dong",
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽 뉴스레터"
+    },
+    {
+      "id": "c83",
+      "k": "popup",
+      "t": "슬라라 팝업 : 슬라임 붕어빵 포차 (성수)",
+      "s": "20261120",
+      "e": "20261231",
+      "r": "seoul",
+      "v": "연무장길 27 · 성수동",
+      "tags": [
+        "성수팝업",
+        "슬라라"
+      ],
+      "te": "Slara Pop-up: Slime Bungeoppang Pocha (Seongsu)",
+      "ve": "27 Yeonmujang-gil, Seongsu-dong",
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽 뉴스레터"
+    },
+    {
+      "id": "c84",
+      "k": "kpop",
+      "t": "김재중 J-Party Asia Tour 콘서트 'RE:AL' (서울)",
+      "te": "Kim Jae-joong J-Party Asia Tour 'RE:AL' in Seoul",
+      "s": "20270123",
+      "e": "20270124",
+      "r": "seoul",
+      "v": "KBS 아레나",
+      "ve": "KBS Arena",
+      "tags": [
+        "김재중",
+        "JParty"
+      ],
+      "src": "https://sports.khan.co.kr/en/article/202612101449007",
+      "st": "Kyunghyang Sports"
+    }
+  ]
 }
