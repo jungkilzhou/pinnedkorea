@@ -1,5 +1,5 @@
 {
-  "upd": "2026-12-13T23:02:15+09:00",
+  "upd": "2026-12-14T00:10:00+09:00",
   "ev": [
     {
       "id": "c2",
@@ -1712,6 +1712,44 @@
       ],
       "src": "https://koreaherald.com/article/10963109",
       "st": "Korea Herald"
+    },
+    {
+      "id": "c92",
+      "k": "fanmeet",
+      "t": "변우석 팬미팅 The Secret Library 앙코르 in Seoul",
+      "s": "20261230",
+      "e": "20261230",
+      "r": "seoul",
+      "la": 37.5906,
+      "lo": 127.0322,
+      "v": "고려대 화정체육관 (성북구) · 오후 7시",
+      "tags": [
+        "변우석",
+        "TheSecretLibrary"
+      ],
+      "who": "변우석",
+      "src": "https://www.wikitree.co.kr/articles/1180823",
+      "st": "WikiTree",
+      "te": "Byeon Woo-seok Fan Meeting The Secret Library Encore in Seoul",
+      "ve": "Korea Univ. Hwajeong Gymnasium, Seoul · 7 PM"
+    },
+    {
+      "id": "c93",
+      "k": "kpop",
+      "t": "NouerA 월드투어 2027 THE FUTURE IS NOW 서울",
+      "s": "20270221",
+      "e": "20270221",
+      "r": "seoul",
+      "v": "XSCALA · 오후 5시",
+      "tags": [
+        "NouerA",
+        "노우에라"
+      ],
+      "who": "NouerA",
+      "src": "https://sports.khan.co.kr/en/article/202612101028017",
+      "st": "Kyunghyang",
+      "te": "NouerA World Tour 2027 THE FUTURE IS NOW in Seoul",
+      "ve": "XSCALA, Seoul · 5 PM"
     }
   ]
 }
