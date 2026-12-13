@@ -1,5 +1,5 @@
 {
-  "upd": "2026-12-12T23:30:00+09:00",
+  "upd": "2026-12-13T23:02:15+09:00",
   "ev": [
     {
       "id": "c2",
@@ -1585,6 +1585,133 @@
       ],
       "src": "https://sports.khan.co.kr/en/article/202612101449007",
       "st": "Kyunghyang Sports"
+    },
+    {
+      "id": "c85",
+      "k": "fanmeet",
+      "t": "2027 차우민 팬미팅 WRITTEN BY:TAKE 3",
+      "te": "Cha Woomin Fan Meeting WRITTEN BY:TAKE 3",
+      "s": "20270109",
+      "e": "20270109",
+      "r": "seoul",
+      "v": "큐브 컨벤션센터 · 1/9 오후 5시 · NOL 티켓",
+      "ve": "Cube Convention Center, Seoul · Jan 9, 5 PM · NOL Ticket",
+      "tags": [
+        "차우민",
+        "팬미팅"
+      ],
+      "who": "차우민",
+      "src": "https://sports.khan.co.kr/en/article/202612082248007",
+      "st": "Sports Kyunghyang"
+    },
+    {
+      "id": "c86",
+      "k": "kpop",
+      "t": "장민호 콘서트 호시절 : 호(好)캉스 (대구)",
+      "te": "Jang Min-ho Concert 'Hosijeol' (Daegu)",
+      "s": "20270109",
+      "e": "20270110",
+      "r": "daegu",
+      "v": "경북대학교 대강당 · 1/9 17시, 1/10 16시 · YES24 티켓",
+      "ve": "Kyungpook National Univ. Grand Auditorium, Daegu · Jan 9 5 PM, Jan 10 4 PM",
+      "tags": [
+        "장민호",
+        "대구콘서트"
+      ],
+      "who": "장민호",
+      "src": "https://www.topstarnews.net/news/articleView.html?idxno=16292371",
+      "st": "TopStarNews"
+    },
+    {
+      "id": "c87",
+      "k": "kpop",
+      "t": "2027 무명전설 전국투어 콘서트 (광주 앵콜)",
+      "te": "2027 Mureong Jeonseol National Tour (Gwangju Encore)",
+      "s": "20270116",
+      "e": "20270116",
+      "r": "gwangju",
+      "v": "김대중컨벤션센터 다목적홀 · 13시·18시 · NOL 티켓",
+      "ve": "Kim Dae-jung Convention Center, Gwangju · 1 PM & 6 PM",
+      "tags": [
+        "무명전설",
+        "광주콘서트"
+      ],
+      "who": "무명전설",
+      "src": "https://nol.yanolja.com/ticket/products/26015949",
+      "st": "NOL 티켓"
+    },
+    {
+      "id": "c88",
+      "k": "kpop",
+      "t": "2027 변진섭 전국투어 콘서트 변천사 시즌 2.7 : 타임머신 (대전)",
+      "te": "2027 Byun Jin-sub National Tour 'Time Machine' (Daejeon)",
+      "s": "20270102",
+      "e": "20270102",
+      "r": "daejeon",
+      "v": "우송예술회관 · 오후 6시 · NOL 티켓",
+      "ve": "Woosong Art Center, Daejeon · 6 PM",
+      "tags": [
+        "변진섭",
+        "대전콘서트"
+      ],
+      "who": "변진섭",
+      "src": "https://nol.yanolja.com/ticket/products/26016463",
+      "st": "NOL 티켓"
+    },
+    {
+      "id": "c89",
+      "k": "kpop",
+      "t": "GUMMY 투어 콘서트 2026 LOVE (광주)",
+      "te": "GUMMY Tour Concert 2026 LOVE (Gwangju)",
+      "s": "20261225",
+      "e": "20261226",
+      "r": "gwangju",
+      "v": "광주예술의전당 대극장 · 12/25 19:30, 12/26 18시 · NOL 티켓",
+      "ve": "Gwangju Arts Center Grand Theater · Dec 25 7:30 PM, Dec 26 6 PM",
+      "tags": [
+        "거미",
+        "GUMMY",
+        "광주콘서트"
+      ],
+      "who": "거미",
+      "src": "https://nol.yanolja.com/ticket/products/26013491",
+      "st": "NOL 티켓"
+    },
+    {
+      "id": "c90",
+      "k": "kpop",
+      "t": "2027 조규찬 콘서트 Hello, Again (부산)",
+      "te": "2027 Jo Kyu-chan Concert Hello, Again (Busan)",
+      "s": "20270102",
+      "e": "20270102",
+      "r": "busan",
+      "v": "KT&G 상상마당 부산 라이브홀 (서면) · 시간은 예매처 확인",
+      "ve": "KT&G Sangsangmadang Busan Live Hall, Seomyeon · check ticket page for time",
+      "tags": [
+        "조규찬",
+        "부산콘서트"
+      ],
+      "who": "조규찬",
+      "src": "https://nol.yanolja.com/ticket/products/26015392",
+      "st": "NOL 티켓"
+    },
+    {
+      "id": "c91",
+      "k": "popup",
+      "t": "러브 액츄얼리 재개봉 팝업 (삼청동)",
+      "te": "Love Actually Re-release Pop-up (Samcheong-dong)",
+      "s": "20261212",
+      "e": "20261220",
+      "r": "seoul",
+      "v": "삼청동 발레앤모델AI · 이리자한복 · 평일 14~20시, 주말 11~18시",
+      "ve": "Ballet & Model AI, Lee Rija Hanbok, Samcheong-dong · Weekdays 2-8 PM, weekends 11 AM-6 PM",
+      "tags": [
+        "러브액츄얼리",
+        "팝업",
+        "재개봉"
+      ],
+      "src": "https://koreaherald.com/article/10963109",
+      "st": "Korea Herald"
     }
   ]
 }
