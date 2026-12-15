@@ -1,5 +1,5 @@
 {
-  "upd": "2026-12-14T23:30:00+09:00",
+  "upd": "2026-12-16T00:00:00+09:00",
   "ev": [
     {
       "id": "c3",
@@ -1749,6 +1749,25 @@
       ],
       "src": "https://www.soompi.com/article/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-more",
       "st": "Soompi"
+    },
+    {
+      "id": "c95",
+      "k": "fanmeet",
+      "t": "반너 혜성X성국 팬미팅 HYESUNGKOOK : MERRY MOMENT",
+      "s": "20261227",
+      "e": "20261227",
+      "r": "seoul",
+      "v": "일러스타 스테이지 (서울) · 멜론티켓",
+      "tags": [
+        "VANNER",
+        "혜성국팬미팅"
+      ],
+      "who": "VANNER 혜성·성국",
+      "src": "https://sports.khan.co.kr/en/article/202612102143007",
+      "st": "Kyunghyang",
+      "te": "VANNER Hyesung X Seongguk Fan Meeting 'HYESUNGKOOK : MERRY MOMENT'",
+      "ve": "Illustar Stage, Seoul (Melon Ticket)",
+      "i": "https://images.khan.co.kr/article/2026/12/10/news-p.v1.20261210.1d2b201adb8c487e98735de47a7492f3_P1.jpg"
     }
   ]
 }
