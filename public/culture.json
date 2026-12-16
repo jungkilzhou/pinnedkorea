@@ -1,5 +1,5 @@
 {
-  "upd": "2026-12-16T00:00:00+09:00",
+  "upd": "2026-12-16T23:15:00+09:00",
   "ev": [
     {
       "id": "c3",
@@ -1768,6 +1768,79 @@
       "te": "VANNER Hyesung X Seongguk Fan Meeting 'HYESUNGKOOK : MERRY MOMENT'",
       "ve": "Illustar Stage, Seoul (Melon Ticket)",
       "i": "https://images.khan.co.kr/article/2026/12/10/news-p.v1.20261210.1d2b201adb8c487e98735de47a7492f3_P1.jpg"
+    },
+    {
+      "id": "c96",
+      "k": "award",
+      "t": "The Awards 2027 (파리→인천 변경)",
+      "te": "The Awards 2027 (moved from Paris to Incheon)",
+      "s": "20270116",
+      "e": "20270116",
+      "r": "incheon",
+      "v": "인천 남동체육관 · 채널A 방송",
+      "ve": "Namdong Gymnasium, Incheon · Channel A broadcast",
+      "tags": [
+        "TheAwards2027",
+        "더어워즈"
+      ],
+      "who": "TXT 연준·트와이스 지효·P1Harmony 등",
+      "src": "https://sports.khan.co.kr/en/article/202612081637007",
+      "st": "경향신문 스포츠"
+    },
+    {
+      "id": "c97",
+      "k": "award",
+      "t": "한터뮤직어워즈 (제34회)",
+      "te": "Hanteo Music Awards (34th)",
+      "s": "20270129",
+      "e": "20270129",
+      "r": "gyeonggi",
+      "la": 37.6697,
+      "lo": 126.7457,
+      "v": "고양 킨텍스 (시간 추후 공지)",
+      "ve": "KINTEX, Goyang (time TBA)",
+      "tags": [
+        "한터뮤직어워즈",
+        "HanteoMusicAwards"
+      ],
+      "src": "https://www.koreajoongangdaily.com/entertainment/hanteo-music-awards-to-return-in-january-along-with-new-threeday-music-industry-festival/12997124",
+      "st": "Korea JoongAng Daily"
+    },
+    {
+      "id": "c98",
+      "k": "kpop",
+      "t": "김성규 콘서트 LV5 : LEGACY OF VOWS (서울)",
+      "te": "Kim Sungkyu LV5 : LEGACY OF VOWS (Seoul)",
+      "s": "20270129",
+      "e": "20270131",
+      "r": "seoul",
+      "v": "올림픽홀 · 올림픽공원 (1/29~ 일정 매체별 상이, 예정)",
+      "ve": "Olympic Hall, Olympic Park (dates vary by report)",
+      "tags": [
+        "김성규",
+        "KimSungkyu"
+      ],
+      "who": "김성규(인피니트)",
+      "src": "https://otakukart.com/infinites-kim-sungkyu-announces-eight-city-asia-tour-lv5-legacy-of-vows/",
+      "st": "Otakukart"
+    },
+    {
+      "id": "c99",
+      "k": "kpop",
+      "t": "온유 콘서트 ONEW THE LIVE : SOAR (서울)",
+      "te": "ONEW THE LIVE : SOAR (Seoul)",
+      "s": "20270305",
+      "e": "20270307",
+      "r": "seoul",
+      "v": "서울 · 장소·예매 추후 공지(예정)",
+      "ve": "Seoul · venue and tickets TBA",
+      "tags": [
+        "온유",
+        "ONEW"
+      ],
+      "who": "온유(샤이니)",
+      "src": "https://www.tenasia.co.kr/article/2026121135644",
+      "st": "텐아시아"
     }
   ]
 }
