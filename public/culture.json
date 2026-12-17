@@ -1,5 +1,5 @@
 {
-  "upd": "2026-12-16T23:15:00+09:00",
+  "upd": "2026-12-17T23:30:00+09:00",
   "ev": [
     {
       "id": "c3",
@@ -197,26 +197,6 @@
       ],
       "src": "https://www.koreaherald.com/article/10611650",
       "st": "Korea Herald"
-    },
-    {
-      "id": "c13",
-      "k": "film",
-      "t": "제47회 청룡영화상",
-      "s": "20261125",
-      "e": "20261125",
-      "r": "seoul",
-      "la": 37.5283,
-      "lo": 126.916,
-      "v": "KBS홀(여의도)",
-      "tags": [
-        "청룡영화상",
-        "BlueDragonAwards"
-      ],
-      "src": "https://www.soompi.com/article/1882479wpp/guide-to-2026-year-end-shows-and-upcoming-awards-shows-schedules-lineups-nominees-and-more",
-      "st": "Soompi",
-      "te": "47th Blue Dragon Film Awards",
-      "ve": "KBS Hall, Yeouido",
-      "i": "https://0.soompi.io/wp-content/uploads/2026/10/29164609/awards-.jpg"
     },
     {
       "id": "c14",
@@ -1841,6 +1821,40 @@
       "who": "온유(샤이니)",
       "src": "https://www.tenasia.co.kr/article/2026121135644",
       "st": "텐아시아"
+    },
+    {
+      "id": "c100",
+      "k": "popup",
+      "t": "무디인사이드 팝업 (성수)",
+      "te": "Moodinside Pop-up (Seongsu)",
+      "s": "20261118",
+      "e": "20261227",
+      "r": "seoul",
+      "v": "성수동 아차산로 116",
+      "ve": "Achasan-ro 116, Seongsu, Seoul",
+      "tags": [
+        "성수팝업",
+        "무디인사이드"
+      ],
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽레터"
+    },
+    {
+      "id": "c101",
+      "k": "popup",
+      "t": "도레도레 팝업 (성수, 카페 파벤)",
+      "te": "Dore Dore Pop-up (Cafe Paven, Seongsu)",
+      "s": "20261118",
+      "e": "20261231",
+      "r": "seoul",
+      "v": "성수동 성수이로 65 카페 파벤",
+      "ve": "Cafe Paven, Seongsuiro 65, Seoul",
+      "tags": [
+        "성수팝업",
+        "도레도레"
+      ],
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽레터"
     }
   ]
 }
