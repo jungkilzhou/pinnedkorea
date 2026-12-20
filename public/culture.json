@@ -1,5 +1,5 @@
 {
-  "upd": "2026-12-20T23:20:00+09:00",
+  "upd": "2026-12-21T00:00:00+09:00",
   "ev": [
     {
       "id": "c3",
@@ -1954,6 +1954,44 @@
       "who": "손태진",
       "src": "https://nol.yanolja.com/ticket/products/26017409",
       "st": "NOL 티켓"
+    },
+    {
+      "id": "c108",
+      "k": "award",
+      "t": "2026 MBC 가요대제전",
+      "s": "20261231",
+      "e": "20261231",
+      "r": "seoul",
+      "v": "MBC 생방송 · 오후 8시 50분 (장소 미공개) · 37팀 출연",
+      "tags": [
+        "MBC가요대제전",
+        "가요대제전"
+      ],
+      "who": "에스파·아이브·스트레이 키즈·라이즈 등 37팀",
+      "src": "https://www.joynews24.com/view/2037200",
+      "st": "조이뉴스24",
+      "te": "2026 MBC Gayo Daejejeon",
+      "ve": "MBC live broadcast · 8:50 PM (venue TBA) · 37 acts",
+      "i": "https://static.inews24.com/v1/c835f6f2522524.jpg"
+    },
+    {
+      "id": "c109",
+      "k": "beauty",
+      "t": "올영데이 (1월)",
+      "s": "20270125",
+      "e": "20270127",
+      "r": "seoul",
+      "la": 37.5636,
+      "lo": 126.9853,
+      "v": "전국 올리브영 · 매월 25~27일 기준 (추정)",
+      "tags": [
+        "올영데이",
+        "올리브영"
+      ],
+      "src": "https://benefitshub.co.kr/oliveyoung-sale/",
+      "st": "혜택창고 (추정)",
+      "te": "Olive Young Day (Jan)",
+      "ve": "Olive Young stores · usually 25th–27th (est.)"
     }
   ]
 }
