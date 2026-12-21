@@ -1,26 +1,6 @@
 {
-  "upd": "2026-12-21T00:00:00+09:00",
+  "upd": "2026-12-21T23:15:00+09:00",
   "ev": [
-    {
-      "id": "c3",
-      "k": "kpop",
-      "t": "엔믹스 월드투어 파이널",
-      "s": "20261127",
-      "e": "20261129",
-      "r": "incheon",
-      "la": 37.4426,
-      "lo": 126.4533,
-      "v": "인스파이어 아레나",
-      "tags": [
-        "NMIXX",
-        "엔믹스콘서트"
-      ],
-      "who": "NMIXX",
-      "src": "https://kpopofficial.com/schedule/south-korea/",
-      "st": "kpopofficial.com",
-      "te": "NMIXX 1st World Tour Finale",
-      "ve": "Inspire Arena, Incheon"
-    },
     {
       "id": "c4",
       "k": "kpop",
@@ -558,27 +538,6 @@
       "te": "2027 Son Tae-jin Nationwide Tour Concert 'Bon Voyage' (Seoul)",
       "ve": "Olympic Hall, Olympic Park",
       "i": "https://images.khan.co.kr/article/2026/11/11/news-p.v1.20261111.7e1e2fce9de64195ad1a331ed302786c_P1.png"
-    },
-    {
-      "id": "c33",
-      "k": "fanmeet",
-      "t": "2026 에스파 팬미팅 \"MY 보고 싶다 ae가\"",
-      "s": "20261128",
-      "e": "20261129",
-      "r": "seoul",
-      "la": 37.5906,
-      "lo": 127.0322,
-      "v": "고려대 화정체육관 (성북구)",
-      "tags": [
-        "aespa",
-        "MY보고싶다ae가"
-      ],
-      "who": "aespa",
-      "src": "https://www.specialtimes.co.kr/news/articleView.html?idxno=477245",
-      "st": "스페셜타임즈",
-      "te": "2026 aespa FAN MEETING \"I Miss MY ae\"",
-      "ve": "Korea University Hwajeong Gymnasium (Seongbuk-gu)",
-      "i": "https://images.khan.co.kr/article/2026/10/22/news-p.v1.20261022.f1268aa3822a4298babdcac30dd5ff7a_P1.jpg"
     },
     {
       "id": "c34",
@@ -1992,6 +1951,76 @@
       "st": "혜택창고 (추정)",
       "te": "Olive Young Day (Jan)",
       "ve": "Olive Young stores · usually 25th–27th (est.)"
+    },
+    {
+      "id": "c110",
+      "k": "award",
+      "t": "2026 SBS 연기대상",
+      "te": "2026 SBS Drama Awards",
+      "s": "20261231",
+      "e": "20261231",
+      "r": "seoul",
+      "v": "SBS 생방송 · 장소·시간 추후 공지(예정)",
+      "ve": "Live on SBS · venue/time TBA",
+      "tags": [
+        "SBS연기대상",
+        "연기대상"
+      ],
+      "who": "SBS 드라마 시상식",
+      "src": "https://supple.kr/news/cmxe0v5nmd6fodgw0m693ftc4",
+      "st": "supple.kr(SBS 발표 인용)"
+    },
+    {
+      "id": "c111",
+      "k": "popup",
+      "t": "XYZ 팝업: 걱정 마! 울어도 돼! 사실 산타는 없거든! (성수)",
+      "te": "XYZ Holiday Pop-up (Seongsu)",
+      "s": "20261201",
+      "e": "20261228",
+      "r": "seoul",
+      "v": "성수 연무장길 37-21",
+      "ve": "37-21 Yeonmujang-gil, Seongsu",
+      "tags": [
+        "성수팝업",
+        "XYZ팝업"
+      ],
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽레터"
+    },
+    {
+      "id": "c112",
+      "k": "popup",
+      "t": "리버뉴스 팝업 (성수)",
+      "te": "Rivernews Pop-up (Seongsu)",
+      "s": "20261201",
+      "e": "20261228",
+      "r": "seoul",
+      "v": "성수 연무장길 37-21",
+      "ve": "37-21 Yeonmujang-gil, Seongsu",
+      "tags": [
+        "성수팝업",
+        "리버뉴스"
+      ],
+      "src": "https://letter.wepick.kr/post/26916",
+      "st": "위픽레터"
+    },
+    {
+      "id": "c113",
+      "k": "kpop",
+      "t": "우리들의 발라드 2 TOP6 전국투어 콘서트 (서울)",
+      "te": "Our Ballad 2 TOP6 National Tour (Seoul)",
+      "s": "20270115",
+      "e": "20270115",
+      "r": "seoul",
+      "v": "서울 · 장소 추후 확인(예정) · 예매 Yes24",
+      "ve": "Seoul · venue TBA · tickets via Yes24",
+      "tags": [
+        "우리들의발라드2",
+        "TOP6"
+      ],
+      "who": "박예승·허채민·임바다·김수아·박진서·김소연",
+      "src": "https://sports.khan.co.kr/en/article/202612110932007",
+      "st": "Kyunghyang"
     }
   ]
 }
