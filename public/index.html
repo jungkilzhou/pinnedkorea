@@ -594,6 +594,10 @@ button.hka{background:none;font-family:inherit;cursor:pointer}.hksoc{display:fle
 .updb i{width:8px;height:8px;border-radius:50%;background:#2BB673;box-shadow:0 0 0 4px rgba(43,182,115,.25)}.updb span{font-weight:600;opacity:.8}
 .nwg{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -2px;-webkit-overflow-scrolling:touch}
 .nwg>.nwp{padding:8px 4px}
+.nwall .nwg{flex-wrap:wrap;overflow-x:visible}.nwmore{display:block;width:100%;margin:10px 0 0;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:12px 16px;font-weight:800;font-size:15px;min-height:46px}
+.evm{display:flex;align-items:center;gap:5px;background:#E94F3D;color:#fff;border:2px solid #fff;border-radius:999px;padding:4px;font:800 12px/1 Pretendard,system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:2}.evm svg{width:15px;height:15px;flex:none}.evm span{display:none;max-width:150px;overflow:hidden;text-overflow:ellipsis}.evm.lab span{display:inline;padding-right:5px}.evm.sm{padding:2px}.evm.sm svg{width:11px;height:11px}.evm.k-o{background:#6D4BC3}.evm i{font-style:normal;padding-right:4px}
+.evtg{position:absolute;right:12px;bottom:46px;z-index:6;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#E94F3D;color:#fff;font:800 13px/1 Pretendard,system-ui,sans-serif;padding:10px 14px;min-height:40px;box-shadow:0 2px 8px rgba(0,0,0,.3)}.evtg[aria-pressed="false"]{background:var(--surface);color:var(--muted)}
+.nwb .evrow{display:block;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);text-align:left;padding:7px 0;font:700 13px/1.3 Pretendard,system-ui,sans-serif;width:100%}.nwb .evrow small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}.nwb.evl{max-height:260px;overflow:auto}
 .pz{flex:0 0 76%;max-width:300px;aspect-ratio:4/5;scroll-snap-align:start;border-radius:22px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:14px;background-size:cover;background-position:center;background-color:#333;background-image:linear-gradient(150deg,var(--g1),var(--g2))}
 @media(min-width:720px){.pz{flex-basis:260px}}
 .pz.k-kpop{--g1:#FF4F9A;--g2:#7A3CFF}.pz.k-award{--g1:#6C4BFF;--g2:#1FA2FF}.pz.k-fest{--g1:#1FBF8F;--g2:#0E6E8C}.pz.k-fanmeet{--g1:#FF7A8A;--g2:#FFB86B}.pz.k-popup{--g1:#FF9F1C;--g2:#FF4E50}.pz.k-film{--g1:#1B2A4A;--g2:#B3243B}.pz.k-beauty{--g1:#38C976;--g2:#B5E655;color:#0F2B1A}
@@ -1334,7 +1338,7 @@ function initMap(){
   map.touchZoomRotate.disableRotation();
   map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-right');
   map.on('load',function(){var at=document.querySelector('.maplibregl-ctrl-attrib');if(at)at.classList.remove('maplibregl-compact-show');Z0=map.getZoom();map.setMinZoom(Z0-0.6);map.setMaxBounds([[119,28],[137,43]]);addOverlays(geo);mapOK=true;applyMapLang();applyMe();render();});
-  map.on('move',render);map.on('move',placeSheet);map.on('zoom',lmUpdate);map.on('load',lmInit);if(map.loaded())lmInit();map.on('moveend',storeTick);
+  map.on('move',render);map.on('move',placeSheet);map.on('zoom',lmUpdate);map.on('zoom',evmShow);map.on('load',lmInit);map.on('load',function(){try{evmDraw();}catch(e){}});if(map.loaded())lmInit();map.on('moveend',storeTick);
   map.on('click',function(){if(sel!==null)closeSheet();});map.on('dragstart',function(e){if(e&&e.originalEvent)follow=false;});
  }).catch(fail);
 }
@@ -1912,6 +1916,9 @@ var P={
  nite:['매일 밤 11시에 자동 업데이트','Auto-updates every night at 11 PM (KST)','毎晩23時(KST)に自動更新','每晚23点(KST)自动更新','每晚23點(KST)自動更新','Se actualiza cada noche a las 23:00 (KST)','Cập nhật tự động mỗi đêm vào 11 giờ tối (giờ chuẩn Hàn Quốc)','อัปเดตอัตโนมัติทุกคืนเวลา 23:00 น. (เวลาเกาหลี)','Diperbarui otomatis setiap malam pukul 23.00 (KST)','Aktualisiert sich jede Nacht um 23 Uhr (KST) automatisch','Mise à jour automatique chaque nuit à 23 h (heure de Corée)'],
  popL:['최신 팝업·시사회 목록은 아래 사이트에서 먼저 확인하세요. 매일 밤 업데이트로 채워집니다.','Check these sites for the latest pop-ups and premieres. This list fills in with the nightly update.','最新のポップアップ・試写会は下のサイトで。毎晩の更新で追加されます。','最新快闪店和首映请先看下方网站，每晚更新会陆续补充。','最新快閃店與首映請先看下方網站，每晚更新會陸續補充。','Mira estos sitios para lo último; se irá completando cada noche.','Kiểm tra các trang web này để biết thông tin mới nhất về các sự kiện pop-ups và ra mắt. Danh sách này sẽ được cập nhật hàng đêm.','ตรวจสอบเว็บไซต์เหล่านี้เพื่อดูป๊อปอัปและรอบปฐมทัศน์ล่าสุด รายการนี้จะเติมเต็มด้วยการอัปเดตทุกคืน','Periksa situs-situs ini untuk pop-up dan pemutaran perdana terbaru. Daftar ini terisi lewat pembaruan malam.','Auf diesen Seiten findest du aktuelle Pop-ups und Premieren. Diese Liste füllt sich mit dem nächtlichen Update.','Consultez ces sites pour les derniers pop-ups et avant-premières. Cette liste se remplit avec la mise à jour nocturne.'],
  award:['시상식·방송','Awards & shows','授賞式・番組','颁奖·节目','頒獎·節目','Premios y shows','Giải thưởng và chương trình','งานประกาศรางวัลและโชว์','Penghargaan & pertunjukan','Preisverleihungen & Shows','Remises de prix & shows'],
+ evs:['행사','Events','イベント','活动','活動','Eventos','Sự kiện','อีเวนต์','Acara','Events','Événements'],
+ more:['행사 전체 보기','Show all events','イベントをすべて見る','查看全部活动','查看全部活動','Ver todos los eventos','Xem tất cả sự kiện','ดูกิจกรรมทั้งหมด','Lihat semua acara','Alle Events anzeigen','Voir tous les événements'],
+ less:['접기','Show less','閉じる','收起','收起','Ver menos','Thu gọn','ย่อ','Tutup','Weniger anzeigen','Réduire'],
  fest:['축제·행사','Festivals','祭り・イベント','庆典·活动','慶典·活動','Festivales','Lễ hội','เทศกาล','Festival','Festivals','Festivals'],
  rAll:['전국','All Korea','全国','全国','全國','Todo Corea','Toàn bộ Hàn Quốc','ทั่วเกาหลี','Seluruh Korea','Ganz Korea','Toute la Corée'],
  none:['이 조건의 일정이 아직 없어요.','Nothing listed for this filter yet.','この条件の予定はまだありません。','暂无符合条件的日程。','暫無符合條件的日程。','Aún no hay nada con este filtro.','Chưa có danh sách cho bộ lọc này.','ยังไม่มีรายการสำหรับตัวกรองนี้','Belum ada daftar untuk filter ini.','Für diesen Filter ist noch nichts aufgeführt.','Rien de listé pour ce filtre pour l\'instant.'],
@@ -1974,12 +1981,13 @@ function ymdD(s){return new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));}
 function fmtD(s){try{return ymdD(s).toLocaleDateString(lang==='tw'?'zh-TW':lang==='zh'?'zh-CN':lang,{month:'short',day:'numeric'});}catch(e){return s;}}
 function rangeD(e){return e.s===e.e?fmtD(e.s):fmtD(e.s)+' – '+fmtD(e.e);}
 var FEAT=[{id:'ft-seoul-lantern-2026',k:'fest',t:'서울빛초롱축제',te:'Seoul Lantern Festival',s:'20261211',e:'20270131',r:'seoul',la:37.5693,lo:126.9779,v:'청계광장~삼일교 · 18:00~23:00 · 무료',ve:'Cheonggye Plaza to Samil Bridge · 18:00-23:00 · Free',src:'https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?cmsCntntsId=1095732',st:'한국관광공사'}];
-function nowAll(){var cs={},nm=function(t){return String(t||'').toLowerCase().replace(/[^0-9a-z\uac00-\ud7a3]/g,'');},cn=NOW.cul.map(function(c){return nm(c.t);});NOW.cul.forEach(function(c){if(c.k==='beauty')cs[c.s]=1;});var fe=FEAT.filter(function(f){return !NOW.kto.concat(NOW.cul).some(function(x){return /빛초롱|lantern festival/i.test(String(x.t)+' '+String(x.te||''));});});return fe.concat(NOW.cul).concat(NOW.kto.filter(function(x){if(x.k==='beauty'&&cs[x.s])return false;if(x.st==='KOPIS'){var k=nm(x.t);if(k.length>=3&&cn.some(function(c){return c.length>=3&&(c.indexOf(k)>=0||k.indexOf(c)>=0);}))return false;}return true;}));}
+function evKm(a,b){var y=(a.la-b.la)*111,x=(a.lo-b.lo)*89;return Math.sqrt(x*x+y*y);}
+function nowAll(){var cs={},nm=function(t){return String(t||'').toLowerCase().replace(/[^0-9a-z\uac00-\ud7a3]/g,'');},cn=NOW.cul.map(function(c){return nm(c.t);});NOW.cul.forEach(function(c){if(c.k==='beauty')cs[c.s]=1;});var fe=FEAT.filter(function(f){return !NOW.kto.concat(NOW.cul).some(function(x){return /빛초롱|lantern festival/i.test(String(x.t)+' '+String(x.te||''));});});return fe.concat(NOW.cul).concat(NOW.kto.filter(function(x){if(x.k==='beauty'&&cs[x.s])return false;if(x.k==='fest'&&x.r!=='seoul'&&NOW.cul.some(function(c){return c.k==='fest'&&c.la&&evKm(c,x)<3&&c.s<=x.e&&x.s<=c.e;}))return false;if(x.st==='KOPIS'){var k=nm(x.t);if(k.length>=3&&cn.some(function(c){return c.length>=3&&(c.indexOf(k)>=0||k.indexOf(c)>=0);}))return false;}return true;}));}
 function hasKo(x){return /[가-힣]/.test(x||'');}
 function ue(t){return String(t==null?'':t).replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#0?39;/g,"'");}
 function evT(e){return ue(evT0(e));}
 function evT0(e){if(lang==='ko'){var m=!e.te&&String(e.t).match(/\(([^()]*[가-힣][^()]*)\)/);return m?m[1]:e.t;}return e.te||String(e.t).replace(/\s*\([^()]*[가-힣][^()]*\)\s*/,' ').trim();}
-function evV(e){if(e.te||e.ve){return lang==='ko'?e.v:(e.ve||e.v);}return regName(e.r);}
+function evV(e){if(e.te||e.ve){return lang==='ko'?e.v:(e.ve||e.v);}if(lang==='ko'&&/[가-힣]/.test(e.v||''))return e.v;return regName(e.r);}
 function trAttr(txt){return (lang==='ja'||lang==='zh'||lang==='tw'||lang==='es'||lang==='vi')?' data-tr="'+esc(txt)+'"':'';}
 var KG={kpop:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',fanmeet:'<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>',award:'<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.400 6.800 19.200l1-5.900L3.500 9.200l5.900-.8z"/>',film:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M8 6l-2 4M13 6l-2 4M18 6l-2 4"/>',popup:'<path d="M4 9l1.500-5h13L20 9a3 3 0 0 1-6 0 3 3 0 0 1-4 0 3 3 0 0 1-6 0z"/><path d="M5 12v8h14v-8"/>',beauty:'<path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>',fest:'<path d="M12 3v18M5 8l7-5 7 5M6 21h12"/>'};
 var TKM={};
@@ -2065,12 +2073,13 @@ function nowHTML(){
  h+='<div class="nwf mo" id="nwMon"><button type="button" data-m="" aria-pressed="'+(!NOW.mon)+'">'+esc(pk2s(P.all))+'</button>';mk.forEach(function(m){h+='<button type="button" data-m="'+m+'" aria-pressed="'+(NOW.mon===m)+'">'+(+m.slice(4))+'/'+m.slice(2,4)+'</button>';});h+='</div>';
  h+='<label class="nwreg"><select id="nwReg"><option value="all">'+esc(pk2s(P.rAll))+'</option>';REG.forEach(function(r){h+='<option value="'+r.k+'"'+(NOW.reg===r.k?' selected':'')+'>'+esc(regName(r.k))+'</option>';});h+='</select></label>';
  var L=nowFilterList();if(NOW.mon)L=L.filter(function(e){return (e.s<today?today.slice(0,6):e.s.slice(0,6))===NOW.mon;});
- L.sort(function(a,b){return nowRk(a)-nowRk(b);});
+ if(NOW.more||NOW.reg!=='all')L.sort(function(a,b){var x=a.s<today?today:a.s,y=b.s<today?today:b.s;return x<y?-1:x>y?1:(a.e<b.e?-1:a.e>b.e?1:0);});else L.sort(function(a,b){return nowRk(a)-nowRk(b);});
+ var nF=NOW.cat==='all'?L.filter(function(e){return e.k==='fest';}).length:0,over=NOW.cat==='all'?(nF>30||L.length-nF>50):L.length>40;
  var gridH;
  if(L.length&&NOW.cat==='all'){var LF=L.filter(function(e){return e.k==='fest';}),LO=L.filter(function(e){return e.k!=='fest';});
-  gridH=(LF.length?'<div class="nwg" data-sp="0.028">'+LF.slice(0,30).map(function(e){return nowCard(e,false);}).join('')+'</div>':'')+(LO.length?'<div class="nwg sm" data-sp="0.05" data-iv="2700">'+LO.slice(0,50).map(function(e){return nowCard(e,false);}).join('')+'</div>':'');}
- else gridH='<div class="nwg">'+(L.length?L.slice(0,40).map(function(e){return nowCard(e,false);}).join(''):'<p class="nwp">'+esc(pk2s(NOW.cat==='popup'||NOW.cat==='film'?P.popL:P.none))+'</p>')+'</div>';
- h+=gridH+((NOW.cat==='popup'||NOW.cat==='film')?'<div class="nwlk">'+(NOW.cat==='popup'?'<a href="https://popga.co.kr" target="_blank" rel="noopener">POPGA \u2192</a><a href="https://www.seongsudonggorilla.com" target="_blank" rel="noopener">\uc131\uc218\ub3d9\uace0\ub9b4\ub77c \u2192</a>':'<a href="https://www.cgv.co.kr" target="_blank" rel="noopener">CGV \u2192</a><a href="https://www.megabox.co.kr" target="_blank" rel="noopener">MEGABOX \u2192</a>')+'</div>':'')+'<p class="nwnote">'+esc(pk2s(P.warn))+' </p>'+(NOW.kto.some(function(x){return x.st==='KOPIS';})?'<p class="nwnote">\ucd9c\ucc98: (\uc7ac)\uc608\uc220\uacbd\uc601\uc9c0\uc6d0\uc13c\ud130 \uacf5\uc5f0\uc608\uc220\ud1b5\ud569\uc804\uc0b0\ub9dd(www.kopis.or.kr)</p>':'');
+  gridH=(LF.length?'<div class="nwg" data-sp="0.028">'+LF.slice(0,NOW.more?999:30).map(function(e){return nowCard(e,false);}).join('')+'</div>':'')+(LO.length?'<div class="nwg sm" data-sp="0.05" data-iv="2700">'+LO.slice(0,NOW.more?999:50).map(function(e){return nowCard(e,false);}).join('')+'</div>':'');}
+ else gridH='<div class="nwg">'+(L.length?L.slice(0,NOW.more?999:40).map(function(e){return nowCard(e,false);}).join(''):'<p class="nwp">'+esc(pk2s(NOW.cat==='popup'||NOW.cat==='film'?P.popL:P.none))+'</p>')+'</div>';
+ h+=(NOW.more?'<div class="nwall">'+gridH+'</div>':gridH)+(over?'<button type="button" class="nwmore" id="nwMore" aria-expanded="'+!!NOW.more+'">'+esc(pk2s(NOW.more?P.less:P.more))+(NOW.more?'':' ('+L.length+')')+'</button>':'')+((NOW.cat==='popup'||NOW.cat==='film')?'<div class="nwlk">'+(NOW.cat==='popup'?'<a href="https://popga.co.kr" target="_blank" rel="noopener">POPGA \u2192</a><a href="https://www.seongsudonggorilla.com" target="_blank" rel="noopener">\uc131\uc218\ub3d9\uace0\ub9b4\ub77c \u2192</a>':'<a href="https://www.cgv.co.kr" target="_blank" rel="noopener">CGV \u2192</a><a href="https://www.megabox.co.kr" target="_blank" rel="noopener">MEGABOX \u2192</a>')+'</div>':'')+'<p class="nwnote">'+esc(pk2s(P.warn))+' </p>'+(NOW.kto.some(function(x){return x.st==='KOPIS';})?'<p class="nwnote">\ucd9c\ucc98: (\uc7ac)\uc608\uc220\uacbd\uc601\uc9c0\uc6d0\uc13c\ud130 \uacf5\uc5f0\uc608\uc220\ud1b5\ud569\uc804\uc0b0\ub9dd(www.kopis.or.kr)</p>':'');
  h+='<div class="nwcols"><div id="wxBox">'+wxHTML()+'</div><button type="button" class="gvcard" id="guideBtn"><span class="gvc-i">'+ico('plane',34)+'</span><b>'+esc(pk2s(GL[0]))+'</b><span>'+esc(pk2s(GL[1]))+'</span><em>'+esc(pk2s(GL[2]))+' \u2192</em></button></div>';
  return h;
 }
@@ -2085,7 +2094,7 @@ if(COARSE){var NF=0,NLAST=0;
   if(reduce||document.hidden||Date.now()-NOWTOUCH<5000)return;
   var gs=document.querySelectorAll('#sec-now .nwg');
   for(var i=0;i<gs.length;i++){var g=gs[i];
-   if(g.children.length<2||g.scrollWidth<=g.clientWidth+8)continue;
+   if(NOW.more||g.children.length<2||g.scrollWidth<=g.clientWidth+8)continue;
    var r=g.getBoundingClientRect();if(r.bottom<0||r.top>(window.innerHeight||800))continue;
    if(!g.getAttribute('data-cl')){g.setAttribute('data-cl','1');g.style.scrollSnapType='none';g.style.scrollBehavior='auto';var n0=g.children.length;g._w=g.scrollWidth;Array.prototype.slice.call(g.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');g.appendChild(k);});g._half=g.children[n0].offsetLeft-g.children[0].offsetLeft;g.scrollLeft=Math.floor(Math.random()*g._w*0.6);}
    g._p=(g._p===undefined||Math.abs(g._p-g.scrollLeft)>3)?g.scrollLeft:g._p;
@@ -2097,7 +2106,7 @@ setInterval(function(){
  if(COARSE||reduce||document.hidden||Date.now()-NOWTOUCH<7000)return;
  var gs=document.querySelectorAll('#sec-now .nwg');
  for(var i=0;i<gs.length;i++){var g=gs[i];
-  if(g.scrollWidth<=g.clientWidth+8||g.matches(':hover')||g.contains(document.activeElement))continue;
+  if(NOW.more||g.scrollWidth<=g.clientWidth+8||g.matches(':hover')||g.contains(document.activeElement))continue;
   var r=g.getBoundingClientRect();if(r.bottom<0||r.top>(window.innerHeight||800))continue;
   var c=g.children[0];if(!c||!c.offsetWidth)continue;
   var iv=+g.getAttribute('data-iv')||4200;if(Date.now()-(g._t||0)<iv-200)continue;g._t=Date.now();var step=c.offsetWidth+12;
@@ -2105,13 +2114,33 @@ setInterval(function(){
   else g.scrollBy({left:step,behavior:'smooth'});
  }
 },1300);
-function renderNow(){var el=$('#sec-now');if(!el)return;el.innerHTML=nowHTML();applyTr2();applyTr();}
+/* event pins on the map: everything on now or starting within 30 days; same venue = one pin */
+var EVM=[],evmOn=true,evmSig='';
+function evmList(){var t=ymd(new Date()),lim=ymd(new Date(Date.now()+30*864e5)),seen={};return nowAll().filter(function(e){var k=String(e.id||e.t);if(!(e.la>30)||!(e.lo>120)||e.e<t||e.s>lim||seen[k]||e.k==='beauty')return false;seen[k]=1;return true;});}
+function evmDraw(){if(!map||!window.maplibregl)return;var L=evmList(),sig=lang+'|'+L.map(function(e){return e.id||e.t;}).join(',');if(sig===evmSig){evmShow();return;}evmSig=sig;
+ EVM.forEach(function(x){x.m.remove();});EVM=[];var G={};
+ L.forEach(function(e){NOWEV[String(e.id||e.t)]=e;var k=(+e.la).toFixed(3)+','+(+e.lo).toFixed(3);(G[k]=G[k]||[]).push(e);});
+ Object.keys(G).forEach(function(k){var g=G[k].sort(function(a,b){return a.s<b.s?-1:1;}),f=g.filter(function(e){return e.k==='fest';})[0],e=f||g[0],d=document.createElement('button');
+  d.type='button';d.className='evm'+(f?'':' k-o');d.setAttribute('aria-label',evT(e)+(g.length>1?' +'+(g.length-1):''));
+  d.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(f?'<path d="M5 21V4M5 4h13l-3 4 3 4H5"/>':KG.kpop)+'</svg><span></span>'+(g.length>1?'<i>'+g.length+'</i>':'');
+  d.querySelector('span').textContent=evT(e);
+  d.addEventListener('click',function(ev){ev.stopPropagation();evmPop(g);});
+  EVM.push({m:new maplibregl.Marker({element:d,anchor:'center'}).setLngLat([e.lo,e.la]).addTo(map),d:d,f:!!f});});
+ var b=document.getElementById('evTg');if(!b){b=document.createElement('button');b.type='button';b.id='evTg';b.className='evtg';$('#mapbox').appendChild(b);b.addEventListener('click',function(){evmOn=!evmOn;if(!evmOn&&NOW.mk){NOW.mk.remove();NOW.mk=null;}b.setAttribute('aria-pressed',String(evmOn));evmShow();});}
+ b.setAttribute('aria-pressed',String(evmOn));b.textContent='🎪 '+pk2s(P.evs)+' '+L.length;evmShow();}
+function evmShow(){if(!map)return;var z=map.getZoom();EVM.forEach(function(x){x.d.style.display=(evmOn&&(x.f||z>=9.5))?'':'none';x.d.classList.toggle('sm',z<7.5);x.d.classList.toggle('lab',z>=(x.f?9.5:13));});}
+function evmPop(g){if(g.length===1){nowFly(g[0].la,g[0].lo,g[0]);return;}
+ if(NOW.mk)NOW.mk.remove();var d=document.createElement('div');d.className='nwpin';d.innerHTML='<div class="nwb evl">'+g.map(function(e){return '<button type="button" class="evrow" data-evr="'+esc(String(e.id||e.t))+'">'+esc(evT(e))+'<small>'+esc(rangeD(e))+'</small></button>';}).join('')+'</div><i></i>';
+ d.addEventListener('click',function(ev){var r=ev.target.closest('.evrow');if(!r)return;ev.stopPropagation();var e=NOWEV[r.getAttribute('data-evr')];if(e)nowFly(e.la,e.lo,e);});
+ NOW.mk=new maplibregl.Marker({element:d,anchor:'bottom'}).setLngLat([g[0].lo,g[0].la]).addTo(map);map.easeTo({center:[g[0].lo,g[0].la],duration:reduce?0:600});}
+function renderNow(){var el=$('#sec-now');if(!el)return;el.innerHTML=nowHTML();applyTr2();applyTr();try{evmDraw();}catch(e){}}
 function nowFly(la,lo,ev){goSec('sec-map');setTimeout(function(){try{if(NOW.mk)NOW.mk.remove();var d=document.createElement('div');if(ev){d.className='nwpin';var ven=(lang==='ko'?(ev.v||ev.a):(ev.ve||ev.v||ev.a))||regName(ev.r);d.innerHTML='<div class="nwb"><b>'+esc(evT(ev))+'</b><span>'+esc(rangeD(ev))+'</span><span>'+esc(ven)+'</span><button type="button" class="mpb mpbw" data-mpe="'+esc(String(ev.id||ev.t))+'" aria-pressed="'+!!pev[String(ev.id||ev.t)]+'" aria-label="My Pin">📌 My Pin</button></div><i></i>';}else d.className='nwmk';NOW.mk=new maplibregl.Marker({element:d,anchor:ev?'bottom':'center'}).setLngLat([lo,la]).addTo(map);map.flyTo({center:[lo,la],zoom:14.5,pitch:PITCH0,duration:reduce?0:1600});}catch(e){}},reduce?0:380);}
 document.addEventListener('click',function(e){
  var mb=e.target.closest('.mpb');if(mb){evPinToggle(mb.getAttribute('data-mpe'));return;}
  var g=e.target.closest('.nwgo');if(g){nowFly(+g.getAttribute('data-la'),+g.getAttribute('data-lo'),NOWEV[g.getAttribute('data-ev')]);return;}
  var c=e.target.closest('#nwCat button');if(c){NOW.cat=c.getAttribute('data-c');renderNow();return;}
  var m=e.target.closest('#nwMon button');if(m){NOW.mon=m.getAttribute('data-m')||null;renderNow();return;}
+ if(e.target.closest('#nwMore')){NOW.more=!NOW.more;renderNow();if(!NOW.more)goSec('sec-now');return;}
  if(e.target.closest('#wxGo')){NOW.wx.reg=$('#wxReg').value;NOW.wx.date=$('#wxDate').value;wxFetch();return;}
  var wb=e.target.closest('.wxb');if(wb){var la=+wb.getAttribute('data-la'),lo=+wb.getAttribute('data-lo'),best=REG[0],bd=1e9;REG.forEach(function(r){var d=(r.lat-la)*(r.lat-la)+(r.lon-lo)*(r.lon-lo);if(d<bd){bd=d;best=r;}});NOW.wx.reg=best.k;if(!NOW.wx.date)NOW.wx.date=defWx();renderWx();goSec('sec-now');setTimeout(wxFetch,reduce?0:400);}
 });

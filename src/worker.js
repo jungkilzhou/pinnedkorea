@@ -210,6 +210,11 @@ export class Board extends DurableObject {
       const v = await this.ctx.storage.get('auto');
       return v ? new Response(v, { headers: { 'content-type': 'application/json; charset=utf-8' } }) : Response.json({ error: 'none' }, { status: 404 });
     }
+    if (u.pathname === '/local') {
+      const v = await this.ctx.storage.get('local');
+      return v ? new Response(v, { headers: { 'content-type': 'application/json; charset=utf-8' } }) : new Response('none', { status: 404 });
+    }
+    if (u.pathname === '/local-set') { await this.ctx.storage.put('local', await req.text()); return Response.json({ ok: true }); }
     if (u.pathname === '/auto-set') { await this.ctx.storage.put('auto', await req.text()); return Response.json({ ok: true }); }
     if (u.pathname === '/kp' || u.pathname === '/kpc') {
       const v = await this.ctx.storage.get(u.pathname.slice(1));
@@ -460,11 +465,48 @@ async function kopisJob(env, step) {
   }
   return r;
 }
+// Region from the address text first; nearest province centre only as a last resort (it put Yeosu in Gyeongnam and Suwon in Seoul).
+const ADDR_REG = [['gyeonggi', /Gyeonggi|^경기/], ['gangwon', /Gangwon|^강원/], ['chungbuk', /Chungcheongbuk|Chungbuk|^충청북|^충북/], ['chungnam', /Chungcheongnam|Chungnam|Sejong|^충청남|^충남|^세종/], ['gyeongbuk', /Gyeongsangbuk|Gyeongbuk|^경상북|^경북/], ['gyeongnam', /Gyeongsangnam|Gyeongnam|^경상남|^경남/], ['jeonbuk', /Jeollabuk|Jeonbuk|^전라북|^전북/], ['jeonnam', /Jeollanam|Jeonnam|^전라남|^전남/], ['jeju', /Jeju|^제주/], ['seoul', /Seoul|^서울/], ['busan', /Busan|^부산/], ['daegu', /Daegu|^대구/], ['incheon', /Incheon|^인천/], ['gwangju', /Gwangju|^광주/], ['daejeon', /Daejeon|^대전/], ['ulsan', /Ulsan|^울산/]];
+function regOf(x) {
+  const a = String(x.a || '').trim(), m = ADDR_REG.find(([, re]) => re.test(a));
+  if (!m) return x.r;
+  if (m[0] === 'jeonnam' && x.la > 35.05 && x.la < 35.26 && x.lo > 126.64 && x.lo < 127.02) return 'gwangju';
+  return m[0];
+}
+// Nationwide festivals, Korean edition (KorService2). Lists many local festivals the English edition lacks.
+// Needs the '한국관광공사_국문 관광정보 서비스' approval on the same data.go.kr key; until then it reports the error and changes nothing.
+async function refreshLocal(env) {
+  if (!env.TOUR_KEY) return { ok: false, why: 'no TOUR_KEY' };
+  const d = new Date(Date.now() + 9 * 3600e3), ymd = (x) => x.toISOString().slice(0, 10).replace(/-/g, '');
+  const today = ymd(d), from = ymd(new Date(d.getTime() - 70 * 864e5)), cut = ymd(new Date(d.getTime() + 120 * 864e5)), out = [];
+  for (let p = 1; p <= 10; p++) {
+    const r = await fetch('https://apis.data.go.kr/B551011/KorService2/searchFestival2?serviceKey=' + encodeURIComponent(tourKey(env)) + '&MobileOS=ETC&MobileApp=PinnedKorea&_type=json&numOfRows=100&pageNo=' + p + '&arrange=A&eventStartDate=' + from);
+    if (!r.ok) return { ok: false, why: 'http ' + r.status + ' ' + (await r.text()).replace(/\s+/g, ' ').slice(0, 160) };
+    const rj = await readJson(r); if (rj.err) return { ok: false, why: rj.err };
+    const bd = rj.j.response && rj.j.response.body, it = bd && bd.items && bd.items.item;
+    if (!it) break;
+    for (const x of it) {
+      const la = parseFloat(x.mapy), lo = parseFloat(x.mapx), s = String(x.eventstartdate || ''), e = String(x.eventenddate || '');
+      if (!(la > 33) || !(lo > 124) || !s || e < today || s > cut) continue;
+      const o = { id: 'kr' + x.contentid, k: 'fest', t: String(x.title || '').trim(), s, e, r: 'seoul', la: +la.toFixed(4), lo: +lo.toFixed(4), a: String(x.addr1 || '').trim(), v: String(x.addr1 || '').trim(), src: '', st: '한국관광공사', i: String(x.firstimage || '').replace('http://', 'https://') };
+      o.r = regOf({ ...o, r: '' }) || Object.keys(RXY).sort((a, b) => ((RXY[a][0] - la) ** 2 + (RXY[a][1] - lo) ** 2) - ((RXY[b][0] - la) ** 2 + (RXY[b][1] - lo) ** 2))[0];
+      o.src = 'https://korean.visitkorea.or.kr/search/search_list.do?keyword=' + encodeURIComponent(o.t);
+      if (o.r !== 'seoul') out.push(o); // Seoul has its own source
+    }
+    if (p * 100 >= bd.totalCount) break;
+  }
+  if (!out.length) return { ok: false, why: 'empty' };
+  out.sort((a, b) => (a.s + a.t).localeCompare(b.s + b.t));
+  const stub = env.BOARD.get(env.BOARD.idFromName('main'));
+  await stub.fetch('https://board/local-set', { method: 'POST', body: JSON.stringify({ upd: d.toISOString().slice(0, 19) + '+09:00', ev: out }) });
+  return { ok: true, n: out.length };
+}
 // Nightly job (cron 14:00 UTC = 23:00 KST): refresh all sources, then e-mail a result report.
 async function nightly(env) {
   const d = new Date(Date.now() + 9 * 3600e3), res = {};
   const run = async (k, f) => { try { res[k] = await f(); } catch (e) { res[k] = { ok: false, why: String(e && e.message || e) }; } };
   await run('관광공사 행사(TourAPI)', () => refreshEvents(env));
+  await run('지방 축제(국문 TourAPI)', () => refreshLocal(env));
   await run('관광공사 외국인 방문 순위', () => refreshRank(env));
   const sl = await refreshSeoul(env).catch((e) => ({ ok: false, why: String(e && e.message || e), ev: [] }));
   res['서울시 문화행사'] = { ok: sl.ok, why: sl.why, n: sl.ev.length };
@@ -697,6 +739,12 @@ export default {
         const k = await rk.json().catch(() => null);
         if (k && k.ev) base = { upd: String(k.upd) > String(base.upd || '') ? k.upd : base.upd, ev: (base.ev || []).concat(k.ev) };
       }
+      const rl = await stub.fetch('https://board/local');
+      if (rl.ok) {
+        const l = await rl.json().catch(() => null), have = base.ev || [];
+        if (l && l.ev) base = { upd: base.upd, ev: have.concat(l.ev.filter((x) => !have.some((h) => (h.k || 'fest') === 'fest' && h.s <= x.e && x.s <= h.e && Math.hypot((h.la - x.la) * 111, (h.lo - x.lo) * 89) < 1.5))) };
+      }
+      (base.ev || []).forEach((x) => { if (!String(x.id).startsWith('sl')) x.r = regOf(x) || x.r; });
       base = { upd: base.upd, ev: (base.ev || []).filter((x) => !EV_HIDE.some((h) => String(x.src || '').includes(h)) && (evDays(x) <= 30 || ((x.k || 'fest') === 'fest' && evDays(x) <= 70))) };
       return new Response(JSON.stringify(base), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
     }
