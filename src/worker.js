@@ -465,8 +465,9 @@ async function kopisJob(env, step) {
   }
   return r;
 }
+// 'Sejong-daero' / 'Sejong-ro' are streets in Seoul, not Sejong City, so they must not match chungnam.
 // Region from the address text first; nearest province centre only as a last resort (it put Yeosu in Gyeongnam and Suwon in Seoul).
-const ADDR_REG = [['gyeonggi', /Gyeonggi|^경기/], ['gangwon', /Gangwon|^강원/], ['chungbuk', /Chungcheongbuk|Chungbuk|^충청북|^충북/], ['chungnam', /Chungcheongnam|Chungnam|Sejong|^충청남|^충남|^세종/], ['gyeongbuk', /Gyeongsangbuk|Gyeongbuk|^경상북|^경북/], ['gyeongnam', /Gyeongsangnam|Gyeongnam|^경상남|^경남/], ['jeonbuk', /Jeollabuk|Jeonbuk|^전라북|^전북/], ['jeonnam', /Jeollanam|Jeonnam|^전라남|^전남/], ['jeju', /Jeju|^제주/], ['seoul', /Seoul|^서울/], ['busan', /Busan|^부산/], ['daegu', /Daegu|^대구/], ['incheon', /Incheon|^인천/], ['gwangju', /Gwangju|^광주/], ['daejeon', /Daejeon|^대전/], ['ulsan', /Ulsan|^울산/]];
+const ADDR_REG = [['gyeonggi', /Gyeonggi|^경기/], ['gangwon', /Gangwon|^강원/], ['chungbuk', /Chungcheongbuk|Chungbuk|^충청북|^충북/], ['chungnam', /Chungcheongnam|Chungnam|Sejong(?!-?daero|-?ro\b|no\b| Univ| Center)|^충청남|^충남|^세종(?:특별|시|\s)/], ['gyeongbuk', /Gyeongsangbuk|Gyeongbuk|^경상북|^경북/], ['gyeongnam', /Gyeongsangnam|Gyeongnam|^경상남|^경남/], ['jeonbuk', /Jeollabuk|Jeonbuk|^전라북|^전북/], ['jeonnam', /Jeollanam|Jeonnam|^전라남|^전남/], ['jeju', /Jeju|^제주/], ['seoul', /Seoul|^서울/], ['busan', /Busan|^부산/], ['daegu', /Daegu|^대구/], ['incheon', /Incheon|^인천/], ['gwangju', /Gwangju|^광주/], ['daejeon', /Daejeon|^대전/], ['ulsan', /Ulsan|^울산/]];
 function regOf(x) {
   const a = String(x.a || '').trim(), m = ADDR_REG.find(([, re]) => re.test(a));
   if (!m) return x.r;
